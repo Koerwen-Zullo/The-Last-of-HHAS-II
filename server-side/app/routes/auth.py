@@ -9,11 +9,10 @@ auth = Blueprint('auth', __name__)
 def register():
     data = request.get_json()
     
-    username = data.get('username')
     email = data.get('email')
     password = data.get('password')
     
-    if not username or not email or not password:
+    if not email or not password:
         return jsonify({
             'message': 'Missing required fields'
             }), 400
@@ -27,8 +26,9 @@ def register():
     # Hash password
     hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
     
+    role = "patient"
     # Create user
-    new_user = User(username=username, email=email, password=hashed_password)
+    new_user = User(email=email, password=hashed_password, role=role)
     database.session.add(new_user)
     database.session.commit()
     
