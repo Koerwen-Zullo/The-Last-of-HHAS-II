@@ -7,9 +7,9 @@ class User(database.Model):
     role = database.Column(database.String(20), nullable=False)  # 'patient', 'doctor', 'admin'
 
     # Relationships
-    patient = database.relationship('Patient', backref='user', uselist=False)
-    doctor = database.relationship('Doctor', backref='user', uselist=False)
-    admin = database.relationship('Admin', backref='user', uselist=False)
+    patient = database.relationship('patient', backref='user', uselist=False)
+    doctor = database.relationship('poctor', backref='user', uselist=False)
+    admin = database.relationship('admin', backref='user', uselist=False)
 
 
 class Patient(database.Model):
