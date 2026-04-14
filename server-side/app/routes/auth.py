@@ -14,11 +14,15 @@ def register():
     password = data.get('password')
     
     if not username or not email or not password:
-        return jsonify({'message': 'Missing required fields'}), 400
+        return jsonify({
+            'message': 'Missing required fields'
+            }), 400
     
     # Check if user exists
     if User.query.filter_by(email=email).first():
-        return jsonify({'message': 'User already exists'}), 409
+        return jsonify({
+            'message': 'User already exists'
+            }), 409
     
     # Hash password
     hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
