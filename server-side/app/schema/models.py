@@ -5,16 +5,17 @@ class User(database.Model):
     email = database.Column(database.String(255), unique=True, nullable=False)
     password = database.Column(database.String(255), nullable=False)
     role = database.Column(database.String(20), nullable=False)  # 'patient', 'doctor', 'admin'
+    is_profile_complete = database.Column(database.Boolean, default=False)
 
     # Relationships
-    patient = database.relationship('patient', backref='user', uselist=False)
-    doctor = database.relationship('poctor', backref='user', uselist=False)
-    admin = database.relationship('admin', backref='user', uselist=False)
+    patient = database.relationship('Patient', backref='user', uselist=False)
+    doctor = database.relationship('Doctor', backref='user', uselist=False)
+    admin = database.relationship('Admin', backref='user', uselist=False)
 
 
 class Patient(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)  # 👈 connects to User
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
 
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
@@ -24,13 +25,13 @@ class Patient(database.Model):
     contact_number = database.Column(database.String(15), nullable=False)
     blood_type = database.Column(database.String(5), nullable=True)
     known_allergies = database.Column(database.Text, nullable=True, default='None')
-    emergency_contact_name = database.Column(database.String(255), nullable=True)
-    emergency_contact_number = database.Column(database.String(15), nullable=True)
+    emergency_contact_name = database.Column(database.String(255), default='None')
+    emergency_contact_number = database.Column(database.String(15), default='None')
 
 
 class Doctor(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)  # 👈 connects to User
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
 
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
@@ -46,7 +47,7 @@ class Doctor(database.Model):
 
 class Admin(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)  # 👈 connects to User
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
     
     first_name = database.Column(database.String(255), nullable=False)
     last_name = database.Column(database.String(255), nullable=False)
