@@ -6,7 +6,7 @@ from ..schema import User, Patient, Doctor, Admin
 auth = Blueprint('auth', __name__)
 
 @auth.route('/register', methods=['POST'])
-def register():
+def register_patient():
     data = request.get_json()
     
     email = data.get('email')
@@ -20,7 +20,7 @@ def register():
     # Check if user exists
     if User.query.filter_by(email=email).first():
         return jsonify({
-            'message': 'User already exists'
+            'message': 'Email already registered'
             }), 409
     
     # Hash password
@@ -39,11 +39,11 @@ def register():
     
     return jsonify({
         'status' :"success",
-        'message': 'registered user successfully!',
+        'message': 'Registered user successfully!',
         'user_id' : new_user.id,
         'role' : new_user.role,
         'is_profile_complete': new_user.is_profile_complete
-        }), 200
+        }), 201
 
 @auth.route('/login', methods=['POST'])
 def login():
@@ -56,12 +56,12 @@ def login():
     if not user or not bcrypt.check_password_hash(user.password, password):
         return jsonify({
             'status': 'error',
-            'message': 'invalid email or password.'
+            'message': 'Invalid email or password.'
         }), 400
 
     return jsonify({
         'status': 'success',
-        'message': 'login successful!',
+        'message': 'Login successful!',
         'user_id': user.id,
         'role': user.role  
     }), 200
@@ -108,10 +108,112 @@ def patient_information():
     )
 
     database.session.add(patient_information)
+
+    user = User.query.get(user_id)
+
+    user.is_profile_complete = True
+
     database.session.commit()
 
     return jsonify({
         'status' : 'success',
-        'message' : 'filled out information succesfully'
-    }), 200
+        'message' : 'Filled out information succesfully'
+    }), 202
 
+@auth.route('/admin/register-doctor', methods=["POST"])
+def register_doctor():
+    data = request.get_json()
+    
+    email = data.get('email')
+    password = data.get('password')
+    
+    if not email or not password:
+        return jsonify({
+            'message': 'Missing required fields'
+            }), 400
+    
+    # Check if user exists
+    if User.query.filter_by(email=email).first():
+        return jsonify({
+            'message': 'Email already registered'
+            }), 409
+    
+    # Hash password
+    hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
+    
+    # Create user
+    new_doctor = User(
+        email=email, 
+        password=hashed_password, 
+        role="doctor",
+        is_profile_complete = False
+    )
+    
+    database.session.add(new_doctor)
+    database.session.commit()
+    
+    return jsonify({
+        'status' :"success",
+        'message': 'Registered user successfully!',
+        'user_id' : new_doctor.id,
+        'role' : new_doctor.role,
+        'is_profile_complete': new_doctor.is_profile_complete
+        }), 201
+
+@auth.route('/admin/doctor-information', methods=['POST'])
+def doctor_information():
+    data = request.get_json()
+
+    user_id = data.get('user_id')
+
+    first_name = data.get('first_name')
+    middle_name = data.get('middle_name', 'N/A')
+    last_name = data.get('last_name')
+    gender = data.get('gender')
+    date_of_birth = data.get('date_of_birth')
+    contact_number = data.get('contact_number')
+    license_number = data.get('license_number')
+    specialization = data.get('specialization')
+    department = data.get('department', 'N/A')
+    years_of_experience = data.get('years_of_experience', 'N/A')
+
+    if not first_name or not last_name or not gender or not date_of_birth or not contact_number or not license_number or not specialization or not department or not years_of_experience:
+        return jsonify({
+            'status' : 'error',
+            'message' : "Missing required fields"
+        }), 400
+    
+    from datetime import datetime
+    date_of_birth = datetime.strptime(date_of_birth, '%Y-%m-%d').date()
+
+    doctor_information = Doctor(
+        user_id = user_id,
+        first_name = first_name,
+        middle_name = middle_name,
+        last_name = last_name,
+        gender = gender,
+        date_of_birth = date_of_birth,
+        contact_number = contact_number,
+        license_number = license_number,
+        specialization = specialization,
+        department = department,
+        years_of_experience = years_of_experience
+    )
+
+    database.session.add(doctor_information)
+
+    user = User.query.get(user_id)
+     
+    user.is_profile_complete = True
+
+    database.session.commit()
+
+    return jsonify({
+        'status' : 'successful',
+        'message' : 'filled out information successfully!'
+    }), 202
+
+    
+
+
+    
