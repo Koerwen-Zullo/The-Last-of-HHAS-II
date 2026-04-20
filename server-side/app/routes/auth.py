@@ -213,7 +213,71 @@ def doctor_information():
         'message' : 'filled out information successfully!'
     }), 202
 
-    
+@auth.route('admin/register-admin', methods=['POST'])
+def register_admin():
+    data = request.get_json()
 
+    admin_email = data.get('email')
+    admin_password = data.get('password')
 
+    if not admin_email or not admin_password:
+        return jsonify({
+            'status' : 'error',
+            'message' : 'Missing required fields'
+        }), 400
     
+    if User.query.filter_by(email=admin_email).first():
+        return jsonify({
+            'status' : 'error',
+            'message' : 'email already registered'
+        }), 409
+    
+    new_admin = User(
+        email = admin_email,
+        password = admin_password,
+        role = 'admin',
+        is_profile_complete = False
+    )
+
+    database.session.add(new_admin)
+    database.session.commit()
+
+    return jsonify({
+        'status' : 'success',
+        'message' : "admin successfully registered!",
+        'user_id' : new_admin.id,
+        'is_profile_complete' : new_admin.is_profile_complete
+    }), 201   
+
+@auth.route('admin/admin-information', methods=['POST'])
+def admin_information():
+    data = request.get_json()
+
+    user_id = data.get('user_id')
+    first_name = data.get('first_name')
+    last_name = data.get('last_name')
+
+    if not first_name:
+        return jsonify({
+            'status' : 'error',
+            'message' : 'Must require atleast first name'
+        }), 400
+    
+    admin_information = Admin(
+        user_id = user_id,
+        first_name = first_name,
+        last_name = last_name
+    )
+
+    database.session.add(admin_information)
+
+    user = User.query.get(user_id)
+    
+    user.is_profile_complete = True
+
+    database.session.commit()
+    
+    return jsonify({
+        'status' : 'success',
+        'message' : 'filled out admin information successfully.'
+    }), 202

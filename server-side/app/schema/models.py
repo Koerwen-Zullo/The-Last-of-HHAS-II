@@ -50,4 +50,4 @@ class Admin(database.Model):
     user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
     
     first_name = database.Column(database.String(255), nullable=False)
-    last_name = database.Column(database.String(255), nullable=False)
+    last_name = database.Column(database.String(255), nullable=True, default='')
