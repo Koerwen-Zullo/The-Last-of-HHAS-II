@@ -1,231 +1,241 @@
 body {
-    box-sizing: border-box;
-    background-color: #1F7873;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  background-color: #1f7873;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.icon{
-    animation: App-logo-spin infinite 10s linear;
+.icon {
+  animation: App-logo-spin infinite 10s linear;
 }
 .icon-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
 }
 
 .icon-wrapper img {
-    height: 40px;
-    width: auto;
-    margin-left: 45px;
+  height: 40px;
+  width: auto;
+  margin-left: 45px;
 }
 
 .logo {
-    margin-left: 90px;
-    margin-top: -35px;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #000000;
-    letter-spacing: -0.5px;
+  margin-left: 90px;
+  margin-top: -35px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: -0.5px;
 }
 
 .logo span {
-    color: #1B9A75;
+  color: #1b9a75;
 }
 
 .login {
-    display: flex;
-    height: 100vh;
+  display: flex;
+  height: 100vh;
 }
 
 .form-container {
-    background-color: #ffffff;
-    width: 700px;
-    height: 750px;
-    margin-top: 40px;
-    margin-left: 80px;
-    padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  width: 700px;
+  height: 750px;
+  margin-top: 40px;
+  margin-left: 80px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
-    font-size: 1.4rem;
-    justify-content: center;
-    margin-top: 60px;
-    margin-left: 230px;
+  font-size: 1.4rem;
+  justify-content: center;
+  margin-top: 60px;
+  margin-left: 230px;
 }
 
 .subtitle {
-    font-size: 1.3rem;
-    margin-top: -20px;
-    margin-left: 15px;
+  font-size: 1.3rem;
+  margin-top: -20px;
+  margin-left: 15px;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
-    margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
 }
 
 .email-address {
-    margin-left: 110px;
+  margin-left: 110px;
 }
 
 .email-wrapper {
-    display: flex;
-    width: 600px;
+  display: flex;
+  width: 600px;
 }
 
 .email-wrapper input {
-    width: 100%;
-    padding: 16px 20px;
-    font-size: 1.1rem;
-    border-radius: 15px;
-    border: 1px solid #E0E0E0;
-    background-color: #F9F9F9;
-    box-sizing: border-box;
-    margin-bottom: 10px;
-    margin-left: 80px;
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  border-radius: 15px;
+  border: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  margin-left: 80px;
 }
 
 .email-wrapper input :hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
 .password-address {
-    margin-left: 110px;
+  margin-left: 110px;
 }
 
 .password-wrapper {
-    display: flex;
-    width: 600px;
+  display: flex;
+  width: 600px;
 }
 
 .password-wrapper input {
-    width: 100%;
-    padding: 16px 20px;
-    font-size: 1.1rem;
-    border-radius: 15px;
-    border: 1px solid #E0E0E0;
-    background-color: #F9F9F9;
-    box-sizing: border-box;
-    margin-left: 80px;
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  border-radius: 15px;
+  border: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+  margin-left: 80px;
 }
 
 .forgot-password {
-    margin-left: 470px;
+  margin-left: 470px;
 }
 
 .footer-text {
-    margin-left: 230px;
+  margin-left: 230px;
 }
 
 label {
-    font-size: 0.9rem;
-    margin-bottom: 5px;
-    font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  font-weight: 600;
 }
 
 input {
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 1rem;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
 }
 
 .login-btn {
-    background-color: #3498db;
-    color: white;
-    padding: 12px;
-    width: 500px;
-    margin-left: 100px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    margin-top: 20px;
-    transition: background 0.3s;
+  background-color: #3498db;
+  color: white;
+  padding: 12px;
+  width: 500px;
+  margin-left: 100px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background 0.3s;
 }
 
 .login-btn:hover {
-    background-color: #2980b9;
+  background-color: #2980b9;
 }
 
 .brand-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .react-logo {
-    font-size: 8rem;
-    margin-right: -700px;
-    color: #ffffff;
-    animation: spin 5s linear infinite;
-    transform-origin: center;
+  font-size: 8rem;
+  margin-right: -700px;
+  color: #ffffff;
+  animation: spin 5s linear infinite;
+  transform-origin: center;
 }
 
 .react-logo img {
-    margin-left: 40px;
-    display: block;
-    height: 40vmin;
-    pointer-events: none;
+  margin-left: 40px;
+  display: block;
+  height: 40vmin;
+  pointer-events: none;
 }
 
 .text-container {
-    position: relative;
-    width: 100%;
-    height: 60px;
-    margin-top: -40px;
+  position: relative;
+  width: 100%;
+  height: 60px;
+  margin-top: -40px;
 }
 
 .fade-text {
-    position: absolute;
-    color: #ffffff;
-    margin-left: 150px;
-    width: 450px;
-    left: 0;
-    opacity: 0;
-    animation: cycleText infinite 9s forwards;
+  position: absolute;
+  color: #ffffff;
+  margin-left: 150px;
+  width: 450px;
+  left: 0;
+  opacity: 0;
+  animation: cycleText infinite 9s forwards;
 }
 
 .delay {
-    animation-delay: 3s;
+  animation-delay: 3s;
 }
 
 .delay-long {
-    animation-delay: 6s;
+  animation-delay: 6s;
 }
 
 @keyframes cycleText {
-    0% { opacity: 0; }
-    5% { opacity: 1; }    
-    30% { opacity: 1; }   
-    35% { opacity: 0; }   
-    100% { opacity: 0; }  
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
+  from {
+    transform: rotate(0deg);
+  }
 
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .react-logo img {
-        animation: App-logo-spin infinite 10s linear;
-    }
+  .react-logo img {
+    animation: App-logo-spin infinite 10s linear;
+  }
 }
