@@ -3,16 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}FlexiCare{% endblock %}</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="{{ url_for('static', filename='images/flexicare.png') }}"
-    />
-    <link
-      rel="stylesheet"
-      href="{{url_for ('static', filename='login.css')}}"
-    />
+    <title>FlexiCare</title>
+    <link rel="icon" type="image/png" href="../static/images/flexicare.png" />
+    <link rel="stylesheet" href="../static/css/login.css" />
   </head>
 
   <body>
@@ -20,31 +13,37 @@
       <div class="form-container">
         <div class="icon-wrapper">
           <img
-            src="{{ url_for('static', filename='images/flexicare.png') }}"
+            src="../static/images/flexicare.png"
             alt="FlexiCare Logo"
             class="icon"
           />
+          <span class="logo">Flexi<span>Care</span></span>
         </div>
-        <div class="logo">Flexi<span>Care</span></div>
+
         <div class="header">
           <h2>Welcome Back!</h2>
           <p class="subtitle">Sign in to your account</p>
         </div>
+
         <form>
           <label class="email-address">Email Address</label>
           <div class="email-wrapper">
             <input type="email" placeholder="flexicare@email.com" />
           </div>
+
           <label class="password-address">Password</label>
           <div class="password-wrapper">
             <input type="password" placeholder="Enter your Password" />
             <span class="toggle-password"></span>
           </div>
+
           <div class="forgot-password">
             <a href="#">Forgot Password?</a>
           </div>
+
           <button type="submit" class="login-btn">Login</button>
         </form>
+
         <p class="footer-text">
           Don't have an Account?
           <a href="{{ url_for('register') }}"><strong>Register</strong></a>
@@ -54,7 +53,7 @@
       <div class="brand-content">
         <div class="react-logo">
           <img
-            src="{{ url_for('static', filename='images/white flexicare.png') }}"
+            src="../static/images/white flexicare.png"
             alt="flexicare-right-logo"
           />
         </div>

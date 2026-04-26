@@ -6,25 +6,48 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.icon {
-  animation: App-logo-spin infinite 10s linear;
+/* ── Left panel ─────────────────────────────────────────── */
+
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
 }
+
+.form-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 36px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  /* no flex: 1, no margin: 0 auto */
+}
+
+/* Icon + wordmark row */
 .icon-wrapper {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 40px;
+  margin-bottom: 8px;
 }
 
 .icon-wrapper img {
   height: 40px;
   width: auto;
-  margin-left: 45px;
+}
+
+.icon {
+  animation: App-logo-spin 10s linear infinite;
 }
 
 .logo {
-  margin-left: 90px;
-  margin-top: -35px;
   font-size: 1.5rem;
   font-weight: bold;
   color: #000000;
@@ -35,122 +58,83 @@ body {
   color: #1b9a75;
 }
 
-.login {
-  display: flex;
-  height: 100vh;
-}
-
-.form-container {
-  background-color: #ffffff;
-  width: 700px;
-  height: 750px;
-  margin-top: 40px;
-  margin-left: 80px;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-
-  display: flex;
-  flex-direction: column;
-}
-
+/* Header */
 .header {
-  font-size: 1.4rem;
-  justify-content: center;
-  margin-top: 60px;
-  margin-left: 230px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.header h2 {
+  font-size: 1.6rem;
+  margin: 0 0 4px;
 }
 
 .subtitle {
-  font-size: 1.3rem;
-  margin-top: -20px;
-  margin-left: 15px;
+  font-size: 1rem;
+  color: #555;
+  margin: 0;
 }
 
+/* Form */
 form {
   display: flex;
   flex-direction: column;
-  margin-top: 20px;
-}
-
-.email-address {
-  margin-left: 110px;
-}
-
-.email-wrapper {
-  display: flex;
-  width: 600px;
-}
-
-.email-wrapper input {
-  width: 100%;
-  padding: 16px 20px;
-  font-size: 1.1rem;
-  border-radius: 15px;
-  border: 1px solid #e0e0e0;
-  background-color: #f9f9f9;
-  box-sizing: border-box;
-  margin-bottom: 10px;
-  margin-left: 80px;
-}
-
-.email-wrapper input :hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.password-address {
-  margin-left: 110px;
-}
-
-.password-wrapper {
-  display: flex;
-  width: 600px;
-}
-
-.password-wrapper input {
-  width: 100%;
-  padding: 16px 20px;
-  font-size: 1.1rem;
-  border-radius: 15px;
-  border: 1px solid #e0e0e0;
-  background-color: #f9f9f9;
-  box-sizing: border-box;
-  margin-left: 80px;
-}
-
-.forgot-password {
-  margin-left: 470px;
-}
-
-.footer-text {
-  margin-left: 230px;
+  margin-top: 24px;
+  gap: 4px;
 }
 
 label {
   font-size: 0.9rem;
-  margin-bottom: 5px;
   font-weight: 600;
+  margin-bottom: 4px;
 }
 
-input {
-  padding: 12px;
-  margin-bottom: 20px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+.email-wrapper,
+.password-wrapper {
+  display: flex;
+  width: 100%; /* was fixed 600px               */
+  margin-bottom: 16px;
+}
+
+.email-wrapper input,
+.password-wrapper input {
+  width: 100%;
+  padding: 14px 18px;
   font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+}
+
+.email-wrapper input:hover,
+.password-wrapper input:hover {
+  border-color: #b0b0b0;
+}
+
+.forgot-password {
+  display: flex;
+  justify-content: flex-end; /* replaces margin-left: 470px   */
+  margin-bottom: 8px;
+}
+
+.forgot-password a {
+  font-size: 0.85rem;
+  color: #3498db;
+  text-decoration: none;
 }
 
 .login-btn {
   background-color: #3498db;
   color: white;
-  padding: 12px;
-  width: 500px;
-  margin-left: 100px;
+  padding: 14px;
+  width: 100%; /* replaces fixed 500px + margin */
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: bold;
-  margin-top: 20px;
+  font-size: 1rem;
+  margin-top: 8px;
   transition: background 0.3s;
 }
 
@@ -158,7 +142,16 @@ input {
   background-color: #2980b9;
 }
 
+.footer-text {
+  text-align: center; /* replaces margin-left: 230px   */
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+/* ── Right panel ─────────────────────────────────────────── */
+
 .brand-content {
+  flex: 1; /* right side fills remaining space */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -167,44 +160,42 @@ input {
 }
 
 .react-logo {
-  font-size: 8rem;
-  margin-right: -700px;
   color: #ffffff;
-  animation: spin 5s linear infinite;
-  transform-origin: center;
 }
 
 .react-logo img {
-  margin-left: 40px;
   display: block;
   height: 40vmin;
+  max-height: 300px;
   pointer-events: none;
 }
 
 .text-container {
   position: relative;
   width: 100%;
+  max-width: 450px;
   height: 60px;
-  margin-top: -40px;
+  margin-top: 24px;
 }
 
 .fade-text {
   position: absolute;
-  color: #ffffff;
-  margin-left: 150px;
-  width: 450px;
   left: 0;
+  right: 0;
+  color: #ffffff;
   opacity: 0;
-  animation: cycleText infinite 9s forwards;
+  animation: cycleText 9s infinite forwards;
+  font-size: 1.2rem;
 }
 
 .delay {
   animation-delay: 3s;
 }
-
 .delay-long {
   animation-delay: 6s;
 }
+
+/* ── Animations ──────────────────────────────────────────── */
 
 @keyframes cycleText {
   0% {
@@ -228,7 +219,6 @@ input {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
@@ -236,6 +226,6 @@ input {
 
 @media (prefers-reduced-motion: no-preference) {
   .react-logo img {
-    animation: App-logo-spin infinite 10s linear;
+    animation: App-logo-spin 10s linear infinite;
   }
 }
