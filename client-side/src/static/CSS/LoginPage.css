@@ -6,33 +6,31 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* ── Layout ─────────────────────────────────────────── */
+/* ── Left panel ─────────────────────────────────────────── */
 
 .login {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 60px;
   height: 100vh;
-  padding: 40px 80px;
+  padding: 40px;
   box-sizing: border-box;
 }
-
-/* ── Left panel ─────────────────────────────────────────── */
 
 .form-container {
   background-color: #ffffff;
   width: 100%;
   max-width: 480px;
-  min-width: 400px;
   padding: 36px 40px;
   border-radius: 20px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  /* no flex: 1, no margin: 0 auto */
 }
 
+/* Icon + wordmark row */
 .icon-wrapper {
   display: flex;
   align-items: center;
@@ -60,6 +58,7 @@ body {
   color: #1b9a75;
 }
 
+/* Header */
 .header {
   margin-top: 24px;
   margin-bottom: 8px;
@@ -76,6 +75,7 @@ body {
   margin: 0;
 }
 
+/* Form */
 form {
   display: flex;
   flex-direction: column;
@@ -92,7 +92,7 @@ label {
 .email-wrapper,
 .password-wrapper {
   display: flex;
-  width: 100%;
+  width: 100%; /* was fixed 600px               */
   margin-bottom: 16px;
 }
 
@@ -114,7 +114,7 @@ label {
 
 .forgot-password {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-end; /* replaces margin-left: 470px   */
   margin-bottom: 8px;
 }
 
@@ -128,7 +128,7 @@ label {
   background-color: #3498db;
   color: white;
   padding: 14px;
-  width: 100%;
+  width: 100%; /* replaces fixed 500px + margin */
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -143,7 +143,7 @@ label {
 }
 
 .footer-text {
-  text-align: center;
+  text-align: center; /* replaces margin-left: 230px   */
   margin-top: 20px;
   font-size: 0.9rem;
 }
@@ -151,29 +151,23 @@ label {
 /* ── Right panel ─────────────────────────────────────────── */
 
 .brand-content {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 300px;
-}
-
-.brand-center {
+  flex: 1; /* right side fills remaining space */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px; /* controls space between logo and text */
+  justify-content: center;
+  text-align: center;
 }
+
 .react-logo {
   color: #ffffff;
 }
 
 .react-logo img {
   display: block;
-  height: 40vmin;
+  height: auto;
   max-height: 300px;
   pointer-events: none;
-  /* remove margin-bottom: 8px */
 }
 
 .text-container {
@@ -181,22 +175,17 @@ label {
   width: 100%;
   max-width: 450px;
   height: 60px;
-  overflow: visible; /* never clip this */
+  margin-top: 24px;
 }
 
 .fade-text {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0; /* anchor all three to the same spot */
   color: #ffffff;
   opacity: 0;
-  animation: cycleText 9s infinite;
-  font-size: 1.1rem;
-  text-align: center;
-  margin: 0;
-  padding: 0;
-  line-height: 1.4;
+  animation: cycleText 9s infinite forwards;
+  font-size: 1.2rem;
 }
 
 .delay {
