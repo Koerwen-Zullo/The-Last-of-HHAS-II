@@ -2,23 +2,49 @@ import { useState } from "react";
 import "../static/CSS/LoginPage.css";
 import logo from "../static/images/flexicare.png";
 import whiteLogo from "../static/images/white flexicare.png";
+
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [messageConfirmation, setMessageConfirmation] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const loginUser = async (e) => {
+    e.preventDefault(); //prevents the browser from refreshing
     setIsLoading(true);
+    setMessageConfirmation("");
 
-    // Simulate login
-    setTimeout(() => {
-      setMessageConfirmation("Login successful!");
+    if (!email || !password) {
+      setMessageConfirmation("All fields must be filled");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://127.0.0.1:5000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setEmail("");
+        setPassword("");
+        console.log("Login successful:", data);
+        setMessageConfirmation(data.message);
+      } else {
+        setMessageConfirmation(data.message);
+      }
+    } catch (error) {
+      console.error(error);
+      setMessageConfirmation("Something went wrong. Please Try Again.");
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
-
   return (
     <div className="login">
       <div className="form-container">
@@ -34,7 +60,7 @@ function Login() {
           <p className="subtitle">Sign in to your account</p>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={loginUser}>
           <label>Email Address</label>
           <div className="email-wrapper">
             <input
