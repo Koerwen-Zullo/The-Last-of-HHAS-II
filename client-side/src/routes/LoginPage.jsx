@@ -71,7 +71,7 @@ function Login() {
               required
             />
           </div>
-
+          {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
           <label>Password</label>
           <div className="password-wrapper">
             <input
@@ -82,7 +82,7 @@ function Login() {
               required
             />
           </div>
-
+          {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
           <div className="forgot-password">
             <a href="#">Forgot Password?</a>
           </div>
@@ -92,9 +92,7 @@ function Login() {
           </button>
         </form>
 
-        {messageConfirmation && (
-          <p className="success-msg">{messageConfirmation}</p>
-        )}
+        {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
 
         <p className="footer-text">
           Don't have an Account?{" "}

@@ -93,7 +93,7 @@ label {
 .password-wrapper {
   display: flex;
   width: 100%; /* was fixed 600px               */
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .email-wrapper input,
@@ -195,6 +195,11 @@ label {
   animation-delay: 6s;
 }
 
+.msg {
+  margin: 0;
+  padding: 0;
+  color: red;
+}
 /* ── Animations ──────────────────────────────────────────── */
 
 @keyframes cycleText {
