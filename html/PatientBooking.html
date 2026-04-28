@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FlexiCare – Patient Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../static/css/PatientBooking.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ═══════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════ -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-name">FlexiCare</div>
+          <div class="brand-sub">Patient Dashboard</div>
+        </div>
+
+        <nav class="nav">
+          <div class="nav-section">Overview</div>
+
+          <div class="nav-item" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            Dashboard
+          </div>
+
+          <div class="nav-item" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M9 19H5a2 2 0 01-2-2V7a2 2 0 012-2h14a2 2 0 012 2v5" />
+              <circle cx="17" cy="18" r="4" />
+              <path d="M17 16v2l1 1" />
+            </svg>
+            Queue Status
+          </div>
+
+          <div class="nav-section">Appointments</div>
+
+          <div class="nav-item active" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path
+                d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M8 18h.01M12 18h.01"
+              />
+            </svg>
+            Book Appointment
+          </div>
+
+          <div class="nav-item" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+            Appointment History
+          </div>
+
+          <div class="nav-section">Account</div>
+
+          <div class="nav-item" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            Personal Info
+          </div>
+
+          <div class="nav-item" onclick="setActive(this)">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+              <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+            </svg>
+            Change Password
+          </div>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button class="logout-btn">
+            <svg
+              class="ni"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Log Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- ═══════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════ -->
+      <main class="main">
+        <div class="page-head">
+          <div class="page-title">Book Appointment</div>
+          <div class="page-sub">Schedule an appointment for a visit</div>
+        </div>
+
+        <div class="booking-row">
+          <!-- LEFT CARD: Calendar + Time Slots -->
+          <div class="card left-card">
+            <div class="cal-section-title">Choose a date</div>
+
+            <div class="cal-head">
+              <button class="nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+              <div class="selects">
+                <select
+                  class="cal-sel"
+                  id="monthSel"
+                  onchange="updateFromSelects()"
+                ></select>
+                <select
+                  class="cal-sel"
+                  id="yearSel"
+                  onchange="updateFromSelects()"
+                ></select>
+              </div>
+              <button class="nav-btn" onclick="changeMonth(1)">&#8250;</button>
+            </div>
+
+            <div class="cal-grid" id="calGrid"></div>
+
+            <div class="date-label" id="dateLabel">Select a date</div>
+            <div class="time-grid" id="timeGrid"></div>
+          </div>
+
+          <!-- RIGHT CARD: Appointment Form -->
+          <div class="card right-card">
+            <div class="form-title">Fill out details</div>
+
+            <div class="form-group">
+              <label class="form-label">Full name</label>
+              <input
+                class="form-input"
+                id="fullName"
+                type="text"
+                placeholder="Juan Dela Cruz"
+                oninput="clearErr('errName')"
+              />
+              <div class="error" id="errName"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input
+                  class="form-input"
+                  id="dob"
+                  type="date"
+                  oninput="clearErr('errDob')"
+                />
+                <div class="error" id="errDob"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input
+                  class="form-input"
+                  id="contact"
+                  type="tel"
+                  placeholder="09 XXXX XXXX"
+                  oninput="clearErr('errContact')"
+                />
+                <div class="error" id="errContact"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Choose your Doctor</label>
+              <select
+                class="form-select"
+                id="doctor"
+                onchange="clearErr('errDoctor')"
+              >
+                <option value=""></option>
+                <option>Dr. Maria Santos – General Medicine</option>
+                <option>Dr. Jose Reyes – Cardiology</option>
+                <option>Dr. Ana Lim – Pediatrics</option>
+                <option>Dr. Carlos Bautista – Orthopedics</option>
+                <option>Dr. Elena Cruz – Dermatology</option>
+              </select>
+              <div class="error" id="errDoctor"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Type of Appointment</label>
+              <select
+                class="form-select"
+                id="apptType"
+                onchange="clearErr('errType')"
+              >
+                <option value=""></option>
+                <option>Consultation</option>
+                <option>Follow-up</option>
+                <option>Check-up / Physical Exam</option>
+                <option>Laboratory / Diagnostic</option>
+                <option>Vaccination</option>
+                <option>Emergency</option>
+              </select>
+              <div class="error" id="errType"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Reason for visit</label>
+              <textarea
+                class="form-textarea"
+                id="reason"
+                placeholder="Describe your reason for visit..."
+              ></textarea>
+            </div>
+
+            <button class="submit-btn" onclick="submitForm()">SUBMIT</button>
+          </div>
+        </div>
+        <!-- /booking-row -->
+      </main>
+    </div>
+    <!-- /app -->
+
+    <!-- Script nasa pinakababa ng body — garantisadong naka-load na ang lahat ng HTML bago mag-run ang JS -->
+    <script src="../javascript/PatientBooking.js"></script>
+  </body>
+</html>

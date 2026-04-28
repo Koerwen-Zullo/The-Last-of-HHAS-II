@@ -8,7 +8,7 @@ body {
 
 /* ── Left panel ─────────────────────────────────────────── */
 
-.register {
+.login {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,6 +27,7 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  /* no flex: 1, no margin: 0 auto */
 }
 
 /* Icon + wordmark row */
@@ -91,8 +92,8 @@ label {
 .email-wrapper,
 .password-wrapper {
   display: flex;
-  width: 100%;
-  margin-bottom: 10px;
+  width: 100%; /* was fixed 600px               */
+  margin-bottom: 16px;
 }
 
 .email-wrapper input,
@@ -111,11 +112,23 @@ label {
   border-color: #b0b0b0;
 }
 
-.register-btn {
+.forgot-password {
+  display: flex;
+  justify-content: flex-end; /* replaces margin-left: 470px   */
+  margin-bottom: 8px;
+}
+
+.forgot-password a {
+  font-size: 0.85rem;
+  color: #3498db;
+  text-decoration: none;
+}
+
+.login-btn {
   background-color: #3498db;
   color: white;
   padding: 14px;
-  width: 100%;
+  width: 100%; /* replaces fixed 500px + margin */
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -125,27 +138,20 @@ label {
   transition: background 0.3s;
 }
 
-.register-btn:hover {
+.login-btn:hover {
   background-color: #2980b9;
 }
 
 .footer-text {
-  text-align: center;
+  text-align: center; /* replaces margin-left: 230px   */
   margin-top: 20px;
   font-size: 0.9rem;
-}
-
-.success-msg {
-  margin: 4px 0;
-  padding: 0;
-  color: red;
-  font-size: 0.85rem;
 }
 
 /* ── Right panel ─────────────────────────────────────────── */
 
 .brand-content {
-  flex: 1;
+  flex: 1; /* right side fills remaining space */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -159,7 +165,7 @@ label {
 
 .react-logo img {
   display: block;
-  height: auto;
+  height: 40vmin;
   max-height: 300px;
   pointer-events: none;
 }
