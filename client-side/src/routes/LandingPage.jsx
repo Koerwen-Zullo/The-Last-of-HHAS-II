@@ -6,14 +6,13 @@ import illustrationsHome from "../static/images/illustrations_home.png";
 import illustrations2 from "../static/images/illustrations2.png";
 
 const LandingPage = () => {
-  // Scroll reveal
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            observer.unobserve(e.target);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -25,8 +24,8 @@ const LandingPage = () => {
 
   return (
     <>
-      {/* ── NAVBAR ───────────────────────────────── */}
-      {/* ── HERO ─────────────────────────────────── */}
+      <NavBarPage />
+
       <section className="hero" id="home">
         <div className="hero-ring r1" />
         <div className="hero-ring r2" />
@@ -57,11 +56,10 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── ABOUT ────────────────────────────────── */}
       <section className="about" id="about">
         <div className="blob blob-tr" />
         <div className="blob blob-bl" />
-        <div className="container" style={{ position: "relative", zIndex: 2 }}>
+        <div className="container about-content">
           <span className="section-label reveal">About FlexiCare</span>
           <h2 className="about-title reveal d1">
             A place to manage your health,
@@ -76,7 +74,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ─────────────────────────── */}
       <section className="how" id="how">
         <div className="container">
           <div className="how-left">
@@ -136,7 +133,6 @@ const LandingPage = () => {
             </div>
           </div>
 
-          {/* Mockup */}
           <div className="how-right reveal d2">
             <img
               className="how-illustration"
@@ -147,7 +143,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────── */}
       <section className="cta" id="cta">
         <div className="cta-ring cr1" />
         <div className="cta-ring cr2" />
@@ -169,7 +164,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── FOOTER ───────────────────────────────── */}
       <footer className="footer">
         <div className="container">
           <span className="footer-copy">© 2026 FlexiCare.</span>
