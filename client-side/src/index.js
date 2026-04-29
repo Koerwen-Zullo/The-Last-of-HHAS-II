@@ -1,13 +1,16 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import "./index.css";
-import Register from "./routes/RegisterPage";
+import LandingPage from "./routes/LandingPage";
 import reportWebVitals from "./reportWebVitals";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <Register />
+    <BrowserRouter>
+      <LandingPage />
+    </BrowserRouter>
   </React.StrictMode>,
 );
 
