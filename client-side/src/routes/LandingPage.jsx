@@ -48,23 +48,11 @@ const LandingPage = () => {
         </div>
 
         <div className="hero-illus">
-          <div className="illus-row">
-            <img
-              className="illus-img sm illus-left"
-              src={illustrationsHome}
-              alt="Healthcare illustration"
-            />
-            <img
-              className="illus-img lg illus-center"
-              src={illustrationsHome}
-              alt="Patient care illustration"
-            />
-            <img
-              className="illus-img sm illus-right"
-              src={illustrationsHome}
-              alt="Mobile QR illustration"
-            />
-          </div>
+          <img
+            className="hero-art"
+            src={illustrationsHome}
+            alt="Healthcare care illustration"
+          />
         </div>
       </section>
 

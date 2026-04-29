@@ -101,47 +101,16 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 860px;
-  padding: 0 5% 72px;
+  max-width: 980px;
+  padding: 0 5% 64px;
   animation: fadeUp 1s 0.2s ease both;
 }
 
-.illus-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.illus-img {
-  object-fit: cover;
-  border-radius: 16px;
+.hero-art {
+  width: 100%;
+  height: auto;
   display: block;
-  /* subtle drop shadow to lift off white bg */
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
-}
-
-.illus-img.sm {
-  width: 210px;
-  height: 210px;
-}
-
-.illus-img.lg {
-  width: 340px;
-  height: 290px;
-}
-
-.illus-left {
-  object-position: left center;
-}
-
-.illus-center {
-  object-position: center center;
-}
-
-.illus-right {
-  object-position: right center;
 }
 
 /* ── SECTION LABEL (global utility, repeated here for safety) ── */
@@ -428,13 +397,12 @@
 }
 
 @media (max-width: 620px) {
-  .illus-img.sm {
-    width: 88px;
-    height: 108px;
+  .hero-illus {
+    padding-bottom: 52px;
   }
-  .illus-img.lg {
-    width: min(100%, 320px);
-    height: auto;
+
+  .hero-art {
+    max-width: 100%;
   }
 
   .how-illustration {
