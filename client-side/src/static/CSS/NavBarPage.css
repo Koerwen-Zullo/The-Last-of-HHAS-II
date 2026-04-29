@@ -5,10 +5,12 @@
 
 .navbar {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 999;
   height: 68px;
-  background: #1F7A73;
+  background: #1f7a73;
   transition: box-shadow 0.25s ease;
 }
 
@@ -19,6 +21,8 @@
 /* uses .container from index.css */
 .navbar .container {
   height: 100%;
+  margin-left: 10px;
+  margin-right: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,7 +45,7 @@
 }
 
 .nav-brand-text {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -61,7 +65,7 @@
 }
 
 .nav-links a {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.84rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.85);
@@ -69,11 +73,12 @@
   letter-spacing: 0.01em;
   transition: color 0.25s ease;
   position: relative;
+  cursor: pointer;
 }
 
 /* underline slide-in for regular links only */
 .nav-links a:not(.btn-book)::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -3px;
   left: 0;
@@ -96,18 +101,22 @@
   display: inline-flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.92);
-  color: #1F7A73 !important;
+  color: #1f7a73 !important;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 9999px;
   padding: 9px 20px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.74rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease,
+    color 0.25s ease;
 }
 
 .btn-book:hover {
@@ -134,7 +143,9 @@
   height: 2px;
   background: #fff;
   border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
 }
 
 /* ── MOBILE ─────────────────────────────────────────────── */

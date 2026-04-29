@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../static/CSS/RegisterPage.css";
-import logo from "../static/images/flexicare.png";
-import whiteLogo from "../static/images/white flexicare.png";
+import logo from "../static/images/green_logo.png";
+import whiteLogo from "../static/images/whitelogo.png";
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -10,6 +11,10 @@ function Register() {
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    document.body.style.backgroundColor = "#27645f";
+  });
 
   const registerUser = async (e) => {
     e.preventDefault();
@@ -95,9 +100,9 @@ function Register() {
 
         <p className="footer-text">
           Already have an account?{" "}
-          <a href="/login">
+          <Link to="/login">
             <strong>Login</strong>
-          </a>
+          </Link>
         </p>
       </div>
 
@@ -106,9 +111,13 @@ function Register() {
           <img src={whiteLogo} alt="flexicare-right-logo" />
         </div>
         <div className="text-container">
-          <h1 className="fade-text">Time is health too.</h1>
-          <h1 className="fade-text delay">Never miss an appointment again.</h1>
-          <h1 className="fade-text delay-long">
+          <h1 style={{ fontSize: "45px" }} className="fade-text">
+            Time is health too.
+          </h1>
+          <h1 style={{ fontSize: "45px" }} className="fade-text delay">
+            Never miss an appointment again.
+          </h1>
+          <h1 style={{ fontSize: "45px" }} className="fade-text delay-long">
             Healthcare made simple for you.
           </h1>
         </div>

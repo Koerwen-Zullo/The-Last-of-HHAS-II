@@ -27,9 +27,21 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.r1 { width: 500px;  height: 500px;  opacity: 0.50; }
-.r2 { width: 820px;  height: 820px;  opacity: 0.28; }
-.r3 { width: 1120px; height: 1120px; opacity: 0.14; }
+.r1 {
+  width: 500px;
+  height: 500px;
+  opacity: 0.5;
+}
+.r2 {
+  width: 820px;
+  height: 820px;
+  opacity: 0.28;
+}
+.r3 {
+  width: 1120px;
+  height: 1120px;
+  opacity: 0.14;
+}
 
 .hero-content {
   position: relative;
@@ -42,7 +54,7 @@
 /* section eyebrow label inside hero */
 .hero-label {
   display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -52,7 +64,7 @@
 }
 
 .hero-title {
-  font-family: 'Hedvig Letters Serif', serif;
+  font-family: "Hedvig Letters Serif", serif;
   font-size: clamp(2.3rem, 5vw, 3.5rem);
   font-weight: 400;
   line-height: 1.08;
@@ -75,17 +87,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #1F7A73;
+  background: #1f7a73;
   color: #fff;
   border: none;
   border-radius: 9999px;
   padding: 15px 38px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
   box-shadow: 0 2px 10px rgba(31, 122, 115, 0.22);
 }
 
@@ -116,7 +131,7 @@
 /* ── SECTION LABEL (global utility, repeated here for safety) ── */
 .section-label {
   display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -127,7 +142,7 @@
 
 /* ── ABOUT ──────────────────────────────────────────────── */
 .about {
-  background: #1F7A73;
+  background: #1f7a73;
   padding: 108px 0;
   text-align: center;
   position: relative;
@@ -140,13 +155,25 @@
   background: rgba(255, 255, 255, 0.04);
   pointer-events: none;
 }
-.blob-tr { top: -90px;  right: -90px; width: 320px; height: 320px; }
-.blob-bl { bottom: -70px; left: -70px; width: 240px; height: 240px; }
+.blob-tr {
+  top: -90px;
+  right: -90px;
+  width: 320px;
+  height: 320px;
+}
+.blob-bl {
+  bottom: -70px;
+  left: -70px;
+  width: 240px;
+  height: 240px;
+}
 
-.about .section-label { color: rgba(255, 255, 255, 0.60); }
+.about .section-label {
+  color: rgba(255, 255, 255, 0.6);
+}
 
 .about-title {
-  font-family: 'Hedvig Letters Serif', serif;
+  font-family: "Hedvig Letters Serif", serif;
   font-size: clamp(1.9rem, 4vw, 3rem);
   font-weight: 400;
   color: #fff;
@@ -179,7 +206,7 @@
 }
 
 .how-title {
-  font-family: 'Hedvig Letters Serif', serif;
+  font-family: "Hedvig Letters Serif", serif;
   font-size: clamp(2rem, 3.5vw, 2.75rem);
   font-weight: 400;
   color: #1a1a1a;
@@ -206,7 +233,7 @@
   height: 30px;
   border-radius: 50%;
   background: rgba(31, 122, 115, 0.08);
-  color: #1F7A73;
+  color: #1f7a73;
   font-size: 0.78rem;
   font-weight: 700;
   display: grid;
@@ -215,7 +242,7 @@
 }
 
 .step-body h5 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   color: #1a1a1a;
@@ -246,7 +273,7 @@
 
 /* ── CTA ────────────────────────────────────────────────── */
 .cta {
-  background: #1F7A73;
+  background: #1f7a73;
   padding: 108px 0;
   text-align: center;
   position: relative;
@@ -262,14 +289,26 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.cr1 { width: 420px; height: 420px; }
-.cr2 { width: 650px; height: 650px; opacity: 0.5; }
+.cr1 {
+  width: 420px;
+  height: 420px;
+}
+.cr2 {
+  width: 650px;
+  height: 650px;
+  opacity: 0.5;
+}
 
-.cta .container { position: relative; z-index: 2; }
-.cta .section-label { color: rgba(255, 255, 255, 0.60); }
+.cta .container {
+  position: relative;
+  z-index: 2;
+}
+.cta .section-label {
+  color: rgba(255, 255, 255, 0.6);
+}
 
 .cta-title {
-  font-family: 'Hedvig Letters Serif', serif;
+  font-family: "Hedvig Letters Serif", serif;
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;
   color: #fff;
@@ -293,13 +332,15 @@
   border: 1.5px solid rgba(255, 255, 255, 0.32);
   border-radius: 9999px;
   padding: 13px 30px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
   backdrop-filter: blur(6px);
-  transition: background 0.25s ease, transform 0.15s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.15s ease;
 }
 .btn-cta-solid:hover {
   background: rgba(255, 255, 255, 0.26);
@@ -315,12 +356,15 @@
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   border-radius: 9999px;
   padding: 13px 30px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.88rem;
   font-weight: 400;
   cursor: pointer;
   text-decoration: none;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.15s ease;
 }
 .btn-cta-outline:hover {
   border-color: #fff;
@@ -337,6 +381,8 @@
 
 .footer .container {
   display: flex;
+  margin-left: 10px;
+  margin-right: 10px;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -344,7 +390,7 @@
 }
 
 .footer-copy {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.55);
 }
@@ -358,34 +404,52 @@
 }
 
 .footer-links a {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.68);
   text-decoration: none;
   transition: color 0.25s ease;
 }
-.footer-links a:hover { color: #fff; }
+.footer-links a:hover {
+  color: #fff;
+}
 
 /* ── SCROLL REVEAL ──────────────────────────────────────── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.d1 { transition-delay: 0.08s; }
-.d2 { transition-delay: 0.18s; }
-.d3 { transition-delay: 0.28s; }
-.d4 { transition-delay: 0.38s; }
+.d1 {
+  transition-delay: 0.08s;
+}
+.d2 {
+  transition-delay: 0.18s;
+}
+.d3 {
+  transition-delay: 0.28s;
+}
+.d4 {
+  transition-delay: 0.38s;
+}
 
 /* ── RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 820px) {
@@ -393,7 +457,9 @@
     grid-template-columns: 1fr;
     gap: 52px;
   }
-  .how-right { order: -1; }
+  .how-right {
+    order: -1;
+  }
 }
 
 @media (max-width: 620px) {
