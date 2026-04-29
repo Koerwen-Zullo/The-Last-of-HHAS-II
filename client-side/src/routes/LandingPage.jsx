@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import NavBarPage from "./NavBarPage";
 import "../static/CSS/LandingPage.css";
 import illustrationsHome from "../static/images/illustrations_home.png";
 import illustrations2 from "../static/images/illustrations2.png";
@@ -24,8 +23,6 @@ const LandingPage = () => {
 
   return (
     <>
-      <NavBarPage />
-
       <section className="hero" id="home">
         <div className="hero-ring r1" />
         <div className="hero-ring r2" />
