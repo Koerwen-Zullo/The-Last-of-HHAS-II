@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import '../static/CSS/PatientInformation.css';
+
 const PatientInformation = () => {
   return (
     <div className="information-container">
@@ -101,7 +104,7 @@ const PatientInformation = () => {
           />
         </div>
       </div>
-      <div className="Medical Information">
+      <div className="medical-information">
         <h2>
           <strong>Medical Information</strong>
         </h2>
@@ -162,7 +165,7 @@ const PatientInformation = () => {
             placeholder="e.g. Metformin 500mg, Lisinopril 10mg (Leave blank if none)"
           />
         </div>
-        <div className="Emergency Contact">
+        <div className="emergency-contact">
           <h2>
             <strong>Emergency Contact</strong>
           </h2>
