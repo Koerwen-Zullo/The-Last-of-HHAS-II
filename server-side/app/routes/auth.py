@@ -67,50 +67,66 @@ def login():
         'profile_status' : user.is_profile_complete  
     }), 200
 
-@auth.route('/register/patient-information', methods=['POST'])
+@auth.route('/register/patient-information', methods=['POST', 'GET'])
 def patient_information():
     data = request.get_json()
 
     user_id = data.get('user_id')
-
     first_name = data.get('first_name')
     last_name = data.get('last_name')
-    date_of_birth = data.get('date_of_birth')
-    gender = data.get('gender')
-    contact_number = data.get('contact_number')
-    blood_type = data.get('blood_type')
+    dob_str = data.get('date_of_birth')
+    age = data.get('age')
+    sex = data.get('sex')
+    civil_status = data.get('civil_status')
+    nationality = data.get('nationality')
+    religion = data.get('religion')
+    mobile_number = data.get('mobile_number')
+    email_address = data.get('email_address')
+    address = data.get('address')
 
-    if not first_name or not last_name or not date_of_birth or not gender or not contact_number or not blood_type:
-        return jsonify({
-            'status' :"error",
-            'message': 'Missing required fields'
-        }), 400
+    required_fields = [first_name, last_name, dob_str, age, sex, civil_status, 
+                           nationality, religion, mobile_number, email_address, address]
     
-    middle_name = data.get('middle_name', 'N/A')
-    known_allergies = data.get('known_allergies', 'None')
-    emergency_contact_name = data.get('emergency_contact_name', 'N/A')
-    emergency_contact_number = data.get('emergency_contact_number', 'N/A')
-
+    if not all(required_fields):
+            return jsonify({
+                'status': 'error', 
+                'message': 'Missing required medical or personal fields'
+                }), 400
+    
     from datetime import datetime
-    date_of_birth = datetime.strptime(date_of_birth, '%Y-%m-%d').date()
+    date_of_birth = datetime.strptime(dob_str, '%Y-%m-%d').date()
+    
 
     patient_information = Patient(
-        user_id = user_id,
-        first_name = first_name,
-        middle_name = middle_name,
-        last_name = last_name,
-        date_of_birth = date_of_birth,
-        gender = gender,
-        contact_number = contact_number,
-        blood_type =  blood_type,
-        known_allergies = known_allergies,
-        emergency_contact_name = emergency_contact_name,
-        emergency_contact_number = emergency_contact_number
-    )
+            user_id=user_id,
+            first_name=first_name,
+            middle_name=data.get('middle_name', 'N/A'),
+            last_name=last_name,
+            suffix=data.get('suffix', 'N/A'),
+            date_of_birth=date_of_birth,
+            age=age,
+            sex=sex,
+            civil_status=civil_status,
+            nationality=nationality,
+            religion=religion,
+            mobile_number=mobile_number,
+            email_address=email_address,
+            address=address,
+            blood_type=data.get('blood_type'),
+            height=data.get('height'),
+            weight=data.get('weight'),
+            pwd_or_senior_citizen=data.get('pwd_or_senior_citizen', False),
+            known_allergies=data.get('known_allergies', 'None'),
+            medical_conditions=data.get('medical_conditions', 'None'),
+            emergency_contact_name=data.get('emergency_contact_name', 'None'),
+            emergency_contact_number=data.get('emergency_contact_number', 'None'),
+            emergency_contact_relationship=data.get('emergency_contact_relationship', 'None'),
+            emergency_contact_landline_number=data.get('emergency_contact_landline_number', 'None')
+        )
 
     database.session.add(patient_information)
 
-    user = User.query.get(user_id)
+    user = database.session.get(User, user_id)
 
     user.is_profile_complete = True
 

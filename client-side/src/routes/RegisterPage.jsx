@@ -58,6 +58,7 @@ function Register() {
         setEmailErrorMessage("");
         setPasswordErrorMessage("");
         setMessageConfirmation(data.message);
+        localStorage.setItem("current_user_id", data.user_id);
         console.log("Registration successful:", data);
 
         if (data.role === "patient") {

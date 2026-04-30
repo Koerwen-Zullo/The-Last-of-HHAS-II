@@ -1,116 +1,259 @@
 import { useEffect, useState } from "react";
-import '../static/CSS/PatientInformation.css';
+import "../static/CSS/PatientInformation.css";
 
 const PatientInformation = () => {
+  const [formData, setFormData] = useState({
+    user_id: localStorage.getItem("current_user_id") || "",
+    first_name: "",
+    middle_name: "N/A",
+    last_name: "",
+    suffix: "N/A",
+    date_of_birth: "",
+    age: "",
+    sex: "",
+    civil_status: "",
+    nationality: "",
+    religion: "",
+    mobile_number: "",
+    email_address: "",
+    address: "",
+    blood_type: "",
+    height: "",
+    weight: "",
+    pwd_or_senior_citizen: false,
+    known_allergies: "None",
+    medical_conditions: "None",
+    emergency_contact_name: "None",
+    emergency_contact_relationship: "None",
+    emergency_contact_number: "None",
+    emergency_contact_landline_number: "None",
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [messageConfirmation, setMessageConfirmation] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Stop page refresh
+    setIsLoading(true);
+
+    console.log(formData.user_id);
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:5000/api/register/patient-information",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        },
+      );
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Success: " + data.message);
+        // Maybe redirect to dashboard here
+      } else {
+        alert("Error: " + data.message);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      alert("Failed to connect to backend. Check venv/network!");
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return (
-    <div className="information-container">
+    <form className="information-container" noValidate onSubmit={handleSubmit}>
       <div className="header">
         <h1>Patient Information</h1>
         <p>Complete your personal details</p>
       </div>
+
+      {/* BASIC INFORMATION */}
       <div className="content">
         <h2>
           <strong>Basic Information</strong>
         </h2>
         <div className="content-left">
-          <label htmlFor="firstName">First Name</label>
+          <label htmlFor="first_name">First Name</label>
           <input
             type="text"
-            id="firstName"
-            name="firstName"
+            id="first_name"
+            name="first_name"
+            value={formData.first_name}
+            onChange={handleChange}
             placeholder="First Name"
             required
           />
-          <label htmlFor="middleName">Middle Name</label>
+
+          <label htmlFor="middle_name">Middle Name</label>
           <input
             type="text"
-            id="middleName"
-            name="middleName"
+            id="middle_name"
+            name="middle_name"
+            value={formData.middle_name}
+            onChange={handleChange}
             placeholder="Middle Name"
           />
-          <label htmlFor="date-of-birth">Date of Birth</label>
-          <input type="date" id="date-of-birth" name="date-of-birth" required />
+
+          <label htmlFor="date_of_birth">Date of Birth</label>
+          <input
+            type="date"
+            id="date_of_birth"
+            name="date_of_birth"
+            value={formData.date_of_birth}
+            onChange={handleChange}
+            required
+          />
+
           <label htmlFor="sex">Sex</label>
-          <select id="Sex" name="Sex" required>
+          <select
+            id="sex"
+            name="sex"
+            value={formData.sex}
+            onChange={handleChange}
+            required
+          >
             <option value="">Select Sex</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
           </select>
+
           <label htmlFor="nationality">Nationality</label>
           <input
             type="text"
             id="nationality"
             name="nationality"
+            value={formData.nationality}
+            onChange={handleChange}
             placeholder="Nationality"
             required
           />
         </div>
+
         <div className="content-right">
-          <label htmlFor="lastName">Last Name</label>
+          <label htmlFor="last_name">Last Name</label>
           <input
             type="text"
-            id="lastName"
-            name="lastName"
+            id="last_name"
+            name="last_name"
+            value={formData.last_name}
+            onChange={handleChange}
             placeholder="Last Name"
             required
           />
+
           <label htmlFor="suffix">Suffix</label>
-          <input type="text" id="suffix" name="suffix" placeholder="Suffix" />
+          <input
+            type="text"
+            id="suffix"
+            name="suffix"
+            value={formData.suffix}
+            onChange={handleChange}
+            placeholder="e.g. Jr., III"
+          />
+
           <label htmlFor="age">Age</label>
-          <input type="number" id="age" name="age" placeholder="Age" required />
-          <label htmlFor="civil-status">Civil Status</label>
-          <select id="civil-status" name="civil-status" required>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            value={formData.age}
+            onChange={handleChange}
+            placeholder="Age"
+            required
+          />
+
+          <label htmlFor="civil_status">Civil Status</label>
+          <select
+            id="civil_status"
+            name="civil_status"
+            value={formData.civil_status}
+            onChange={handleChange}
+            required
+          >
             <option value="">Select Civil Status</option>
             <option value="Single">Single</option>
             <option value="Married">Married</option>
             <option value="Divorced">Divorced</option>
             <option value="Widowed">Widowed</option>
           </select>
+
           <label htmlFor="religion">Religion</label>
           <input
             type="text"
             id="religion"
             name="religion"
+            value={formData.religion}
+            onChange={handleChange}
             placeholder="Religion"
           />
         </div>
       </div>
+
+      {/* CONTACT DETAILS */}
       <div className="contact-details">
         <h2>
           <strong>Contact Details</strong>
         </h2>
         <div className="contact-fields">
-          <label htmlFor="contact-number">Contact Number</label>
+          <label htmlFor="mobile_number">Contact Number</label>
           <input
             type="tel"
-            id="contact-number"
-            name="contact-number"
-            placeholder="Contact Number"
+            id="mobile_number"
+            name="mobile_number"
+            value={formData.mobile_number}
+            onChange={handleChange}
+            placeholder="09XX-XXX-XXXX"
+            required
           />
-          <label htmlFor="email">Email Address</label>
+
+          <label htmlFor="email_address">Email Address</label>
           <input
             type="email"
-            id="email"
-            name="email"
+            id="email_address"
+            name="email_address"
+            value={formData.email_address}
+            onChange={handleChange}
             placeholder="Email Address"
+            required
           />
+
           <label htmlFor="address">Address</label>
           <input
             type="text"
             id="address"
             name="address"
-            placeholder="Address"
+            value={formData.address}
+            onChange={handleChange}
+            placeholder="Full Address"
+            required
           />
         </div>
       </div>
+
+      {/* MEDICAL INFORMATION */}
       <div className="medical-information">
         <h2>
           <strong>Medical Information</strong>
         </h2>
         <div className="medical-fields">
-          <label htmlFor="blood-type">Blood Type</label>
-          <select id="blood-type" name="blood-type">
+          <label htmlFor="blood_type">Blood Type</label>
+          <select
+            id="blood_type"
+            name="blood_type"
+            value={formData.blood_type}
+            onChange={handleChange}
+          >
             <option value="">Select Blood Type</option>
             <option value="A+">A+</option>
             <option value="A-">A-</option>
@@ -121,93 +264,116 @@ const PatientInformation = () => {
             <option value="O+">O+</option>
             <option value="O-">O-</option>
           </select>
-          <label htmlFor="height">Height</label>
+
+          <label htmlFor="height">Height (cm)</label>
           <input
             type="number"
             id="height"
             name="height"
-            placeholder="e.g. 165cm"
+            value={formData.height}
+            onChange={handleChange}
+            placeholder="e.g. 165"
           />
-          <label htmlFor="weight">Weight</label>
+
+          <label htmlFor="weight">Weight (kg)</label>
           <input
             type="number"
             id="weight"
             name="weight"
-            placeholder="e.g. 60kg"
+            value={formData.weight}
+            onChange={handleChange}
+            placeholder="e.g. 60"
           />
-          <label htmlFor="pwd-senior">PWD/Senior Citizen</label>
-          <select id="pwd-senior" name="pwd-senior">
-            <option value="">Select Status</option>
-            <option value="PWD">PWD</option>
-            <option value="Senior Citizen">Senior Citizen</option>
-          </select>
-          <label htmlFor="allergies">Known Allergies</label>
-          <input
-            type="text"
-            id="allergies"
-            name="allergies"
-            placeholder="e.g. Penicillin, Shellfish (Leave blank if none)"
-          />
-          <label htmlFor="existing-conditions">
-            Existing Medical Conditions
+
+          <label htmlFor="pwd_or_senior_citizen">
+            PWD/Senior Citizen Status
           </label>
+          <select
+            id="pwd_or_senior_citizen"
+            name="pwd_or_senior_citizen"
+            value={formData.pwd_or_senior_citizen}
+            onChange={handleChange}
+          >
+            <option value="false">None</option>
+            <option value="true">PWD/Senior Citizen</option>
+          </select>
+
+          <label htmlFor="known_allergies">Known Allergies</label>
           <input
             type="text"
-            id="existing-conditions"
-            name="existing-conditions"
-            placeholder="e.g. Diabetes, Hypertension (Leave blank if none)"
+            id="known_allergies"
+            name="known_allergies"
+            value={formData.known_allergies}
+            onChange={handleChange}
+            placeholder="Leave blank if none"
           />
-          <label htmlFor="current-medications">Current Medications</label>
+
+          <label htmlFor="medical_conditions">Medical Conditions</label>
           <input
             type="text"
-            id="current-medications"
-            name="current-medications"
-            placeholder="e.g. Metformin 500mg, Lisinopril 10mg (Leave blank if none)"
+            id="medical_conditions"
+            name="medical_conditions"
+            value={formData.medical_conditions}
+            onChange={handleChange}
+            placeholder="e.g. Diabetes"
           />
         </div>
+
+        {/* EMERGENCY CONTACT */}
         <div className="emergency-contact">
           <h2>
             <strong>Emergency Contact</strong>
           </h2>
-          <label htmlFor="emergency-contact-name">Contact Name</label>
+          <label htmlFor="emergency_contact_name">Contact Name</label>
           <input
             type="text"
-            id="emergency-contact-name"
-            name="emergency-contact-name"
+            id="emergency_contact_name"
+            name="emergency_contact_name"
+            value={formData.emergency_contact_name}
+            onChange={handleChange}
             placeholder="Full Name"
           />
-          <label htmlFor="emergency-contact-relation">Relationship</label>
-          <select
-            id="emergency-contact-relation"
-            name="emergency-contact-relation"
-          >
-            <option value="">Select Relationship</option>
-            <option value="Parent">Parent</option>
-            <option value="Sibling">Sibling</option>
-            <option value="Spouse">Spouse</option>
-            <option value="Friend">Friend</option>
-            <option value="Other">Other</option>
-          </select>
-          <label htmlFor="emergency-contact-number">Contact Number</label>
+
+          <label htmlFor="emergency_contact_relationship">Relationship</label>
+          <input
+            type="text"
+            id="emergency_contact_relationship"
+            name="emergency_contact_relationship"
+            value={formData.emergency_contact_relationship}
+            onChange={handleChange}
+            placeholder="e.g. Parent"
+          />
+
+          <label htmlFor="emergency_contact_number">Contact Number</label>
           <input
             type="tel"
-            id="emergency-contact-number"
-            name="emergency-contact-number"
+            id="emergency_contact_number"
+            name="emergency_contact_number"
+            value={formData.emergency_contact_number}
+            onChange={handleChange}
             placeholder="09XX-XXX-XXXX"
           />
-          <label htmlFor="landline-number">Landline Number</label>
+
+          <label htmlFor="emergency_contact_landline_number">
+            Landline Number
+          </label>
           <input
             type="tel"
-            id="landline-number"
-            name="landline-number"
+            id="emergency_contact_landline_number"
+            name="emergency_contact_landline_number"
+            value={formData.emergency_contact_landline_number}
+            onChange={handleChange}
             placeholder="Optional"
           />
         </div>
+
         <div className="submit-button">
-          <button type="submit">Save Changes</button>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Saving..." : "Save Changes"}
+          </button>
         </div>
       </div>
-    </div>
+    </form>
   );
 };
 
