@@ -33,13 +33,13 @@ class Patient(database.Model):
     blood_type = database.Column(database.String(5), nullable=True)
     height = database.Column(database.Numeric(5, 2), nullable=True)
     weight = database.Column(database.Numeric(5, 2), nullable=True)
-    pwd_or_senior_citizen = database.Column(database.boolean, default=False)
+    pwd_or_senior_citizen = database.Column(database.Boolean, default=False)
     known_allergies = database.Column(database.Text, nullable=True, default='None')
     medical_conditions = database.Column(database.Text, nullable=True, default='None')
     emergency_contact_name = database.Column(database.String(255), nullable=True, default='None')
     emergency_contact_number = database.Column(database.String(15), nullable=True, default='None')
     emergency_contact_relationship = database.Column(database.String(50), nullable=True, default='None')
-    emergency_contact_landline_number = database.Column(database.String(10), nullable=True, deafult='None')
+    emergency_contact_landline_number = database.Column(database.String(10), nullable=True, default='None')
 
 
 class Doctor(database.Model):

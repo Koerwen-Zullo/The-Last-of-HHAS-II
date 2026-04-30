@@ -52,18 +52,19 @@ def login():
     password = data.get('password')
 
     user = User.query.filter_by(email=email).first()
-
+    
     if not user or not bcrypt.check_password_hash(user.password, password):
         return jsonify({
             'status': 'error',
             'message': 'Invalid email or password.'
         }), 400
-
+    
     return jsonify({
-        'status': 'success',
-        'message': 'Login successful!',
-        'user_id': user.id,
-        'role': user.role  
+        'status' : 'success',
+        'message' : 'Login successful!',
+        'user_id' : user.id,
+        'role' : user.role,
+        'profile_status' : user.is_profile_complete  
     }), 200
 
 @auth.route('/register/patient-information', methods=['POST'])
