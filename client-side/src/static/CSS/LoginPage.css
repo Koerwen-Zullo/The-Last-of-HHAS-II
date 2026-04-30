@@ -27,6 +27,8 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  margin-left: 100px;
+  margin-top: 80px;
   /* no flex: 1, no margin: 0 auto */
 }
 
@@ -105,6 +107,7 @@ label {
   border: 1px solid #e0e0e0;
   background-color: #f9f9f9;
   box-sizing: border-box;
+
 }
 
 .email-wrapper input:hover,
@@ -115,7 +118,9 @@ label {
 .forgot-password {
   display: flex;
   justify-content: flex-end; /* replaces margin-left: 470px   */
-  margin-bottom: 8px;
+  margin-top: -20px;
+  margin-bottom: 1px;
+  margin-right: 10px;
 }
 
 .forgot-password a {
