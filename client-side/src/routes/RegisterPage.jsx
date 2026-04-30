@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../static/CSS/RegisterPage.css";
 import logo from "../static/images/green_logo.png";
 import whiteLogo from "../static/images/whitelogo.png";
+import { Loader } from "lucide-react";
 
 function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailErrorMessage, setEmailErrorMessage] = useState("");
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
-  const [message, setMessage] = useState("");
+  const [messageConfirmation, setMessageConfirmation] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const navigate = useNavigate();
   useEffect(() => {
     document.body.style.backgroundColor = "#27645f";
   });
@@ -19,12 +21,24 @@ function Register() {
   const registerUser = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-    setMessage("");
+    setEmailErrorMessage("");
+    setPasswordErrorMessage("");
+    setMessageConfirmation("");
 
-    if (!email || !password) {
-      setMessage("All fields must be filled");
+    if (!email && !password) {
+      setEmailErrorMessage("Email is Empty");
+      setPasswordErrorMessage("Password is Empty");
+    }
+
+    if (!email.includes("@gmail.com")) {
+      setEmailErrorMessage("Email is invalid");
       setIsLoading(false);
       return;
+    }
+
+    if (!password && password < 7) {
+      setPasswordErrorMessage("Password is invalid");
+      setIsLoading(false);
     }
 
     try {
@@ -41,13 +55,20 @@ function Register() {
       if (response.ok) {
         setEmail("");
         setPassword("");
+        setEmailErrorMessage("");
+        setPasswordErrorMessage("");
+        setMessageConfirmation(data.message);
         console.log("Registration successful:", data);
+
+        if (data.role === "patient") {
+          navigate("/register/patient-information");
+        }
       } else {
-        setMessage(data.message);
+        setMessageConfirmation(data.message);
       }
     } catch (error) {
       console.error(error);
-      setMessage("Something went wrong. Please try again.");
+      setMessageConfirmation("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -68,7 +89,7 @@ function Register() {
           <p className="subtitle">Sign up to get started</p>
         </div>
 
-        <form onSubmit={registerUser}>
+        <form noValidate onSubmit={registerUser}>
           <label>Email Address</label>
           <div className="email-wrapper">
             <input
@@ -79,7 +100,7 @@ function Register() {
               required
             />
           </div>
-
+          {emailErrorMessage}
           <label>Password</label>
           <div className="password-wrapper">
             <input
@@ -90,13 +111,14 @@ function Register() {
               required
             />
           </div>
+          {passwordErrorMessage}
 
           <button type="submit" className="register-btn" disabled={isLoading}>
-            {isLoading ? "Registering..." : "Register"}
+            {isLoading ? <Loader /> : "Register"}
           </button>
         </form>
 
-        {message && <p className="success-msg">{message}</p>}
+        {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
 
         <p className="footer-text">
           Already have an account?{" "}

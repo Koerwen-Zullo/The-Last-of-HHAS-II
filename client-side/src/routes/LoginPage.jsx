@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Loader } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import "../static/CSS/LoginPage.css";
 import logo from "../static/images/green_logo.png";
 import whiteLogo from "../static/images/whitelogo.png";
@@ -7,23 +9,42 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [emailErrorMessage, setEmailErrorMessage] = useState("");
+  const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
   const [messageConfirmation, setMessageConfirmation] = useState("");
 
+  const navigate = useNavigate();
   useEffect(() => {
-    document.body.style.backgroundColor = "#27645f";
+    document.body.style.backgroundColor = "#27645f"; // changes background color when going to the route
   });
+
   const loginUser = async (e) => {
     e.preventDefault(); //prevents the browser from refreshing
     setIsLoading(true);
+    setEmailErrorMessage("");
+    setPasswordErrorMessage("");
     setMessageConfirmation("");
 
-    if (!email || !password) {
-      setMessageConfirmation("All fields must be filled");
+    if (!email && !password) {
+      setEmailErrorMessage("Email Field is Empty");
+      setPasswordErrorMessage("Password Field is Empty");
+      setIsLoading(false);
       return;
+    }
+
+    if (!email.includes("@gmail.com")) {
+      setEmailErrorMessage("Email is invalid");
+      setIsLoading(false);
+      return;
+    }
+    if (!password) {
+      setPasswordErrorMessage("Password is invalid");
+      setIsLoading(false);
     }
 
     try {
       const response = await fetch("http://127.0.0.1:5000/api/login", {
+        // fetch data from the backend
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -36,18 +57,27 @@ function Login() {
       if (response.ok) {
         setEmail("");
         setPassword("");
-        console.log("Login successful:", data);
         setMessageConfirmation(data.message);
+        console.log("Login successful:", data);
+
+        if (!data.is_profile_complete) {
+          navigate("/register/patient-information");
+        }
       } else {
         setMessageConfirmation(data.message);
       }
     } catch (error) {
-      console.error(error);
+      setEmail("");
+      setPassword("");
+      setEmailErrorMessage("");
+      setPasswordErrorMessage("");
       setMessageConfirmation("Something went wrong. Please Try Again.");
+      console.error(error);
     } finally {
       setIsLoading(false);
     }
   };
+
   return (
     <div className="login">
       <div className="form-container">
@@ -63,7 +93,7 @@ function Login() {
           <p className="subtitle">Sign in to your account</p>
         </div>
 
-        <form onSubmit={loginUser}>
+        <form noValidate onSubmit={loginUser}>
           <label>Email Address</label>
           <div className="email-wrapper">
             <input
@@ -74,7 +104,7 @@ function Login() {
               required
             />
           </div>
-          {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
+          {emailErrorMessage}
           <label>Password</label>
           <div className="password-wrapper">
             <input
@@ -85,13 +115,13 @@ function Login() {
               required
             />
           </div>
-          {messageConfirmation && <p className="msg">{messageConfirmation}</p>}
+          {passwordErrorMessage}
           <div className="forgot-password">
             <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
           <button type="submit" className="login-btn" disabled={isLoading}>
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? <Loader /> : "Login"}
           </button>
         </form>
 
