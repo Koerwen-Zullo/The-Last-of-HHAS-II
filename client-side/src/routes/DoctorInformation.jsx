@@ -61,11 +61,7 @@ const DoctorInformation = () => {
         <h1>Doctor Information</h1>
         <p>Use the fields below to register a doctor profile.</p>
       </div>
-
-      <p className="doctor-information-note">
-        Required fields are marked by the form structure. After submitting, the backend will save the doctor profile and mark the user profile complete.
-      </p>
-
+      <div class="divider"></div>
       <div className="section-block">
         <h2>Personal Details</h2>
         <div className="content-grid">

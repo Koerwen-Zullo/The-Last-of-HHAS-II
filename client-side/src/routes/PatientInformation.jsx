@@ -74,14 +74,12 @@ const PatientInformation = () => {
     <form className="information-container" noValidate onSubmit={handleSubmit}>
       <div className="header">
         <h1>Patient Information</h1>
-        <p>Complete your personal details</p>
+        <p>Complete your personal details.</p>
       </div>
-
+      <div className="divider"></div>
       {/* BASIC INFORMATION */}
       <div className="content">
-        <h2>
-          <strong>Basic Information</strong>
-        </h2>
+        <h2>Basic Information</h2>
         <div className="content-left">
           <label htmlFor="first_name">First Name</label>
           <input
@@ -202,9 +200,7 @@ const PatientInformation = () => {
 
       {/* CONTACT DETAILS */}
       <div className="contact-details">
-        <h2>
-          <strong>Contact Details</strong>
-        </h2>
+        <h2>Contact Details</h2>
         <div className="contact-fields">
           <label htmlFor="mobile_number">Contact Number</label>
           <input
@@ -243,9 +239,7 @@ const PatientInformation = () => {
 
       {/* MEDICAL INFORMATION */}
       <div className="medical-information">
-        <h2>
-          <strong>Medical Information</strong>
-        </h2>
+        <h2>Medical Information</h2>
         <div className="medical-fields">
           <label htmlFor="blood_type">Blood Type</label>
           <select
@@ -321,9 +315,7 @@ const PatientInformation = () => {
 
         {/* EMERGENCY CONTACT */}
         <div className="emergency-contact">
-          <h2>
-            <strong>Emergency Contact</strong>
-          </h2>
+          <h2>Emergency Contact</h2>
           <label htmlFor="emergency_contact_name">Contact Name</label>
           <input
             type="text"
