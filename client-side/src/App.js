@@ -6,6 +6,8 @@ import SideBarPage from "./routes/SideBarPage";
 import ForgotPasswordPage from "./routes/ForgotPasswordPage";
 import PatientBookingPage from "./routes/PatientBookingPage";
 import { Routes, Route } from "react-router-dom";
+import PatientInformation from "./routes/PatientInformation";
+
 function App() {
   return (
     <>
@@ -22,12 +24,22 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/navbar" element={<NavBarPage />} />
-        <Route path="/sidebar" element={<SideBarPage />} />
-        <Route path="/patient-booking" element={<PatientBookingPage />} />
+
+        <Route
+          path="/patient-booking"
+          element={
+            <>
+              <SideBarPage />
+              <PatientBookingPage />
+            </>
+          }
+        />
+        <Route
+          path="/register/patient-information"
+          element={<PatientInformation />}
+        />
       </Routes>
     </>
   );
 }
-
 export default App;

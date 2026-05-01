@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 
 from app import database, bcrypt
-from ..schema import User, Patient, Doctor, Admin
+from ..schema import User, Patient, Doctor, Admin, PatientAppointment
 
 auth = Blueprint('auth', __name__)
 
@@ -67,7 +67,7 @@ def login():
         'profile_status' : user.is_profile_complete  
     }), 200
 
-@auth.route('/register/patient-information', methods=['POST', 'GET'])
+@auth.route('/register/patient-information', methods=['POST'])
 def patient_information():
     data = request.get_json()
 
@@ -92,6 +92,14 @@ def patient_information():
                 'status': 'error', 
                 'message': 'Missing required medical or personal fields'
                 }), 400
+    
+    user = User.query.filter_by(email=email_address).first()
+
+    if user:
+        return jsonify({
+            'status' : 'error',
+            'message' : 'Email address already taken'
+        }), 400
     
     from datetime import datetime
     date_of_birth = datetime.strptime(dob_str, '%Y-%m-%d').date()
@@ -136,6 +144,51 @@ def patient_information():
         'status' : 'success',
         'message' : 'Filled out information succesfully'
     }), 202
+
+@auth.route('/patient/patient-booking', methods=['POST'])
+def patient_booking():
+    data = request.get_json()
+
+    user_id = data.get('user_id')
+    full_name = data.get('full_name')
+    appointment_date = data.get('appointment_date')
+    date_of_birth = data.get('date_of_birth')
+    doctor_id = data.get('doctor_id')
+    appointment_type = data.get('appointment_type')
+    reason_for_visit = data.get('reason_for_visit')
+
+    required = [user_id, full_name, appointment_date, date_of_birth, 
+                doctor_id, appointment_type]
+    
+    if not all(required):
+        return jsonify({
+            'status' : 'error',
+            'message' : "not all required fields have been filled out"
+        }), 404
+
+    from datetime import datetime
+    date_of_birth = datetime.strptime(date_of_birth, "%Y-%m-%d").date()
+    appointment_date = datetime.strptime(appointment_date, "%Y-%m-%d").date()
+
+    new_appointment = PatientAppointment(
+        user_id=user_id,
+        full_name=full_name,
+        appointment_date=appointment_date,
+        date_of_birth=date_of_birth,
+        doctor_id=doctor_id,
+        appointment_type=appointment_type,
+        reason_for_visit=reason_for_visit
+    )
+
+    database.session.add(new_appointment)
+
+    database.session.commit()
+
+    return jsonify({
+        'status' : 'error',
+        'message' : "Appointment successfully created!"
+    }), 200
+
 
 @auth.route('/admin/register-doctor', methods=["POST"])
 def register_doctor():
@@ -183,6 +236,7 @@ def doctor_information():
 
     user_id = data.get('user_id')
 
+    id_number = data.get('id_number')
     first_name = data.get('first_name')
     middle_name = data.get('middle_name', 'N/A')
     last_name = data.get('last_name')
@@ -205,6 +259,7 @@ def doctor_information():
 
     doctor_information = Doctor(
         user_id = user_id,
+        id_number = id_number,
         first_name = first_name,
         middle_name = middle_name,
         last_name = last_name,
@@ -229,6 +284,19 @@ def doctor_information():
         'status' : 'successful',
         'message' : 'filled out information successfully!'
     }), 202
+
+@auth.route('/get-doctors', methods=['GET'])
+def get_doctors():
+    doctors = Doctor.query.all()
+
+    output = []
+    for doctor in doctors:
+        output.append({
+            "id": doctor.id,
+            "name": doctor.full_name,
+            "specialization": doctor.specialization
+        })
+    return jsonify(output)
 
 @auth.route('admin/register-admin', methods=['POST'])
 def register_admin():

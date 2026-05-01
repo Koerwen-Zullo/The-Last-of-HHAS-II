@@ -58,6 +58,12 @@ class Doctor(database.Model):
     department = database.Column(database.String(255), nullable=True)
     years_of_experience = database.Column(database.Integer, nullable=True)
 
+    @property
+    def full_name(self):
+        if self.middle_name and self.middle_name != 'N/A':
+            return f"{self.first_name} {self.middle_name} {self.last_name}"
+        return f"{self.first_name} {self.last_name}"
+
 
 class Admin(database.Model):
     id = database.Column(database.Integer, primary_key=True)
@@ -71,10 +77,12 @@ class PatientAppointment(database.Model):
     id = database.Column(database.Integer, primary_key=True)
     user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
     full_name = database.Column(database.String(255), nullable=False)
+    appointment_date = database.Column(database.Date, nullable=False)
     date_of_birth = database.Column(database.Date, nullable=False)
-    doctor = database.Column(database.String(255), nullable=False)
+    doctor_id = database.Column(database.Integer, nullable=False)
     appointment_type = database.Column(database.String(255), nullable=False)
     reason_for_visit = database.Column(database.String(255), nullable=False)
+
 
 
 class EHR(database.Model):
