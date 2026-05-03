@@ -1,44 +1,74 @@
-import React, { useEffect, useRef, useState } from 'react';
-import '../static/CSS/SideBarPage.css';
-import { Home, Calendar, List, History, UserRound, KeyRound, LogOut } from 'lucide-react';
-import whiteLogoImg from '../static/images/whitelogo.png';
+import React, { useEffect, useRef, useState } from "react";
+import "../static/CSS/SideBarPage.css";
+import {
+  Home,
+  Calendar,
+  List,
+  History,
+  UserRound,
+  KeyRound,
+  LogOut,
+} from "lucide-react";
+import whiteLogoImg from "../static/images/whitelogo.png";
 
-export default function SideBarPage({ username = 'JUAN DELA CRUZ', active = 'home', onNavigate = () => {} }) {
+export default function SideBarPage({
+  username = "JUAN DELA CRUZ",
+  active = "home",
+  onNavigate = () => {},
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
 
   useEffect(() => {
     function handleOutside(e) {
-      if (menuOpen && menuRef.current && !menuRef.current.contains(e.target) && avatarRef.current && !avatarRef.current.contains(e.target)) {
+      if (
+        menuOpen &&
+        menuRef.current &&
+        !menuRef.current.contains(e.target) &&
+        avatarRef.current &&
+        !avatarRef.current.contains(e.target)
+      ) {
         setMenuOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
 
-  const initials = username.split(' ').map(s => s[0]).slice(0,2).join('').toUpperCase();
+  const initials = username
+    .split(" ")
+    .map((s) => s[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   const navItems = [
-    { key: 'home', label: 'Home', hint: 'Home', Icon: Home },
-    { key: 'book', label: 'Book', hint: 'Book Appointment', Icon: Calendar },
-    { key: 'queue', label: 'Queue', hint: 'Queue Status', Icon: List },
-    { key: 'history', label: 'History', hint: 'Appointment History', Icon: History },
+    { key: "home", label: "Home", hint: "Home", Icon: Home },
+    { key: "book", label: "Book", hint: "Book Appointment", Icon: Calendar },
+    { key: "queue", label: "Queue", hint: "Queue Status", Icon: List },
+    {
+      key: "history",
+      label: "History",
+      hint: "Appointment History",
+      Icon: History,
+    },
   ];
 
   return (
     <aside className="fc-sidebar" aria-label="FlexiCare sidebar">
       <div className="fc-sidebar-top">
         <div className="fc-logo">
-          <div className="fc-logo-mark"><img src={whiteLogoImg} alt="FlexiCare" /></div>
+          <div className="fc-logo-mark">
+            <img src={whiteLogoImg} alt="FlexiCare" />
+          </div>
         </div>
 
         <nav className="fc-nav" role="navigation">
           {navItems.map(({ key, label, hint, Icon }) => (
             <div
               key={key}
-              className={`fc-nav-item ${active === key ? 'active' : ''}`}
+              className={`fc-nav-item ${active === key ? "active" : ""}`}
               onClick={() => onNavigate(key)}
               role="button"
               tabIndex={0}
@@ -58,7 +88,7 @@ export default function SideBarPage({ username = 'JUAN DELA CRUZ', active = 'hom
         <div className="fc-avatar-wrap">
           <button
             className="fc-avatar"
-            onClick={() => setMenuOpen(v => !v)}
+            onClick={() => setMenuOpen((v) => !v)}
             ref={avatarRef}
             aria-haspopup="true"
             aria-expanded={menuOpen}
@@ -67,7 +97,11 @@ export default function SideBarPage({ username = 'JUAN DELA CRUZ', active = 'hom
             {initials}
           </button>
 
-          <div className={`fc-menu ${menuOpen ? 'open' : ''}`} ref={menuRef} role="menu">
+          <div
+            className={`fc-menu ${menuOpen ? "open" : ""}`}
+            ref={menuRef}
+            role="menu"
+          >
             <div className="fc-menu-card">
               <div className="fc-menu-head">
                 <div className="fc-menu-user">{username}</div>
@@ -75,11 +109,17 @@ export default function SideBarPage({ username = 'JUAN DELA CRUZ', active = 'hom
               </div>
               <div className="fc-menu-label">ACCOUNT SETTINGS</div>
               <div className="fc-menu-section">
-                <button className="fc-menu-item"><UserRound size={16} /> <span>Profile</span></button>
-                <button className="fc-menu-item"><KeyRound size={16} /> <span>Change Password</span></button>
+                <button className="fc-menu-item">
+                  <UserRound size={16} /> <span>Profile</span>
+                </button>
+                <button className="fc-menu-item">
+                  <KeyRound size={16} /> <span>Change Password</span>
+                </button>
               </div>
               <div className="fc-menu-section">
-                <button className="fc-menu-item logout"><LogOut size={16} /> <span>Log Out</span></button>
+                <button className="fc-menu-item logout">
+                  <LogOut size={16} /> <span>Log Out</span>
+                </button>
               </div>
             </div>
           </div>
@@ -88,4 +128,3 @@ export default function SideBarPage({ username = 'JUAN DELA CRUZ', active = 'hom
     </aside>
   );
 }
-

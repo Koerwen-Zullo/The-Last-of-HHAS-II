@@ -1,0 +1,40 @@
+import { Check } from "lucide-react";
+
+export default function PatientBookingStep4({ booking, onReset, data }) {
+  const doctor = data.find((d) => d.id === Number(booking.doctorId));
+  return (
+    <div className="pb-success">
+      <div className="pb-card pb-success__card">
+        <div className="pb-success__icon">
+          <Check size={40} strokeWidth={2.5} color="#fff" />
+        </div>
+        <h2>Appointment Confirmed!</h2>
+        <p className="pb-success__sub">
+          Your appointment has been successfully booked. A confirmation has been
+          sent to your contact number.
+        </p>
+        <div className="pb-success__summary">
+          {[
+            { label: "Date", value: booking.dateLabel },
+            { label: "Time", value: booking.time },
+            { label: "Doctor", value: doctor?.name || "—" },
+          ].map(({ label, value }, idx, arr) => (
+            <div
+              key={label}
+              className={`pb-success__summary-row${idx < arr.length - 1 ? " pb-success__summary-row--border" : ""}`}
+            >
+              <span className="pb-success__summary-label">{label}</span>
+              <span className="pb-success__summary-value">{value}</span>
+            </div>
+          ))}
+        </div>
+        <button
+          className="pb-btn-primary pb-btn-primary--full"
+          onClick={onReset}
+        >
+          Book Another Appointment
+        </button>
+      </div>
+    </div>
+  );
+}
