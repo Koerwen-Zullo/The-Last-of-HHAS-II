@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-
+import "../../static/CSS/PatientBooking.css";
 export default function PatientBookingStepper({ step }) {
   const steps = ["Schedule", "Details", "Confirm", "Success"];
   return (

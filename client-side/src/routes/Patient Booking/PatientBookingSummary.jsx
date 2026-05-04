@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { BookingContext } from "../context/PatientBookingContext";
+import { BookingContext } from "../../context/PatientBookingContext";
 import {
   CalendarCheck,
   Calendar,
@@ -9,13 +9,14 @@ import {
   Info,
   ArrowRight,
 } from "lucide-react";
+import "../../static/CSS/PatientBooking.css";
 export default function PbAppointmentSummary({
   onContinue,
   showButton = true,
 }) {
-  const { booking } = useContext(BookingContext);
+  const { booking, doctors } = useContext(BookingContext);
   const doctor =
-    booking.doctor?.find((d) => d.id === Number(booking.doctorId)) || null;
+    booking.doctors?.find((d) => d.id === Number(booking.doctorId)) || null;
 
   return (
     <aside className="pb-summary">

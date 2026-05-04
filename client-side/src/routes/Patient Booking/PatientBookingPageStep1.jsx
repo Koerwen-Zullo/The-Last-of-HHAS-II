@@ -1,9 +1,9 @@
 import { useContext, useState } from "react";
-import { BookingContext } from "../context/PatientBookingContext.js";
+import { BookingContext } from "../../context/PatientBookingContext.js";
 import { ChevronLeft, ChevronRight, Calendar, Info } from "lucide-react";
 import PbAppointmentSummary from "./PatientBookingSummary.jsx";
-import "../static/CSS/PatientBooking.css";
-export default function PatientBookingStep1({ onNext, data }) {
+import "../../static/CSS/PatientBooking.css";
+export default function PatientBookingStep1({ onNext }) {
   const today = new Date();
   const [calYear, setCalYear] = useState(today.getFullYear());
   const [calMonth, setCalMonth] = useState(today.getMonth());
@@ -161,7 +161,7 @@ export default function PatientBookingStep1({ onNext, data }) {
         </div>
       </div>
 
-      <PbAppointmentSummary />
+      <PbAppointmentSummary onContinue={onNext} />
     </div>
   );
 }

@@ -11,15 +11,16 @@ import {
   Check,
   Lock,
 } from "lucide-react";
-import "../static/CSS/PatientBooking.css";
+import { useContext } from "react";
+import { BookingContext } from "../../context/PatientBookingContext";
 export default function PatientBookingStep3({
-  booking,
   onConfirm,
   onBack,
   onEdit,
   data,
 }) {
-  const doctor = data.find((d) => d.id === Number(booking.doctorId)) || null;
+  const { booking, setBooking, doctors } = useContext(BookingContext);
+  const doctor = doctors.find((d) => d.id === Number(booking.doctorId)) || null;
 
   const dobFormatted = booking.dob
     ? new Date(booking.dob + "T00:00:00").toLocaleDateString("en-US", {

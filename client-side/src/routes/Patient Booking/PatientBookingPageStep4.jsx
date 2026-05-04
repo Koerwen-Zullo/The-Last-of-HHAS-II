@@ -1,7 +1,9 @@
 import { Check } from "lucide-react";
-
-export default function PatientBookingStep4({ booking, onReset, data }) {
-  const doctor = data.find((d) => d.id === Number(booking.doctorId));
+import { useContext } from "react";
+import { BookingContext } from "../../context/PatientBookingContext";
+export default function PatientBookingStep4({ onReset }) {
+  const { doctors, booking } = useContext(BookingContext);
+  const doctor = doctors.find((d) => d.id === Number(booking.doctorId));
   return (
     <div className="pb-success">
       <div className="pb-card pb-success__card">

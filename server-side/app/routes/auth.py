@@ -185,7 +185,7 @@ def patient_booking():
     database.session.commit()
 
     return jsonify({
-        'status' : 'error',
+        'status' : 'success',
         'message' : "Appointment successfully created!"
     }), 200
 

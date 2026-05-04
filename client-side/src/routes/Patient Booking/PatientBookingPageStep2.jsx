@@ -10,16 +10,10 @@ import {
   Lock,
 } from "lucide-react";
 import PbAppointmentSummary from "./PatientBookingSummary";
-import { BookingContext } from "../context/PatientBookingContext";
-import "../static/CSS/PatientBooking.css";
-export default function PatientBookingStep2({
-  booking,
-  setBooking,
-  onNext,
-  onBack,
-  data,
-}) {
-  const { appointment_types } = useContext(BookingContext);
+import { BookingContext } from "../../context/PatientBookingContext";
+export default function PatientBookingStep2({ onNext, onBack, data }) {
+  const { appointment_types, booking, setBooking, doctors } =
+    useContext(BookingContext);
   const [notes, setNotes] = useState(booking.notes || "");
 
   const update = (field) => (e) =>
@@ -111,7 +105,7 @@ export default function PatientBookingStep2({
                   className="pb-form__select"
                   value={booking.doctorId || ""}
                   onChange={(e) => {
-                    const selected = data.find(
+                    const selected = doctors.find(
                       (d) => d.id === Number(e.target.value),
                     );
 
@@ -124,7 +118,7 @@ export default function PatientBookingStep2({
                 >
                   <option value="">Select a doctor</option>
 
-                  {data.map((d) => (
+                  {doctors.map((d) => (
                     <option key={d.id} value={d.id}>
                       {d.name} — {d.specialization}
                     </option>

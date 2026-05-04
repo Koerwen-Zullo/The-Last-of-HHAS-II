@@ -53,6 +53,21 @@ const step_headers = [
   { title: "Book Appointment", sub: "Review your details before confirming" },
   { title: "Booking Complete", sub: "Your appointment has been confirmed" },
 ];
+export const InitialBooking = {
+  selectedDay: null,
+  selectedMonth: null,
+  selectedYear: null,
+  dateLabel: "",
+  dateFull: "",
+  time: "",
+  fullName: "",
+  dob: "",
+  contact: "",
+  doctorId: "",
+  appointmentType: "",
+  notes: "",
+};
+
 export const BookingContext = createContext();
 
 export const BookingProvider = ({ children }) => {
@@ -125,11 +140,8 @@ export const BookingProvider = ({ children }) => {
     const data = await res.json();
 
     if (!res.ok) {
-      console.error("FAILED:", data);
       return false;
     }
-
-    console.log("SUCCESS:", data);
     return true;
   };
 
