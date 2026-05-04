@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "../static/CSS/PatientInformation.css";
+import SideBarPage from "./SideBarPage";
 
 const PatientInformation = () => {
   const [formData, setFormData] = useState({
