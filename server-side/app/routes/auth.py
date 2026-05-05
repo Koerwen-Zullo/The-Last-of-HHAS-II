@@ -5,6 +5,12 @@ from ..schema import User, Patient, Doctor, Admin, PatientAppointment
 
 auth = Blueprint('auth', __name__)
 
+
+def _format_date(date_value):
+    if not date_value:
+        return None
+    return date_value.strftime('%b %d, %Y')
+
 @auth.route('/register', methods=['POST'])
 def register_patient():
     data = request.get_json()
@@ -291,14 +297,19 @@ def get_doctors():
 
     output = []
     for doctor in doctors:
+        user = User.query.get(doctor.user_id)
         output.append({
             "id": doctor.id,
             "name": doctor.full_name,
-            "specialization": doctor.specialization
+            "email": user.email if user else None,
+            "phone": doctor.contact_number,
+            "specialty": doctor.specialization,
+            "specialization": doctor.specialization,
+            "registeredOn": None
         })
     return jsonify(output)
 
-@auth.route('admin/register-admin', methods=['POST'])
+@auth.route('/admin/register-admin', methods=['POST'])
 def register_admin():
     data = request.get_json()
 
@@ -334,7 +345,7 @@ def register_admin():
         'is_profile_complete' : new_admin.is_profile_complete
     }), 201   
 
-@auth.route('admin/admin-information', methods=['POST'])
+@auth.route('/admin/admin-information', methods=['POST'])
 def admin_information():
     data = request.get_json()
 
@@ -366,3 +377,85 @@ def admin_information():
         'status' : 'success',
         'message' : 'filled out admin information successfully.'
     }), 202
+
+
+@auth.route('/admin/admins', methods=['GET'])
+def get_admins():
+    # Returns a lightweight admin list used by the Admin View Admins table.
+    admins = Admin.query.order_by(Admin.id.desc()).all()
+
+    output = []
+    for admin in admins:
+        user = User.query.get(admin.user_id)
+        output.append({
+            'id': admin.id,
+            'name': f"{admin.first_name} {admin.last_name}".strip(),
+            'email': user.email if user else None,
+            # Placeholder until a real created/joined date column is available.
+            'joinedOn': None
+        })
+
+    return jsonify(output), 200
+
+
+@auth.route('/admin/dashboard-summary', methods=['GET'])
+def admin_dashboard_summary():
+    # Returns aggregate metrics and recent activity for the Admin Overview dashboard.
+    doctor_count = Doctor.query.count()
+    admin_count = Admin.query.count()
+    appointment_count = PatientAppointment.query.count()
+    active_users = User.query.count()
+
+    recent_doctors_rows = Doctor.query.order_by(Doctor.id.desc()).limit(5).all()
+    recent_admin_rows = Admin.query.order_by(Admin.id.desc()).limit(5).all()
+
+    recent_doctors = []
+    for doctor in recent_doctors_rows:
+        user = User.query.get(doctor.user_id)
+        recent_doctors.append({
+            'id': doctor.id,
+            'name': doctor.full_name,
+            'specialty': doctor.specialization,
+            'email': user.email if user else None,
+            'date': _format_date(doctor.date_of_birth)
+        })
+
+    recent_admins = []
+    for admin in recent_admin_rows:
+        user = User.query.get(admin.user_id)
+        recent_admins.append({
+            'id': admin.id,
+            'name': f"{admin.first_name} {admin.last_name}".strip(),
+            'email': user.email if user else None,
+            'date': None
+        })
+
+    # Demo trend series for chart rendering on the frontend.
+    registrations = [
+        {'date': 'May 22', 'doctors': 3, 'admins': 1},
+        {'date': 'May 23', 'doctors': 4, 'admins': 2},
+        {'date': 'May 24', 'doctors': 6, 'admins': 2},
+        {'date': 'May 25', 'doctors': 5, 'admins': 3},
+        {'date': 'May 26', 'doctors': 7, 'admins': 4},
+        {'date': 'May 27', 'doctors': 8, 'admins': 3},
+        {'date': 'May 28', 'doctors': 9, 'admins': 4},
+    ]
+
+    # Payload grouped by dashboard widgets: summary cards, donut/chart data, and recent tables.
+    return jsonify({
+        'stats': {
+            'totalDoctors': doctor_count,
+            'totalAdmins': admin_count,
+            'appointmentsThisWeek': appointment_count,
+            'activeUsers': active_users,
+        },
+        'doctorOverview': {
+            'active': doctor_count,
+            'inactive': 0,
+            'pending': 0,
+            'total': doctor_count,
+        },
+        'registrations': registrations,
+        'recentDoctors': recent_doctors,
+        'recentAdmins': recent_admins,
+    }), 200

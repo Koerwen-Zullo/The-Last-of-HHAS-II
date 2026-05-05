@@ -12,6 +12,10 @@ import PatientBookingStep1 from "./routes/Patient Booking/PatientBookingPageStep
 import PatientBookingStep2 from "./routes/Patient Booking/PatientBookingPageStep2";
 import PatientBookingStep3 from "./routes/Patient Booking/PatientBookingPageStep3";
 import PatientBookingStep4 from "./routes/Patient Booking/PatientBookingPageStep4";
+import AdminPage from "./routes/AdminPage";
+import AdminViewAdmins from "./routes/AdminViewAdmins";
+import AdminViewDoctors from "./routes/AdminViewDoctors";
+
 
 function App() {
   return (
@@ -66,8 +70,13 @@ function App() {
           path="/register/patient-information"
           element={<PatientInformation />}
         />
+
+        <Route path="/admin-page" element={<AdminPage />} />
+        <Route path="/admin-view-admins" element={<AdminViewAdmins />} />
+        <Route path="/admin-view-doctors" element={<AdminViewDoctors />} />
       </Routes>
     </BookingProvider>
   );
 }
 export default App;
+
