@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader } from "lucide-react";
+import { Loader, RollerCoaster } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import "../static/CSS/LoginPage.css";
 import logo from "../static/images/green_logo.png";
@@ -58,10 +58,11 @@ function Login() {
         setEmail("");
         setPassword("");
         setMessageConfirmation(data.message);
-        console.log("Login successful:", data);
-
-        if (!data.is_profile_complete) {
-          navigate("/register/patient-information");
+        if (data.role === "patient") {
+          navigate("/patient-dashboard");
+        } else if (data.role === "admin") {
+          navigate("/admin-dashboard");
+        } else if (data.role === "doctor") {
         }
       } else {
         setMessageConfirmation(data.message);

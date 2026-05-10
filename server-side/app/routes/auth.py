@@ -68,7 +68,6 @@ def login():
     return jsonify({
         'status' : 'success',
         'message' : 'Login successful!',
-        'user_id' : user.id,
         'role' : user.role,
         'profile_status' : user.is_profile_complete  
     }), 200
@@ -137,10 +136,11 @@ def patient_information():
             emergency_contact_relationship=data.get('emergency_contact_relationship', 'None'),
             emergency_contact_landline_number=data.get('emergency_contact_landline_number', 'None')
         )
-
+    print(patient_information)
+    
     database.session.add(patient_information)
-
-    user = database.session.get(User, user_id)
+    
+    user = User.query.get(user_id)
 
     user.is_profile_complete = True
 
@@ -148,7 +148,8 @@ def patient_information():
 
     return jsonify({
         'status' : 'success',
-        'message' : 'Filled out information succesfully'
+        'message' : 'Filled out information succesfully',
+        'is_profile_complete' : True
     }), 202
 
 @auth.route('/patient/patient-booking', methods=['POST'])
@@ -335,15 +336,6 @@ def register_admin():
         is_profile_complete = False
     )
 
-    database.session.add(new_admin)
-    database.session.commit()
-
-    return jsonify({
-        'status' : 'success',
-        'message' : "admin successfully registered!",
-        'user_id' : new_admin.id,
-        'is_profile_complete' : new_admin.is_profile_complete
-    }), 201   
 
 @auth.route('/admin/admin-information', methods=['POST'])
 def admin_information():
@@ -377,7 +369,6 @@ def admin_information():
         'status' : 'success',
         'message' : 'filled out admin information successfully.'
     }), 202
-
 
 @auth.route('/admin/admins', methods=['GET'])
 def get_admins():

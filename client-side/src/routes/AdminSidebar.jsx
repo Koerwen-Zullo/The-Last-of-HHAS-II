@@ -5,7 +5,10 @@ import "../static/CSS/SideBarPage.css";
 import whiteLogoImg from "../static/images/whitelogo.png";
 
 // Shared sidebar navigation for the admin pages.
-export default function AdminSidebar({ username = "ADMINISTRATOR", active = "overview" }) {
+export default function AdminSidebar({
+  username = "ADMINISTRATOR",
+  active = "overview",
+}) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -35,14 +38,32 @@ export default function AdminSidebar({ username = "ADMINISTRATOR", active = "ove
     .toUpperCase();
 
   const navItems = [
-    { key: "overview", label: "Overview", hint: "Overview", Icon: Home, path: "/admin-page" },
-    { key: "doctors", label: "View Doctors", hint: "View Doctors", Icon: UserRound, path: "/admin-view-doctors" },
-    { key: "admins", label: "View Admins", hint: "View Admins", Icon: Users, path: "/admin-view-admins" },
+    {
+      key: "overview",
+      label: "Overview",
+      hint: "Overview",
+      Icon: Home,
+      path: "/admin-page",
+    },
+    {
+      key: "doctors",
+      label: "View Doctors",
+      hint: "View Doctors",
+      Icon: UserRound,
+      path: "/admin-view-doctors",
+    },
+    {
+      key: "admins",
+      label: "View Admins",
+      hint: "View Admins",
+      Icon: Users,
+      path: "/admin-view-admins",
+    },
   ];
 
   function handleLogout() {
     // Navigate to LoginPage when logging out from admin menu
-    navigate('/login');
+    navigate("/login");
   }
 
   return (
@@ -94,7 +115,11 @@ export default function AdminSidebar({ username = "ADMINISTRATOR", active = "ove
             {initials}
           </button>
 
-          <div className={`fc-menu ${menuOpen ? "open" : ""}`} ref={menuRef} role="menu">
+          <div
+            className={`fc-menu ${menuOpen ? "open" : ""}`}
+            ref={menuRef}
+            role="menu"
+          >
             <div className="fc-menu-card">
               <div className="fc-menu-head">
                 <div className="fc-menu-user">{username}</div>

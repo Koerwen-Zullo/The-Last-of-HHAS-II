@@ -12,10 +12,8 @@ import PatientBookingStep1 from "./routes/Patient Booking/PatientBookingPageStep
 import PatientBookingStep2 from "./routes/Patient Booking/PatientBookingPageStep2";
 import PatientBookingStep3 from "./routes/Patient Booking/PatientBookingPageStep3";
 import PatientBookingStep4 from "./routes/Patient Booking/PatientBookingPageStep4";
-import AdminPage from "./routes/AdminPage";
-import AdminViewAdmins from "./routes/AdminViewAdmins";
-import AdminViewDoctors from "./routes/AdminViewDoctors";
-
+import PatientDashboard from "./routes/PatientDashboard";
+import AdminDashboard from "./routes/AdminDashboard";
 
 function App() {
   return (
@@ -34,10 +32,28 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route
+          path="/patient-dashboard"
+          element={
+            <>
+              <PatientDashboard />
+            </>
+          }
+        />
+        <Route
+          path="/patient-booking"
+          element={
+            <>
+              {<SideBarPage />}
+              {<PatientBooking />}
+            </>
+          }
+        />
+        <Route
           path="/patient-booking/step-1"
           element={
             <>
-              <SideBarPage /> <PatientBooking />
+              {<SideBarPage />}
+              {<PatientBooking />}
             </>
           }
         />
@@ -45,7 +61,8 @@ function App() {
           path="/patient-booking/step-2"
           element={
             <>
-              <SideBarPage /> <PatientBooking />
+              {<SideBarPage />}
+              {<PatientBooking />}
             </>
           }
         />
@@ -53,7 +70,8 @@ function App() {
           path="/patient-booking/step-3"
           element={
             <>
-              <SideBarPage /> <PatientBooking />
+              {<SideBarPage />}
+              {<PatientBooking />}
             </>
           }
         />
@@ -61,22 +79,19 @@ function App() {
           path="/patient-booking/step-4"
           element={
             <>
-              <SideBarPage /> <PatientBooking />
+              {<SideBarPage />}
+              {<PatientBooking />}
             </>
           }
         />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
 
         <Route
           path="/register/patient-information"
           element={<PatientInformation />}
         />
-
-        <Route path="/admin-page" element={<AdminPage />} />
-        <Route path="/admin-view-admins" element={<AdminViewAdmins />} />
-        <Route path="/admin-view-doctors" element={<AdminViewDoctors />} />
       </Routes>
     </BookingProvider>
   );
 }
 export default App;
-

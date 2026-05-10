@@ -33,7 +33,7 @@ class Patient(database.Model):
     blood_type = database.Column(database.String(5), nullable=True)
     height = database.Column(database.Numeric(5, 2), nullable=True)
     weight = database.Column(database.Numeric(5, 2), nullable=True)
-    pwd_or_senior_citizen = database.Column(database.Boolean, default=False)
+    pwd_or_senior_citizen = database.Column(database.String(255), default='N/A')
     known_allergies = database.Column(database.Text, nullable=True, default='None')
     medical_conditions = database.Column(database.Text, nullable=True, default='None')
     emergency_contact_name = database.Column(database.String(255), nullable=True, default='None')
@@ -98,3 +98,4 @@ class EHR(database.Model):
     notes = database.Column(database.Text, nullable=True)
     follow_up_date = database.Column(database.Date, nullable=True)
     created_at = database.Column(database.DateTime, default=datetime.utcnow)
+

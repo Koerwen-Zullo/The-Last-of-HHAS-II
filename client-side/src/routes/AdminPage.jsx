@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import AdminSidebar from "./AdminSidebar";
-import "../static/CSS/AdminPage.css";
 
 // Admin dashboard overview showing summary stats and recent activity.
 export default function AdminPage() {
@@ -38,7 +37,7 @@ export default function AdminPage() {
     activeUsers: 0,
   };
 
-// hardcoded trends for demo purposes - replace with real data if available
+  // hardcoded trends for demo purposes - replace with real data if available
   const cards = [
     {
       label: "Total Doctors",
@@ -84,11 +83,14 @@ export default function AdminPage() {
     }
 
     const maxY = Math.max(
-      ...registrations.map((row) => Math.max(row.doctors || 0, row.admins || 0)),
-      1
+      ...registrations.map((row) =>
+        Math.max(row.doctors || 0, row.admins || 0),
+      ),
+      1,
     );
 
-    const stepX = registrations.length > 1 ? 520 / (registrations.length - 1) : 0;
+    const stepX =
+      registrations.length > 1 ? 520 / (registrations.length - 1) : 0;
 
     const doctors = registrations
       .map((row, index) => {
@@ -117,7 +119,9 @@ export default function AdminPage() {
         <div className="admin-title-row">
           <div>
             <h1 className="admin-title">Admin Overview</h1>
-            <p className="admin-subtitle">Welcome back! Here's what's happening in the system today.</p>
+            <p className="admin-subtitle">
+              Welcome back! Here's what's happening in the system today.
+            </p>
           </div>
           <button className="admin-date-btn">
             <Calendar size={14} />
@@ -128,7 +132,11 @@ export default function AdminPage() {
         <section className="admin-cards">
           {loading && <div className="admin-muted">Loading dashboard...</div>}
           {cards.map((card) => (
-            <article className="admin-stat-card" key={card.label} data-tone={card.tone}>
+            <article
+              className="admin-stat-card"
+              key={card.label}
+              data-tone={card.tone}
+            >
               <div className="admin-stat-top">
                 <div className="admin-stat-icon">
                   <card.icon size={18} />
@@ -154,11 +162,23 @@ export default function AdminPage() {
               <button className="admin-chip">This Month</button>
             </div>
             <div className="admin-donut-wrap">
-              <div className="admin-donut" aria-label="Doctors distribution chart" />
+              <div
+                className="admin-donut"
+                aria-label="Doctors distribution chart"
+              />
               <ul className="admin-legend">
-                <li><span className="dot active" />Active <em>9 (75%)</em></li>
-                <li><span className="dot inactive" />Inactive <em>2 (16.7%)</em></li>
-                <li><span className="dot pending" />Pending <em>1 (8.3%)</em></li>
+                <li>
+                  <span className="dot active" />
+                  Active <em>9 (75%)</em>
+                </li>
+                <li>
+                  <span className="dot inactive" />
+                  Inactive <em>2 (16.7%)</em>
+                </li>
+                <li>
+                  <span className="dot pending" />
+                  Pending <em>1 (8.3%)</em>
+                </li>
               </ul>
             </div>
           </article>
@@ -170,15 +190,16 @@ export default function AdminPage() {
             </div>
             <div className="admin-chart-box">
               <div className="admin-chart-grid" />
-              <svg viewBox="0 0 560 220" className="admin-chart-svg" aria-label="Registrations chart">
+              <svg
+                viewBox="0 0 560 220"
+                className="admin-chart-svg"
+                aria-label="Registrations chart"
+              >
                 <polyline
                   points={chartPoints.doctors}
                   className="line doctors"
                 />
-                <polyline
-                  points={chartPoints.admins}
-                  className="line admins"
-                />
+                <polyline points={chartPoints.admins} className="line admins" />
               </svg>
             </div>
           </article>
@@ -188,7 +209,12 @@ export default function AdminPage() {
           <article className="admin-panel">
             <div className="admin-panel-head">
               <h2 className="admin-panel-title">Recent Doctors</h2>
-              <button className="admin-link-btn" onClick={() => navigate("/admin-view-doctors")}>View All</button>
+              <button
+                className="admin-link-btn"
+                onClick={() => navigate("/admin-view-doctors")}
+              >
+                View All
+              </button>
             </div>
             <table className="admin-table">
               <tbody>
@@ -196,7 +222,9 @@ export default function AdminPage() {
                   <tr key={doctor.id || doctor.email}>
                     <td>
                       <div className="admin-user-row">
-                        <div className="admin-mini-avatar">{doctor.name?.split(" ")[1]?.[0] || "D"}</div>
+                        <div className="admin-mini-avatar">
+                          {doctor.name?.split(" ")[1]?.[0] || "D"}
+                        </div>
                         <div>
                           <strong>{doctor.name || "-"}</strong>
                           <small>{doctor.specialty || "-"}</small>
@@ -214,7 +242,12 @@ export default function AdminPage() {
           <article className="admin-panel">
             <div className="admin-panel-head">
               <h2 className="admin-panel-title">Recent Admins</h2>
-              <button className="admin-link-btn" onClick={() => navigate("/admin-view-admins")}>View All</button>
+              <button
+                className="admin-link-btn"
+                onClick={() => navigate("/admin-view-admins")}
+              >
+                View All
+              </button>
             </div>
             <table className="admin-table">
               <tbody>
@@ -222,7 +255,9 @@ export default function AdminPage() {
                   <tr key={admin.id || admin.email}>
                     <td>
                       <div className="admin-user-row">
-                        <div className="admin-mini-avatar admin">{admin.name?.split(" ")[1]?.[0] || "A"}</div>
+                        <div className="admin-mini-avatar admin">
+                          {admin.name?.split(" ")[1]?.[0] || "A"}
+                        </div>
                         <strong>{admin.name || "-"}</strong>
                       </div>
                     </td>

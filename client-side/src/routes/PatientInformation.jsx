@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import "../static/CSS/PatientInformation.css";
 import SideBarPage from "./SideBarPage";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const PatientInformation = () => {
   const [formData, setFormData] = useState({
-    user_id: localStorage.getItem("current_user_id") || "",
+    user_id: localStorage.getItem("user_id") || "",
     first_name: "",
     middle_name: "N/A",
     last_name: "",
@@ -21,7 +22,7 @@ const PatientInformation = () => {
     blood_type: "",
     height: "",
     weight: "",
-    pwd_or_senior_citizen: false,
+    pwd_or_senior_citizen: "N/A",
     known_allergies: "None",
     medical_conditions: "None",
     emergency_contact_name: "None",
@@ -31,6 +32,7 @@ const PatientInformation = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [messageConfirmation, setMessageConfirmation] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -60,7 +62,8 @@ const PatientInformation = () => {
 
       if (response.ok) {
         alert("Success: " + data.message);
-        // Maybe redirect to dashboard here
+        if (data.is_profile_completed) {
+        }
       } else {
         alert("Error: " + data.message);
       }
@@ -289,8 +292,9 @@ const PatientInformation = () => {
             value={formData.pwd_or_senior_citizen}
             onChange={handleChange}
           >
-            <option value="false">None</option>
-            <option value="true">PWD/Senior Citizen</option>
+            <option value={"N/A"}>None</option>
+            <option value="PWD">PWD</option>
+            <option value="Senior Citizen">Senior Citizen</option>
           </select>
 
           <label htmlFor="known_allergies">Known Allergies</label>

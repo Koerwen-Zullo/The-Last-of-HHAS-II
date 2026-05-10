@@ -90,7 +90,7 @@ export default function PatientBooking() {
           <PatientBookingStep4
             onReset={() => {
               setBooking(InitialBooking);
-              goToStep(1);
+              navigate("/patient-dashboard");
             }}
           />
         )}

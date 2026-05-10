@@ -13,7 +13,7 @@ import whiteLogoImg from "../static/images/whitelogo.png";
 
 export default function SideBarPage({
   username = "JUAN DELA CRUZ",
-  active = "home",
+  active = "book",
   onNavigate = () => {},
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
