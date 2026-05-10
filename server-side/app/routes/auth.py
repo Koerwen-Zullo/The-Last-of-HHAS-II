@@ -329,12 +329,24 @@ def register_admin():
             'message' : 'email already registered'
         }), 409
     
+    hashed_password = bcrypt.generate_password_hash(admin_password).decode('utf-8')
     new_admin = User(
         email = admin_email,
-        password = admin_password,
+        password = hashed_password,
         role = 'admin',
         is_profile_complete = False
     )
+
+    database.session.add(new_admin)
+    database.session.commit()
+
+    return jsonify({
+        'status' : 'success',
+        'message' : 'Registered admin successfully!',
+        'user_id' : new_admin.id,
+        'role' : new_admin.role,
+        'is_profile_complete': new_admin.is_profile_complete
+    }), 201
 
 
 @auth.route('/admin/admin-information', methods=['POST'])

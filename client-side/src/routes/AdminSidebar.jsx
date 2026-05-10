@@ -1,16 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Home, UserRound, Users, LogOut, KeyRound } from "lucide-react";
+import { Home, UserRound, Users, User, KeyRound, LogOut } from "lucide-react";
+
 import "../static/CSS/SideBarPage.css";
 import whiteLogoImg from "../static/images/whitelogo.png";
 
-// Shared sidebar navigation for the admin pages.
 export default function AdminSidebar({
   username = "ADMINISTRATOR",
-  active = "overview",
+  active = "home",
+  onNavigate = () => {},
 }) {
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
 
@@ -26,68 +26,61 @@ export default function AdminSidebar({
         setMenuOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
 
   const initials = username
     .split(" ")
-    .map((part) => part[0])
+    .map((s) => s[0])
     .slice(0, 2)
     .join("")
     .toUpperCase();
 
+  // SAME PATTERN AS PATIENT SIDEBAR
   const navItems = [
+    { key: "home", label: "Home", hint: "Home", Icon: Home },
+    { key: "doctors", label: "Doctors", hint: "View Doctors", Icon: UserRound },
+    { key: "admins", label: "Admins", hint: "View Admins", Icon: Users },
     {
-      key: "overview",
-      label: "Overview",
-      hint: "Overview",
-      Icon: Home,
-      path: "/admin-page",
+      key: "registeradmins",
+      label: "Register Admin",
+      hint: "Register Admin",
+      Icon: User,
     },
     {
-      key: "doctors",
-      label: "View Doctors",
-      hint: "View Doctors",
-      Icon: UserRound,
-      path: "/admin-view-doctors",
-    },
-    {
-      key: "admins",
-      label: "View Admins",
-      hint: "View Admins",
-      Icon: Users,
-      path: "/admin-view-admins",
+      key: "registerdoctors",
+      label: "Register Doctor",
+      hint: "Register Doctor",
+      Icon: User,
     },
   ];
 
   function handleLogout() {
-    // Navigate to LoginPage when logging out from admin menu
-    navigate("/login");
+    console.log("logout");
   }
 
   return (
-    <aside className="fc-sidebar" aria-label="FlexiCare admin sidebar">
+    <aside className="fc-sidebar" aria-label="Admin sidebar">
+      {/* TOP */}
       <div className="fc-sidebar-top">
-        <div
-          className="fc-logo"
-          onClick={() => navigate("/admin-page")}
-          role="button"
-          tabIndex={0}
-          aria-label="Go to admin overview"
-          title="Go to admin overview"
-        >
+        {/* LOGO (same behavior style) */}
+        <div className="fc-logo">
           <div className="fc-logo-mark">
-            <img src={whiteLogoImg} alt="FlexiCare" />
+            <img src={whiteLogoImg} alt="Logo" />
           </div>
         </div>
 
+        {/* NAV */}
         <nav className="fc-nav" role="navigation">
-          {navItems.map(({ key, label, hint, Icon, path }) => (
+          {navItems.map(({ key, label, hint, Icon }) => (
             <div
               key={key}
               className={`fc-nav-item ${active === key ? "active" : ""}`}
-              onClick={() => navigate(path)}
+              onClick={() => {
+                onNavigate(key);
+              }}
               role="button"
               tabIndex={0}
               aria-label={hint}
@@ -96,12 +89,14 @@ export default function AdminSidebar({
               <span className="fc-icon-wrap" aria-hidden>
                 <Icon size={18} className="fc-icon" />
               </span>
+
               <div className="fc-label">{label}</div>
             </div>
           ))}
         </nav>
       </div>
 
+      {/* BOTTOM (same pattern as patient sidebar) */}
       <div className="fc-sidebar-bottom">
         <div className="fc-avatar-wrap">
           <button
@@ -123,17 +118,22 @@ export default function AdminSidebar({
             <div className="fc-menu-card">
               <div className="fc-menu-head">
                 <div className="fc-menu-user">{username}</div>
-                <div className="fc-menu-divider" aria-hidden />
+                <div className="fc-menu-divider" />
               </div>
+
               <div className="fc-menu-label">ACCOUNT SETTINGS</div>
+
               <div className="fc-menu-section">
                 <button className="fc-menu-item">
-                  <KeyRound size={16} /> <span>Change Password</span>
+                  <KeyRound size={16} />
+                  <span>Change Password</span>
                 </button>
               </div>
+
               <div className="fc-menu-section">
                 <button className="fc-menu-item logout" onClick={handleLogout}>
-                  <LogOut size={16} /> <span>Log Out</span>
+                  <LogOut size={16} />
+                  <span>Log Out</span>
                 </button>
               </div>
             </div>

@@ -1,6 +1,5 @@
 /* FIXED */
 
-
 :root {
   --fc-width: 80px;
   --fc-bg: #1f7a73;
@@ -21,7 +20,7 @@
   align-items: center;
   padding: 20px 10px;
   box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   position: fixed;
   left: 0;
   top: 0;
@@ -93,7 +92,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .fc-nav-item .fc-icon {
@@ -169,10 +170,12 @@
   position: absolute;
   left: calc(var(--fc-width) + 10px);
   bottom: 0;
-  pointer-events: none;
+  pointer-events: auto;
   opacity: 0;
   transform: translateY(6px) scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .fc-menu.open {
@@ -234,7 +237,7 @@
   font-weight: 600;
   color: #506266;
   font-size: 0.85rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   transition: 0.15s ease;
   display: flex;
   align-items: center;
@@ -267,7 +270,7 @@
     height: 100vh;
     background: transparent;
     box-shadow: none;
-    pointer-events: none;
+    pointer-events: auto;
     padding: 0;
   }
 

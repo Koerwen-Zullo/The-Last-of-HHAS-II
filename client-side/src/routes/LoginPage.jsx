@@ -63,6 +63,7 @@ function Login() {
         } else if (data.role === "admin") {
           navigate("/admin-dashboard");
         } else if (data.role === "doctor") {
+          navigate("/doctor-dashboard");
         }
       } else {
         setMessageConfirmation(data.message);

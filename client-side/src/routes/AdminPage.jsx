@@ -8,6 +8,7 @@ import {
   Activity,
   ArrowUpRight,
 } from "lucide-react";
+import "../static/CSS/AdminPage.css";
 import AdminSidebar from "./AdminSidebar";
 
 // Admin dashboard overview showing summary stats and recent activity.
@@ -113,8 +114,6 @@ export default function AdminPage() {
 
   return (
     <div className="admin-root">
-      <AdminSidebar active="overview" />
-
       <main className="admin-content">
         <div className="admin-title-row">
           <div>
