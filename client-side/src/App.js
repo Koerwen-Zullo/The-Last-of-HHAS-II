@@ -14,6 +14,7 @@ import PatientBookingStep3 from "./routes/Patient Booking/PatientBookingPageStep
 import PatientBookingStep4 from "./routes/Patient Booking/PatientBookingPageStep4";
 import PatientDashboard from "./routes/PatientDashboard";
 import AdminDashboard from "./routes/AdminDashboard";
+import DoctorDashboard from "./routes/DoctorDashboard";
 
 function App() {
   return (
@@ -85,7 +86,7 @@ function App() {
           }
         />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
-
+        <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
         <Route
           path="/register/patient-information"
           element={<PatientInformation />}

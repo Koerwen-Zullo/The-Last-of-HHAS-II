@@ -146,13 +146,25 @@ export const BookingProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    // This function runs once when the component "mounts"
-    fetch("http://127.0.0.1:5000/api/get-doctors") // Your Flask URL
-      .then((res) => res.json())
-      .then((data) => {
-        setDoctors(data); // Put the DB data into state
-      })
-      .catch((err) => console.error("Error fetching doctors:", err));
+    // Async function to fetch doctors
+    const fetchDoctors = async () => {
+      try {
+        const res = await fetch("http://127.0.0.1:5000/api/get-doctors");
+        const data = await res.json();
+
+        if (!res.ok) {
+          setDoctors([]);
+          return;
+        }
+
+        setDoctors(data.doctors);
+      } catch (err) {
+        console.error("Error fetching doctors:", err);
+        setDoctors([]);
+      }
+    };
+
+    fetchDoctors();
   }, []);
 
   return (

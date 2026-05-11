@@ -211,10 +211,6 @@ export default function PatientBookingStep2({ onNext, onBack, data }) {
     onNext();
   };
 
-  // =========================
-  // RENDER
-  // =========================
-
   return (
     <div className="pb-body pb-body--has-sidebar">
       <div>

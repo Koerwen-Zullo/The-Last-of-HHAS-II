@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
-
+from flask_jwt_extended import create_access_token, get_jwt_identity, jwt_required
 from app import database, bcrypt
-from ..schema import User, Patient, Doctor, Admin, PatientAppointment
+from ..schema import User, Patient, Doctor, Admin, PatientAppointment, PatientRecord
 
 auth = Blueprint('auth', __name__)
 
@@ -65,13 +65,28 @@ def login():
             'message': 'Invalid email or password.'
         }), 400
     
+    token = create_access_token(identity=str(user.id))
+
     return jsonify({
         'status' : 'success',
         'message' : 'Login successful!',
         'role' : user.role,
-        'profile_status' : user.is_profile_complete  
+        'token' : token,
+        'user_id' : user.id
     }), 200
 
+
+@auth.route('/me', methods=['GET'])
+@jwt_required()
+def me():
+    user_id = int(get_jwt_identity())
+    user = User.query.get(user_id)
+
+    return jsonify({
+        "id": user.id,
+        "email": user.email,
+        "role": user.role
+    })
 @auth.route('/register/patient-information', methods=['POST'])
 def patient_information():
     data = request.get_json()
@@ -302,13 +317,13 @@ def get_doctors():
         output.append({
             "id": doctor.id,
             "name": doctor.full_name,
-            "email": user.email if user else None,
-            "phone": doctor.contact_number,
-            "specialty": doctor.specialization,
             "specialization": doctor.specialization,
-            "registeredOn": None
         })
-    return jsonify(output)
+
+    return jsonify({
+        'status' : 'success', 
+        'doctors' : output
+        })
 
 @auth.route('/admin/register-admin', methods=['POST'])
 def register_admin():
@@ -373,7 +388,7 @@ def admin_information():
 
     user = User.query.get(user_id)
     
-    user.is_profile_complete = True
+    user.is_profile_complete = True 
 
     database.session.commit()
     
@@ -462,3 +477,41 @@ def admin_dashboard_summary():
         'recentDoctors': recent_doctors,
         'recentAdmins': recent_admins,
     }), 200
+
+@auth.route('/load-patient-appointments', methods=['GET'])
+@jwt_required()
+def patient_appointments():
+    current_user_id = int(get_jwt_identity())
+    doctor = Doctor.query.filter_by(user_id=current_user_id).first()
+
+    if not doctor:
+        return jsonify({
+            "status": "error",
+            "message": "Doctor not found"
+        }), 404
+
+    patient_appointments = PatientAppointment.query.filter_by(doctor_id=doctor.id).all()
+
+    appointments = [
+        {
+            "id": appointment.id,
+            "user_id": appointment.user_id,
+            "full_name": appointment.full_name,
+            "appointment_date": appointment.appointment_date.isoformat(),
+            "date_of_birth": appointment.date_of_birth.isoformat(),
+            "doctor_id": appointment.doctor_id,
+            "appointment_type": appointment.appointment_type,
+            "reason_for_visit": appointment.reason_for_visit
+        }
+        for appointment in patient_appointments
+    ]
+
+    return jsonify({
+        'status': 'success',
+        'appointments': appointments
+    }), 200
+
+
+    
+    
+

@@ -20,6 +20,7 @@ class Patient(database.Model):
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
     last_name = database.Column(database.String(255), nullable=False)
+    full_name = database.Column(database.String(255), nullable=False)
     suffix = database.Column(database.String(255), nullable=True, default='N/A') 
     date_of_birth = database.Column(database.Date, nullable=False)
     age = database.Column(database.String(5), nullable=False)
@@ -83,7 +84,23 @@ class PatientAppointment(database.Model):
     appointment_type = database.Column(database.String(255), nullable=False)
     reason_for_visit = database.Column(database.String(255), nullable=False)
 
+class PatientRecord(database.Model):
+    id = database.Column(database.Integer, primary_key=True)
+    patient_id = database.Column(database.Integer, database.ForeignKey('patient.id'), nullable=False)
+    doctor_id = database.Column(database.Integer, database.ForeignKey('doctor.id'), nullable=False)
+    appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id'), nullable=False)
 
+    date_of_visit = database.Column(database.Date, nullable=False)
+    appointment_status = database.Column(database.String(255), nullable=False)
+    blood_pressure = database.Column(database.String(255), nullable=True)
+    heart_rate = database.Column(database.String(255), nullable=True)
+    temperature = database.Column(database.String(255), nullable=True)
+    weight = database.Column(database.String(255), nullable=True)
+    height = database.Column(database.String(255), nullable=True)
+    diagnosis = database.Column(database.Text, nullable=True)
+    prescription = database.Column(database.Text, nullable=True)
+    follow_up_date = database.Column(database.Date, nullable=True)
+    created_at = database.Column(database.DateTime, default=datetime.utcnow)    
 
 class EHR(database.Model):
     id = database.Column(database.Integer, primary_key=True)

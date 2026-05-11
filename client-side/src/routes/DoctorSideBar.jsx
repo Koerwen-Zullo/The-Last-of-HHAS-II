@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import "../static/CSS/SideBarPage.css";
 import {
   CalendarCheck,
@@ -20,7 +21,7 @@ export default function DoctorSideBar({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     function handleOutside(e) {
       if (
@@ -36,7 +37,10 @@ export default function DoctorSideBar({
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
-
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/");
+  };
   const initials = username
     .split(" ")
     .map((s) => s[0])
@@ -125,7 +129,7 @@ export default function DoctorSideBar({
               </div>
               <div className="fc-menu-label">ACCOUNT SETTINGS</div>
               <div className="fc-menu-section">
-                <button className="fc-menu-item logout">
+                <button className="fc-menu-item logout" onClick={handleLogout}>
                   <LogOut size={16} /> <span>Log Out</span>
                 </button>
               </div>

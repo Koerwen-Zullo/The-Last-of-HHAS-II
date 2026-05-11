@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { navigate, useNavigate } from "react-router-dom";
 import "../static/CSS/SideBarPage.css";
 import {
   Home,
@@ -35,7 +36,6 @@ export default function SideBarPage({
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
-
   const initials = username
     .split(" ")
     .map((s) => s[0])
@@ -43,6 +43,11 @@ export default function SideBarPage({
     .join("")
     .toUpperCase();
 
+  const navigate = useNavigate();
+  function handleLogout() {
+    localStorage.clear();
+    navigate("/");
+  }
   const navItems = [
     { key: "home", label: "Home", hint: "Home", Icon: Home },
     { key: "book", label: "Book", hint: "Book Appointment", Icon: Calendar },
@@ -117,7 +122,7 @@ export default function SideBarPage({
                 </button>
               </div>
               <div className="fc-menu-section">
-                <button className="fc-menu-item logout">
+                <button className="fc-menu-item logout" onClick={handleLogout}>
                   <LogOut size={16} /> <span>Log Out</span>
                 </button>
               </div>
