@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-
+import { Navigate, useNavigate } from "react-router-dom";
 export default function PatientAppointments() {
   const [tableData, setTableData] = useState([]);
-
+  const navigate = useNavigate();
   useEffect(() => {
     fetch("http://127.0.0.1:5000/api/me", {
       headers: {
@@ -71,7 +71,13 @@ export default function PatientAppointments() {
               <td>{appointment.appointment_type}</td>
               <td>{appointment.reason_for_visit}</td>
               <td>
-                <button>View</button>
+                <button
+                  onClick={() =>
+                    navigate(`/load-patient-appointment/${appointment.id}`)
+                  }
+                >
+                  View
+                </button>
               </td>
             </tr>
           )) || <p>Loading...</p>}

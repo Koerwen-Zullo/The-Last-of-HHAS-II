@@ -511,6 +511,38 @@ def patient_appointments():
         'appointments': appointments
     }), 200
 
+@auth.route('/load-patient-appointment/<id>', methods=['GET'])
+@jwt_required()
+def patient_appointment(id):
+    current_user_id = int(get_jwt_identity())
+    doctor = Doctor.query.filter_by(user_id=current_user_id).first()
+
+    
+    if not doctor:
+        return 404
+
+    patient_appointment = PatientAppointment.query.filter_by(doctor_id=doctor.id, id=id).first()
+
+    if not patient_appointment:
+        return jsonify({
+            "status": "error",
+            "message": "Patient appointment not found"
+        }), 404  
+    return jsonify({
+        'status': 'success',
+        'appointment': {
+            "id": patient_appointment.id,
+            "user_id": patient_appointment.user_id,
+            "full_name": patient_appointment.full_name,
+            "appointment_date": patient_appointment.appointment_date.isoformat(),
+            "date_of_birth": patient_appointment.date_of_birth.isoformat(),
+            "doctor_id": patient_appointment.doctor_id,
+            "appointment_type": patient_appointment.appointment_type,
+            "reason_for_visit": patient_appointment.reason_for_visit
+        }
+    }), 200
+
+    
 
     
     
