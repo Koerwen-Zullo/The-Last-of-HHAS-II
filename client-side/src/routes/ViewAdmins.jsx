@@ -2,10 +2,15 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "./Admin Routes/AdminSidebar";
 import "../static/CSS/ViewAdmins.css";
-import { Search, ChevronLeft, ChevronRight, Plus, UserRound } from "lucide-react";
+import {
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  UserRound,
+} from "lucide-react";
 import { API_BASE } from "../api";
 const PAGE_SIZE = 8;
-
 
 export default function ManageAdmins() {
   const navigate = useNavigate();
@@ -14,7 +19,6 @@ export default function ManageAdmins() {
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(new Set());
   const [loading, setLoading] = useState(true);
-  
 
   useEffect(() => {
     loadAdmins();
@@ -31,7 +35,9 @@ export default function ManageAdmins() {
         : null;
 
       if (!response.ok) {
-        throw new Error(data?.message || `Failed to load admins (${response.status})`);
+        throw new Error(
+          data?.message || `Failed to load admins (${response.status})`,
+        );
       }
 
       setAdmins(Array.isArray(data) ? data : []);
@@ -56,7 +62,10 @@ export default function ManageAdmins() {
   }, [admins, query]);
 
   const totalPages = Math.max(1, Math.ceil(filteredAdmins.length / PAGE_SIZE));
-  const currentAdmins = filteredAdmins.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const currentAdmins = filteredAdmins.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   useEffect(() => {
     setPage(1);
@@ -91,21 +100,16 @@ export default function ManageAdmins() {
       const ids = Array.from(selected);
       await Promise.all(
         ids.map((id) =>
-          fetch(`${API_BASE}/api/admin/admins/${id}`, { method: "DELETE" })
-        )
+          fetch(`${API_BASE}/api/admin/admins/${id}`, { method: "DELETE" }),
+        ),
       );
       setSelected(new Set());
       loadAdmins();
-    } catch {
-    }
+    } catch {}
   }
-
-  
 
   return (
     <div className="admin-admins-root">
-      <AdminSidebar active="admins" />
-
       <main className="admin-admins-content">
         {/* Page header: title, description, and register button. */}
         <header className="aa-header">
@@ -114,10 +118,13 @@ export default function ManageAdmins() {
             <p>Manage and view all system administrators.</p>
           </div>
 
-            <button className="aa-register" onClick={() => navigate('/admin-dashboard?view=registeradmins')}>
-              <Plus size={16} />
-              Register Admin
-            </button>
+          <button
+            className="aa-register"
+            onClick={() => navigate("/admin-dashboard?view=registeradmins")}
+          >
+            <Plus size={16} />
+            Register Admin
+          </button>
         </header>
 
         {/* Search bar and admin table wrapper. */}
@@ -135,117 +142,120 @@ export default function ManageAdmins() {
           </section>
 
           <section className="aa-card">
-          <div className="aa-table-wrap">
-
-            {/* Admin table: checkbox column, name, email, and joined date. */}
-            <table className="aa-table">
-              <thead>
-                <tr>
-                  <th className="col-check">
-                    <input
-                      type="checkbox"
-                      checked={
-                        currentAdmins.length > 0 &&
-                        currentAdmins.every((admin) => selected.has(admin.id))
-                      }
-                      onChange={toggleSelectAll}
-                    />
-                  </th>
-                  <th>Admin</th>
-                  <th>Email</th>
-                  <th>Joined On</th>
-                </tr>
-              </thead>
-              <tbody>
-                {loading ? (
+            <div className="aa-table-wrap">
+              {/* Admin table: checkbox column, name, email, and joined date. */}
+              <table className="aa-table">
+                <thead>
                   <tr>
-                    <td colSpan={4} className="aa-empty">Loading admins...</td>
+                    <th className="col-check">
+                      <input
+                        type="checkbox"
+                        checked={
+                          currentAdmins.length > 0 &&
+                          currentAdmins.every((admin) => selected.has(admin.id))
+                        }
+                        onChange={toggleSelectAll}
+                      />
+                    </th>
+                    <th>Admin</th>
+                    <th>Email</th>
+                    <th>Joined On</th>
                   </tr>
-                ) : currentAdmins.length > 0 ? (
-                  currentAdmins.map((admin) => (
-                    <tr key={admin.id}>
-                      <td className="col-check">
-                        <input
-                          type="checkbox"
-                          checked={selected.has(admin.id)}
-                          onChange={() => toggleSelect(admin.id)}
-                        />
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <tr>
+                      <td colSpan={4} className="aa-empty">
+                        Loading admins...
                       </td>
-                      <td>
-                        <div>{admin.name || "—"}</div>
-                      </td>
-                      <td className="aa-email">{admin.email || "—"}</td>
-                      <td className="aa-joined">{admin.joinedOn || "—"}</td>
                     </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={4}>
-                      <div className="aa-empty-state">
-                        <div className="aa-empty-icon">
-                          <UserRound size={24} />
+                  ) : currentAdmins.length > 0 ? (
+                    currentAdmins.map((admin) => (
+                      <tr key={admin.id}>
+                        <td className="col-check">
+                          <input
+                            type="checkbox"
+                            checked={selected.has(admin.id)}
+                            onChange={() => toggleSelect(admin.id)}
+                          />
+                        </td>
+                        <td>
+                          <div>{admin.name || "—"}</div>
+                        </td>
+                        <td className="aa-email">{admin.email || "—"}</td>
+                        <td className="aa-joined">{admin.joinedOn || "—"}</td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={4}>
+                        <div className="aa-empty-state">
+                          <div className="aa-empty-icon">
+                            <UserRound size={24} />
+                          </div>
+                          <h3>No admins found</h3>
+                          <p>There are no administrators to display.</p>
                         </div>
-                        <h3>No admins found</h3>
-                        <p>There are no administrators to display.</p>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Footer: selection actions, result count, and pagination controls. */}
-          <div className="aa-footer">
-            <div className="aa-footer-left">
-              <input
-                type="checkbox"
-                checked={selected.size > 0 && selected.size === currentAdmins.length}
-                onChange={toggleSelectAll}
-              />
-              <span>{selected.size} selected</span>
-              <button
-                className="aa-delete"
-                type="button"
-                onClick={handleDeleteSelected}
-                disabled={selected.size === 0}
-              >
-                Delete Selected
-              </button>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
 
-            <div className="aa-footer-center">
-              <span>
-                Showing {filteredAdmins.length === 0 ? '0' : (page - 1) * PAGE_SIZE + 1}-
-                {Math.min(page * PAGE_SIZE, filteredAdmins.length)} of{" "}
-                {filteredAdmins.length} results
-              </span>
-            </div>
+            {/* Footer: selection actions, result count, and pagination controls. */}
+            <div className="aa-footer">
+              <div className="aa-footer-left">
+                <input
+                  type="checkbox"
+                  checked={
+                    selected.size > 0 && selected.size === currentAdmins.length
+                  }
+                  onChange={toggleSelectAll}
+                />
+                <span>{selected.size} selected</span>
+                <button
+                  className="aa-delete"
+                  type="button"
+                  onClick={handleDeleteSelected}
+                  disabled={selected.size === 0}
+                >
+                  Delete Selected
+                </button>
+              </div>
 
-            <div className="aa-pagination">
-              <button
-                type="button"
-                onClick={() => setPage((c) => Math.max(1, c - 1))}
-                disabled={page === 1}
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <div className="aa-page-pill">{page}</div>
-              <button
-                type="button"
-                onClick={() => setPage((c) => Math.min(totalPages, c + 1))}
-                disabled={page === totalPages}
-              >
-                <ChevronRight size={16} />
-              </button>
+              <div className="aa-footer-center">
+                <span>
+                  Showing{" "}
+                  {filteredAdmins.length === 0
+                    ? "0"
+                    : (page - 1) * PAGE_SIZE + 1}
+                  -{Math.min(page * PAGE_SIZE, filteredAdmins.length)} of{" "}
+                  {filteredAdmins.length} results
+                </span>
+              </div>
+
+              <div className="aa-pagination">
+                <button
+                  type="button"
+                  onClick={() => setPage((c) => Math.max(1, c - 1))}
+                  disabled={page === 1}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <div className="aa-page-pill">{page}</div>
+                <button
+                  type="button"
+                  onClick={() => setPage((c) => Math.min(totalPages, c + 1))}
+                  disabled={page === totalPages}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
         </div>
       </main>
-
-      
-
     </div>
   );
 }

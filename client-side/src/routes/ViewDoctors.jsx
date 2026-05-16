@@ -2,7 +2,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "./Admin Routes/AdminSidebar";
 import "../static/CSS/ViewAdmins.css";
-import { Search, ChevronLeft, ChevronRight, Plus, UserRound } from "lucide-react";
+import {
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  UserRound,
+} from "lucide-react";
 import { API_BASE } from "../api";
 const PAGE_SIZE = 8;
 
@@ -28,7 +34,9 @@ export default function ManageDoctors() {
         : null;
 
       if (!response.ok) {
-        throw new Error(data?.message || `Failed to load doctors (${response.status})`);
+        throw new Error(
+          data?.message || `Failed to load doctors (${response.status})`,
+        );
       }
 
       // Ensure array
@@ -77,8 +85,6 @@ export default function ManageDoctors() {
 
   return (
     <div className="admin-admins-root">
-      <AdminSidebar active="doctors" />
-
       <main className="admin-admins-content">
         <header className="aa-header">
           <div>
@@ -86,7 +92,10 @@ export default function ManageDoctors() {
             <p>Manage and view all registered doctors in the system.</p>
           </div>
 
-          <button className="aa-register" onClick={() => navigate('/admin-dashboard?view=registerdoctors')}>
+          <button
+            className="aa-register"
+            onClick={() => navigate("/admin-dashboard?view=registerdoctors")}
+          >
             <Plus size={16} />
             Register Doctor
           </button>
@@ -112,7 +121,10 @@ export default function ManageDoctors() {
                     <th className="col-check">
                       <input
                         type="checkbox"
-                        checked={current.length > 0 && current.every((d) => selected.has(d.id))}
+                        checked={
+                          current.length > 0 &&
+                          current.every((d) => selected.has(d.id))
+                        }
                         onChange={toggleSelectAll}
                       />
                     </th>
@@ -126,7 +138,9 @@ export default function ManageDoctors() {
                 <tbody>
                   {loading ? (
                     <tr>
-                      <td colSpan={6} className="aa-empty">Loading doctors...</td>
+                      <td colSpan={6} className="aa-empty">
+                        Loading doctors...
+                      </td>
                     </tr>
                   ) : current.length > 0 ? (
                     current.map((d) => (
@@ -168,7 +182,9 @@ export default function ManageDoctors() {
               <div className="aa-footer-left">
                 <input
                   type="checkbox"
-                  checked={selected.size > 0 && selected.size === current.length}
+                  checked={
+                    selected.size > 0 && selected.size === current.length
+                  }
                   onChange={toggleSelectAll}
                 />
                 <span>{selected.size} selected</span>
@@ -183,8 +199,10 @@ export default function ManageDoctors() {
 
               <div className="aa-footer-center">
                 <span>
-                  Showing {filtered.length === 0 ? '0' : (page - 1) * PAGE_SIZE + 1}-
-                  {Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length} results
+                  Showing{" "}
+                  {filtered.length === 0 ? "0" : (page - 1) * PAGE_SIZE + 1}-
+                  {Math.min(page * PAGE_SIZE, filtered.length)} of{" "}
+                  {filtered.length} results
                 </span>
               </div>
 
