@@ -1,6 +1,6 @@
 import DoctorSideBar from "./DoctorSideBar";
 import { useState, useEffect } from "react";
-import PatientAppointments from "./PatientAppointments";
+import PatientAppointments from "../PatientAppointments";
 const pages = {
   create: <h1>create</h1>,
   appointments: <PatientAppointments />,

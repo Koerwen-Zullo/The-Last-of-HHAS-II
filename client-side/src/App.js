@@ -6,15 +6,15 @@ import LandingPage from "./routes/LandingPage";
 import NavBarPage from "./routes/NavBarPage";
 import SideBarPage from "./routes/SideBarPage";
 import ForgotPasswordPage from "./routes/ForgotPasswordPage";
-import PatientInformation from "./routes/PatientInformation";
+import PatientInformation from "./routes/Patient Booking/PatientInformation";
 import PatientBooking from "./routes/Patient Booking/PatientBookingPage";
 import PatientBookingStep1 from "./routes/Patient Booking/PatientBookingPageStep1";
 import PatientBookingStep2 from "./routes/Patient Booking/PatientBookingPageStep2";
 import PatientBookingStep3 from "./routes/Patient Booking/PatientBookingPageStep3";
 import PatientBookingStep4 from "./routes/Patient Booking/PatientBookingPageStep4";
-import PatientDashboard from "./routes/PatientDashboard";
-import AdminDashboard from "./routes/AdminDashboard";
-import DoctorDashboard from "./routes/DoctorDashboard";
+import PatientDashboard from "./routes/Patient Booking/PatientDashboard";
+import AdminDashboard from "./routes/Admin Routes/AdminDashboard";
+import DoctorDashboard from "./routes/Doctor Routes/DoctorDashboard";
 import PatientAppointment from "./routes/PatientAppointment";
 function App() {
   return (

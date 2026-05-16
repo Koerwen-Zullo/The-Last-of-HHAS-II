@@ -1,10 +1,10 @@
 import { useState } from "react";
-import AdminSidebar from "../routes/AdminSidebar";
-import AdminPage from "../routes/AdminPage";
-import RegisterAdmin from "./RegisterAdmin";
-import ViewDoctors from "./ViewDoctors";
-import ViewAdmins from "./ViewAdmins";
-import RegisterDoctors from "./RegisterDoctors";
+import AdminSidebar from "./AdminSidebar";
+import AdminPage from "./AdminPage";
+import RegisterAdmin from "../RegisterAdmin";
+import ViewDoctors from "../ViewDoctors";
+import ViewAdmins from "../ViewAdmins";
+import RegisterDoctors from "../RegisterDoctors";
 
 const pages = {
   home: <AdminPage />,

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import SideBarPage from "./SideBarPage";
-import PatientBooking from "./Patient Booking/PatientBookingPage";
-import QueuePage from "./QueuePage";
+import SideBarPage from "../SideBarPage";
+import PatientBooking from "./PatientBookingPage";
+import QueuePage from "../QueuePage";
 import HistoryPage from "./HistoryPage";
 import HomePage from "./HomePage";
 const pages = {

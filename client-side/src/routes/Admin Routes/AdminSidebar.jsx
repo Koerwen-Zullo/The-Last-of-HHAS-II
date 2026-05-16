@@ -1,27 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import "../static/CSS/SideBarPage.css";
-import {
-  CalendarCheck,
-  FilePlus,
-  FileSearch,
-  ListChecks,
-  History,
-  UserRound,
-  KeyRound,
-  LogOut,
-} from "lucide-react";
-import whiteLogoImg from "../static/images/whitelogo.png";
+import { Home, UserRound, Users, User, KeyRound, LogOut } from "lucide-react";
 
-export default function DoctorSideBar({
-  username = "JUAN DELA CRUZ",
-  active = "create",
+import "../../static/CSS/SideBarPage.css";
+import whiteLogoImg from "../../static/images/whitelogo.png";
+
+export default function AdminSidebar({
+  username = "ADMINISTRATOR",
+  active = "home",
   onNavigate = () => {},
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
-  const navigate = useNavigate();
+
   useEffect(() => {
     function handleOutside(e) {
       if (
@@ -34,13 +26,11 @@ export default function DoctorSideBar({
         setMenuOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate("/");
-  };
+
   const initials = username
     .split(" ")
     .map((s) => s[0])
@@ -48,48 +38,49 @@ export default function DoctorSideBar({
     .join("")
     .toUpperCase();
 
+  // SAME PATTERN AS PATIENT SIDEBAR
   const navItems = [
+    { key: "home", label: "Home", hint: "Home", Icon: Home },
+    { key: "doctors", label: "Doctors", hint: "View Doctors", Icon: UserRound },
+    { key: "admins", label: "Admins", hint: "View Admins", Icon: Users },
     {
-      key: "create",
-      label: "Create Patient Records",
-      hint: "Create Patient Records",
-      Icon: FilePlus,
+      key: "registeradmins",
+      label: "Register Admin",
+      hint: "Register Admin",
+      Icon: User,
     },
     {
-      key: "appointments",
-      label: "View Appt.",
-      hint: "View Appointments",
-      Icon: CalendarCheck,
-    },
-    {
-      key: "queue",
-      label: "View Queue",
-      hint: "View Queue",
-      Icon: ListChecks,
-    },
-    {
-      key: "records",
-      label: "View Patient Records",
-      hint: "View Patient Records",
-      Icon: FileSearch,
+      key: "registerdoctors",
+      label: "Register Doctor",
+      hint: "Register Doctor",
+      Icon: User,
     },
   ];
 
+  function handleLogout() {
+    console.log("logout");
+  }
+
   return (
-    <aside className="fc-sidebar" aria-label="FlexiCare sidebar">
+    <aside className="fc-sidebar" aria-label="Admin sidebar">
+      {/* TOP */}
       <div className="fc-sidebar-top">
+        {/* LOGO (same behavior style) */}
         <div className="fc-logo">
           <div className="fc-logo-mark">
-            <img src={whiteLogoImg} alt="FlexiCare" />
+            <img src={whiteLogoImg} alt="Logo" />
           </div>
         </div>
 
+        {/* NAV */}
         <nav className="fc-nav" role="navigation">
           {navItems.map(({ key, label, hint, Icon }) => (
             <div
               key={key}
               className={`fc-nav-item ${active === key ? "active" : ""}`}
-              onClick={() => onNavigate(key)}
+              onClick={() => {
+                onNavigate(key);
+              }}
               role="button"
               tabIndex={0}
               aria-label={hint}
@@ -98,12 +89,14 @@ export default function DoctorSideBar({
               <span className="fc-icon-wrap" aria-hidden>
                 <Icon size={18} className="fc-icon" />
               </span>
+
               <div className="fc-label">{label}</div>
             </div>
           ))}
         </nav>
       </div>
 
+      {/* BOTTOM (same pattern as patient sidebar) */}
       <div className="fc-sidebar-bottom">
         <div className="fc-avatar-wrap">
           <button
@@ -125,20 +118,22 @@ export default function DoctorSideBar({
             <div className="fc-menu-card">
               <div className="fc-menu-head">
                 <div className="fc-menu-user">{username}</div>
-                <div className="fc-menu-divider" aria-hidden />
+                <div className="fc-menu-divider" />
               </div>
+
               <div className="fc-menu-label">ACCOUNT SETTINGS</div>
+
+              <div className="fc-menu-section">
+                <button className="fc-menu-item">
+                  <KeyRound size={16} />
+                  <span>Change Password</span>
+                </button>
+              </div>
+
               <div className="fc-menu-section">
                 <button className="fc-menu-item logout" onClick={handleLogout}>
-                  <LogOut size={16} /> <span>Log Out</span>
-                </button>
-              </div>
-              <div className="fc-menu-section">
-                <button className="fc-menu-item">
-                  <UserRound size={16} /> <span>Profile</span>
-                </button>
-                <button className="fc-menu-item">
-                  <KeyRound size={16} /> <span>Change Password</span>
+                  <LogOut size={16} />
+                  <span>Log Out</span>
                 </button>
               </div>
             </div>

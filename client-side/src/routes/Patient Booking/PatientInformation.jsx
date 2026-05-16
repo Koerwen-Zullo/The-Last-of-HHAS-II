@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import "../static/CSS/PatientInformation.css";
-import SideBarPage from "./SideBarPage";
+import "../../static/CSS/PatientInformation.css";
+import SideBarPage from "../SideBarPage";
 import { Navigate, useNavigate } from "react-router-dom";
 
 const PatientInformation = () => {
