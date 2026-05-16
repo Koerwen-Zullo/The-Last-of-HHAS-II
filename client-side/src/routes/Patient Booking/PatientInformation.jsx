@@ -75,12 +75,15 @@ const PatientInformation = () => {
     }
   };
   return (
-    <form className="information-container" noValidate onSubmit={handleSubmit}>
-      <div className="header">
-        <h1>Patient Information</h1>
-        <p>Complete your personal details.</p>
-      </div>
-      <div className="divider"></div>
+    <div className="patient-information-page">
+      <div className="decor-image decor-left" />
+      <div className="decor-image decor-right" />
+      <form className="information-container" noValidate onSubmit={handleSubmit}>
+        <div className="header">
+          <h1>Patient Information</h1>
+          <p>Complete your personal details.</p>
+        </div>
+        <div className="divider"></div>
       {/* BASIC INFORMATION */}
       <div className="content">
         <h2>Basic Information</h2>
@@ -365,12 +368,27 @@ const PatientInformation = () => {
         </div>
 
         <div className="submit-button">
+          <button
+            type="button"
+            className="secondary-button back-button"
+            onClick={() => navigate(-1)}
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            className="secondary-button edit-button"
+            onClick={() => console.log("Edit clicked")}
+          >
+            Edit
+          </button>
           <button type="submit" disabled={isLoading}>
             {isLoading ? "Saving..." : "Save Changes"}
           </button>
         </div>
       </div>
     </form>
+  </div>
   );
 };
 

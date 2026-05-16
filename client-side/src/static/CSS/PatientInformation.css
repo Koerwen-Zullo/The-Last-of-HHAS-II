@@ -1,6 +1,45 @@
 /* PatientInformation.css */
 
+body {
+  background: #1f7a73;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.patient-information-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.decor-image {
+  position: fixed;
+  bottom: 0;
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+  pointer-events: none;
+  transform: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 0;
+}
+
+.decor-left {
+  left: 0;
+  background-image: url("../images/med-illu1.png");
+}
+
+.decor-right {
+  right: 0;
+  background-image: url("../images/med-illu2.png");
+}
+
 .information-container {
+  position: relative;
+  z-index: 1;
   max-width: 900px;
   margin: 56px auto;
   padding: 36px 40px;
@@ -14,14 +53,31 @@
   margin-bottom: 16px;
 }
 
+.secondary-button {
+  background-color: #ffffff;
+  color: #1b504b;
+  border: 1px solid #1b504b;
+  border-radius: 14px;
+  padding: 14px 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.secondary-button:hover {
+  background-color: #eef7f3;
+  transform: translateY(-1px);
+}
+
 .header h1 {
   margin: 0;
-  font-size: 2.25rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
   color: #103836;
 }
 
 .header p {
-  margin: 12px auto 0;
+  margin: 2px auto 0;
   max-width: 640px;
   color: #5e706b;
   font-size: 1rem;
@@ -99,11 +155,12 @@ select:focus {
 
 .submit-button {
   display: flex;
-  justify-content: right;
+  justify-content: flex-end;
+  gap: 14px;
   margin-top: 8px;
 }
 
-.submit-button button {
+.submit-button button[type="submit"] {
   background-color: #1b9a75;
   color: #ffffff;
   padding: 14px 26px;
@@ -115,7 +172,17 @@ select:focus {
   transition: transform 0.2s ease, background-color 0.25s ease;
 }
 
-.submit-button button:hover {
+.edit-button {
+  background-color: #ffffff;
+  color: #1b504b;
+  border: 1px solid #1b504b;
+}
+
+.edit-button:hover {
+  background-color: #eef7f3;
+}
+
+.submit-button button[type="submit"]:hover {
   background-color: #166d58;
   transform: translateY(-1px);
 }
