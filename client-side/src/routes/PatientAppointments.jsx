@@ -78,6 +78,15 @@ export default function PatientAppointments() {
                 >
                   View
                 </button>
+                <button
+                  onClick={() =>
+                    navigate(
+                      `/doctor-dashboard/approve-appointment/${appointment.id}`,
+                    )
+                  }
+                >
+                  Approve
+                </button>
               </td>
             </tr>
           )) || <p>Loading...</p>}

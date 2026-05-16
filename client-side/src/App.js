@@ -16,6 +16,7 @@ import PatientDashboard from "./routes/Patient Booking/PatientDashboard";
 import AdminDashboard from "./routes/Admin Routes/AdminDashboard";
 import DoctorDashboard from "./routes/Doctor Routes/DoctorDashboard";
 import PatientAppointment from "./routes/PatientAppointment";
+import CreatePatientRecord from "./routes/Doctor Routes/CreatePatientRecord";
 function App() {
   return (
     <BookingProvider>
@@ -94,6 +95,11 @@ function App() {
         <Route
           path="/load-patient-appointment/:id"
           element={<PatientAppointment />}
+        />
+
+        <Route
+          path="/doctor-dashboard/approve-appointment/:id"
+          element={<CreatePatientRecord />}
         />
       </Routes>
     </BookingProvider>
