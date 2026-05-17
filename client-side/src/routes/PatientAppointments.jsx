@@ -106,6 +106,7 @@ export default function PatientAppointments() {
                       </button>
 
                       <button
+                        className="view-button"
                         onClick={() =>
                           navigate(
                             `/doctor-dashboard/approve-appointment/${appointment.id}`,
