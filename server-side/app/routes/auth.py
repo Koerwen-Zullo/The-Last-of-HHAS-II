@@ -307,7 +307,7 @@ def doctor_information():
         'message' : 'filled out information successfully!'
     }), 202
 
-@auth.route('api/get-doctors', methods=['GET'])
+@auth.route('/get-doctors', methods=['GET'])
 def get_doctors():
     doctors = Doctor.query.all()
 
