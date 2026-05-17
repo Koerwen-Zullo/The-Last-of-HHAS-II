@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, get_jwt_identity, jwt_required
 from app import database, bcrypt
 from ..schema import User, Patient, Doctor, Admin, PatientAppointment, PatientRecord
+from email_validator import validate_email, EmailNotValidError
 
 auth = Blueprint('auth', __name__)
 
@@ -211,7 +212,6 @@ def patient_booking():
         'message' : "Appointment successfully created!"
     }), 200
 
-
 @auth.route('/admin/register-doctor', methods=["POST"])
 def register_doctor():
     data = request.get_json()
@@ -219,38 +219,51 @@ def register_doctor():
     email = data.get('email')
     password = data.get('password')
     
+    # 1. Check if fields are missing first
     if not email or not password:
         return jsonify({
             'message': 'Missing required fields'
-            }), 400
+        }), 400
+
+    # 2. Validate email syntax and deliverability
+    try:
+        valid = validate_email(email)
+        normalized_email = valid.email  # Use the cleaned/normalized version
+    except EmailNotValidError as e:
+        return jsonify({
+            'status': 'invalid',
+            'message': f'Invalid email address: {str(e)}'
+        }), 400
     
-    # Check if user exists
-    if User.query.filter_by(email=email).first():
+    # 3. Check if user already exists
+    if User.query.filter_by(email=normalized_email).first():
         return jsonify({
             'message': 'Email already registered'
-            }), 409
+        }), 409
     
-    # Hash password
+    # 4. Hash password
     hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
     
-    # Create user
+    # 5. Create and save user
     new_doctor = User(
-        email=email, 
+        email=normalized_email, 
         password=hashed_password, 
         role="doctor",
-        is_profile_complete = False
+        is_profile_complete=False
     )
     
     database.session.add(new_doctor)
     database.session.commit()
     
+    # 6. Return successful registration response
     return jsonify({
-        'status' :"success",
+        'status': "success",
         'message': 'Registered user successfully!',
-        'user_id' : new_doctor.id,
-        'role' : new_doctor.role,
+        'user_id': new_doctor.id,
+        'role': new_doctor.role,
         'is_profile_complete': new_doctor.is_profile_complete
-        }), 201
+    }), 201
+
 
 @auth.route('/admin/doctor-information', methods=['POST'])
 def doctor_information():
@@ -318,8 +331,10 @@ def get_doctors():
             "id": doctor.id,
             "name": doctor.full_name,
             "specialization": doctor.specialization,
-        })
+            "email": user.email,
+            "contact_number": doctor.contact_number,
 
+        })
     return jsonify({
         'status' : 'success', 
         'doctors' : output
@@ -338,15 +353,26 @@ def register_admin():
             'message' : 'Missing required fields'
         }), 400
     
-    if User.query.filter_by(email=admin_email).first():
+    # 1. Validate email syntax and deliverability
+    try:
+        valid = validate_email(admin_email)
+        normalized_email = valid.email
+    except EmailNotValidError as e:
+        return jsonify({
+            'status': 'error',
+            'message': f'Invalid email address: {str(e)}'
+        }), 400
+    
+    # 2. Check for duplicate using normalized email
+    if User.query.filter_by(email=normalized_email).first():
         return jsonify({
             'status' : 'error',
-            'message' : 'email already registered'
+            'message' : 'Email already registered'
         }), 409
     
     hashed_password = bcrypt.generate_password_hash(admin_password).decode('utf-8')
     new_admin = User(
-        email = admin_email,
+        email = normalized_email,
         password = hashed_password,
         role = 'admin',
         is_profile_complete = False
@@ -372,10 +398,24 @@ def admin_information():
     first_name = data.get('first_name')
     last_name = data.get('last_name')
 
+    # 1. Critical Fix: Prevent app from crashing if user_id is missing or invalid
+    if not user_id:
+        return jsonify({
+            'status': 'error',
+            'message': 'Missing user ID'
+        }), 400
+        
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({
+            'status': 'error',
+            'message': 'User account not found'
+        }), 404
+
     if not first_name:
         return jsonify({
             'status' : 'error',
-            'message' : 'Must require atleast first name'
+            'message' : 'Must require at least first name'
         }), 400
     
     admin_information = Admin(
@@ -385,35 +425,38 @@ def admin_information():
     )
 
     database.session.add(admin_information)
-
-    user = User.query.get(user_id)
     
+    # 2. Safely mark profile complete
     user.is_profile_complete = True 
-
     database.session.commit()
     
     return jsonify({
         'status' : 'success',
-        'message' : 'filled out admin information successfully.'
+        'message' : 'Filled out admin information successfully.'
     }), 202
+
 
 @auth.route('/admin/admins', methods=['GET'])
 def get_admins():
-    # Returns a lightweight admin list used by the Admin View Admins table.
-    admins = Admin.query.order_by(Admin.id.desc()).all()
+    # 1. Performance Fix: Join models to avoid N+1 query database lag
+    admins = (
+        database.session.query(Admin, User)
+        .join(User, Admin.user_id == User.id)
+        .order_by(Admin.id.desc())
+        .all()
+    )
 
     output = []
-    for admin in admins:
-        user = User.query.get(admin.user_id)
+    for admin, user in admins:
         output.append({
             'id': admin.id,
             'name': f"{admin.first_name} {admin.last_name}".strip(),
-            'email': user.email if user else None,
-            # Placeholder until a real created/joined date column is available.
+            'email': user.email,
             'joinedOn': None
         })
 
     return jsonify(output), 200
+
 
 
 @auth.route('/admin/dashboard-summary', methods=['GET'])
@@ -568,7 +611,27 @@ def create_appointment_record(id):
         return jsonify({
             'status': 'error',
             'message': str(e)
-        }), 500  # 👈 missing this
+        }), 500
+    
+@auth.route('/load-admins', methods=['GET'])
+def load_admins():
+    admins = Admin.query.all()
+    admin_list = []
+    admin_emails = User.query.filter(User.id.in_([admin.user_id for admin in admins])).all()
+
+    for admin in admins:
+        admin_list.append({
+            "id": admin.id,
+            "user_id": admin.user_id,
+            "first_name": admin.first_name,
+            "last_name": admin.last_name,
+            "email": next((user.email for user in admin_emails if user.id == admin.user_id), None)
+        })
+
+    return jsonify({
+        'status': 'success',
+        'admins': admin_list
+    }), 200
 
     
 

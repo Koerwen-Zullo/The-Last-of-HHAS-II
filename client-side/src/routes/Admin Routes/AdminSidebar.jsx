@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Home, UserRound, Users, User, KeyRound, LogOut } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 import "../../static/CSS/SideBarPage.css";
 import whiteLogoImg from "../../static/images/whitelogo.png";
 
@@ -13,6 +13,7 @@ export default function AdminSidebar({
 
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     function handleOutside(e) {
@@ -58,7 +59,8 @@ export default function AdminSidebar({
   ];
 
   function handleLogout() {
-    console.log("logout");
+    localStorage.clear();
+    navigate("/");
   }
 
   return (

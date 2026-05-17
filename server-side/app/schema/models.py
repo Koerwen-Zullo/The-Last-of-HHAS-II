@@ -73,6 +73,8 @@ class Admin(database.Model):
     first_name = database.Column(database.String(255), nullable=False)
     last_name = database.Column(database.String(255), nullable=True, default='')
 
+    
+
 
 class PatientAppointment(database.Model):
     id = database.Column(database.Integer, primary_key=True)

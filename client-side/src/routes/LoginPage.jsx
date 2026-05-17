@@ -62,14 +62,12 @@ function Login() {
         if (data.role === "patient") {
           localStorage.setItem("token", data.token);
           navigate("/patient-dashboard");
-          console.log(data.token);
         } else if (data.role === "admin") {
           localStorage.setItem("token", data.token);
           navigate("/admin-dashboard");
         } else if (data.role === "doctor") {
           localStorage.setItem("token", data.token);
           navigate("/doctor-dashboard");
-          console.log(data.token);
         }
       } else {
         setMessageConfirmation(data.message);
