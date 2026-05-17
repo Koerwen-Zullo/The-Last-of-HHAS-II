@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../static/CSS/PatientAppointments.css";
 
-export default function PatientAppointments() { 
+export default function PatientAppointments() {
   const [tableData, setTableData] = useState(null);
   const navigate = useNavigate();
 
@@ -12,12 +12,14 @@ export default function PatientAppointments() {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
     });
+
     fetchTable();
   }, []);
 
   const fetchTable = async () => {
     try {
       const token = localStorage.getItem("token");
+
       const response = await fetch(
         "http://127.0.0.1:5000/api/load-patient-appointments",
         {
@@ -50,7 +52,7 @@ export default function PatientAppointments() {
       </div>
     );
   }
- 
+
   return (
     <div className="patient-appointments-page">
       <section className="patient-appointments-card">
@@ -72,9 +74,10 @@ export default function PatientAppointments() {
                 <th>Doctor ID</th>
                 <th>Type</th>
                 <th>Reason</th>
-                <th></th>
+                <th>Actions</th>
               </tr>
             </thead>
+
             <tbody>
               {tableData.length === 0 ? (
                 <tr>
@@ -94,10 +97,22 @@ export default function PatientAppointments() {
                       <button
                         className="view-button"
                         onClick={() =>
-                          navigate(`/load-patient-appointment/${appointment.id}`)
+                          navigate(
+                            `/load-patient-appointment/${appointment.id}`,
+                          )
                         }
                       >
                         View
+                      </button>
+
+                      <button
+                        onClick={() =>
+                          navigate(
+                            `/doctor-dashboard/approve-appointment/${appointment.id}`,
+                          )
+                        }
+                      >
+                        Approve
                       </button>
                     </td>
                   </tr>
@@ -107,54 +122,6 @@ export default function PatientAppointments() {
           </table>
         </div>
       </section>
-    <div>
-      <table border="1">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>User ID</th>
-            <th>Full Name</th>
-            <th>Appointment Date</th>
-            <th>Date of Birth</th>
-            <th>Doctor ID</th>
-            <th>Appointment Type</th>
-            <th>Reason for Visit</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {tableData.map((appointment) => (
-            <tr key={appointment.id}>
-              <td>{appointment.id}</td>
-              <td>{appointment.user_id}</td>
-              <td>{appointment.full_name}</td>
-              <td>{appointment.appointment_date}</td>
-              <td>{appointment.date_of_birth}</td>
-              <td>{appointment.doctor_id}</td>
-              <td>{appointment.appointment_type}</td>
-              <td>{appointment.reason_for_visit}</td>
-              <td>
-                <button
-                  onClick={() =>
-                    navigate(`/load-patient-appointment/${appointment.id}`)
-                  }
-                >
-                  View
-                </button>
-                <button
-                  onClick={() =>
-                    navigate(
-                      `/doctor-dashboard/approve-appointment/${appointment.id}`,
-                    )
-                  }
-                >
-                  Approve
-                </button>
-              </td>
-            </tr>
-          )) || <p>Loading...</p>}
-        </tbody>
-      </table>
     </div>
   );
 }
