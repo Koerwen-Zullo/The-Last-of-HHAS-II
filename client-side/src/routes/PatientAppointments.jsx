@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../static/CSS/PatientAppointments.css";
 
-export default function PatientAppointments() {
+export default function PatientAppointments() { 
   const [tableData, setTableData] = useState(null);
   const navigate = useNavigate();
 
@@ -50,7 +50,7 @@ export default function PatientAppointments() {
       </div>
     );
   }
-
+ 
   return (
     <div className="patient-appointments-page">
       <section className="patient-appointments-card">
