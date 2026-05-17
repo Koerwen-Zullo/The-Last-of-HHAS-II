@@ -47,7 +47,7 @@
 .patient-appointments-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 880px;
+  min-width: 680px;
 }
 
 .patient-appointments-table th,
@@ -70,6 +70,12 @@
   background: #fbfffe;
 }
 
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .view-button {
   background: #1f7a73;
   color: #ffffff;
@@ -79,6 +85,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s, transform 0.12s;
+  white-space: nowrap;
 }
 
 .view-button:hover {

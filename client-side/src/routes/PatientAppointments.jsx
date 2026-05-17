@@ -67,11 +67,8 @@ export default function PatientAppointments() {
           <table className="patient-appointments-table">
             <thead>
               <tr>
-                <th>ID</th>
                 <th>Full Name</th>
                 <th>Appointment Date</th>
-                <th>DOB</th>
-                <th>Doctor ID</th>
                 <th>Type</th>
                 <th>Reason</th>
                 <th>Actions</th>
@@ -81,40 +78,39 @@ export default function PatientAppointments() {
             <tbody>
               {tableData.length === 0 ? (
                 <tr>
-                  <td colSpan={8}>No appointments found.</td>
+                  <td colSpan={5}>No appointments found.</td>
                 </tr>
               ) : (
                 tableData.map((appointment) => (
                   <tr key={appointment.id}>
-                    <td>{appointment.id}</td>
                     <td>{appointment.full_name}</td>
                     <td>{appointment.appointment_date}</td>
-                    <td>{appointment.date_of_birth}</td>
-                    <td>{appointment.doctor_id}</td>
                     <td>{appointment.appointment_type}</td>
                     <td>{appointment.reason_for_visit}</td>
                     <td>
-                      <button
-                        className="view-button"
-                        onClick={() =>
-                          navigate(
-                            `/load-patient-appointment/${appointment.id}`,
-                          )
-                        }
-                      >
-                        View
-                      </button>
+                      <div className="action-buttons">
+                        <button
+                          className="view-button"
+                          onClick={() =>
+                            navigate(
+                              `/load-patient-appointment/${appointment.id}`,
+                            )
+                          }
+                        >
+                          View
+                        </button>
 
-                      <button
-                        className="view-button"
-                        onClick={() =>
-                          navigate(
-                            `/doctor-dashboard/approve-appointment/${appointment.id}`,
-                          )
-                        }
-                      >
-                        Approve
-                      </button>
+                        <button
+                          className="view-button"
+                          onClick={() =>
+                            navigate(
+                              `/doctor-dashboard/approve-appointment/${appointment.id}`,
+                            )
+                          }
+                        >
+                          Approve
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
