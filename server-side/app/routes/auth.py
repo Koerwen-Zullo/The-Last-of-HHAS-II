@@ -307,7 +307,7 @@ def doctor_information():
         'message' : 'filled out information successfully!'
     }), 202
 
-@auth.route('/get-doctors', methods=['GET'])
+@auth.route('api/get-doctors', methods=['GET'])
 def get_doctors():
     doctors = Doctor.query.all()
 
@@ -541,6 +541,34 @@ def patient_appointment(id):
             "reason_for_visit": patient_appointment.reason_for_visit
         }
     }), 200
+
+@auth.route('/approve-appointment/<id>', methods=['GET'])
+@jwt_required()
+def create_appointment_record(id):
+
+    try:
+        current_user_id = int(get_jwt_identity())
+        doctor = Doctor.query.filter_by(user_id=current_user_id).first()
+
+        if not doctor:
+            return jsonify({'status': 'error', 'message': 'Doctor not found'}), 404
+        
+        patient_appointment = PatientAppointment.query.filter_by(doctor_id=doctor.id, id=id).first()
+
+        if not patient_appointment:
+            return jsonify({'status': 'error', 'message': 'Appointment not found'}), 404
+        
+        return jsonify({
+            'full_name': patient_appointment.full_name,
+            'appointment_date': patient_appointment.appointment_date.isoformat(),
+            'status': 'success'
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500  # 👈 missing this
 
     
 

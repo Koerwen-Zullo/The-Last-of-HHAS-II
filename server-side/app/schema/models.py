@@ -116,3 +116,7 @@ class EHR(database.Model):
     follow_up_date = database.Column(database.Date, nullable=True)
     created_at = database.Column(database.DateTime, default=datetime.utcnow)
 
+    patient = database.relationship('Patient', backref='ehrs')
+    doctor = database.relationship('Doctor', backref='ehrs')
+    appointment = database.relationship('PatientAppointment', backref='ehrs')
+

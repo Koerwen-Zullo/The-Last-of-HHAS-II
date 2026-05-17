@@ -107,6 +107,54 @@ export default function PatientAppointments() {
           </table>
         </div>
       </section>
+    <div>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Full Name</th>
+            <th>Appointment Date</th>
+            <th>Date of Birth</th>
+            <th>Doctor ID</th>
+            <th>Appointment Type</th>
+            <th>Reason for Visit</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {tableData.map((appointment) => (
+            <tr key={appointment.id}>
+              <td>{appointment.id}</td>
+              <td>{appointment.user_id}</td>
+              <td>{appointment.full_name}</td>
+              <td>{appointment.appointment_date}</td>
+              <td>{appointment.date_of_birth}</td>
+              <td>{appointment.doctor_id}</td>
+              <td>{appointment.appointment_type}</td>
+              <td>{appointment.reason_for_visit}</td>
+              <td>
+                <button
+                  onClick={() =>
+                    navigate(`/load-patient-appointment/${appointment.id}`)
+                  }
+                >
+                  View
+                </button>
+                <button
+                  onClick={() =>
+                    navigate(
+                      `/doctor-dashboard/approve-appointment/${appointment.id}`,
+                    )
+                  }
+                >
+                  Approve
+                </button>
+              </td>
+            </tr>
+          )) || <p>Loading...</p>}
+        </tbody>
+      </table>
     </div>
   );
 }
