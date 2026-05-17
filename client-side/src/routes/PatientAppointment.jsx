@@ -1,9 +1,12 @@
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import "../static/CSS/PatientAppointment.css";
+
 export default function PatientAppointment() {
   const [currentAppointment, setCurrentAppointment] = useState(null);
   const { id } = useParams();
   const navigate = useNavigate();
+
   useEffect(() => {
     fetch(`http://127.0.0.1:5000/api/load-patient-appointment/${id}`, {
       headers: {
@@ -14,15 +17,47 @@ export default function PatientAppointment() {
       .then((data) => setCurrentAppointment(data.appointment))
       .catch((err) => console.error(err));
   }, [id]);
+
   if (!currentAppointment) return <p>Loading...</p>;
+
   return (
-    <div>
-      <h1>Appointment Details</h1>
-      <p>Name: {currentAppointment.full_name}</p>
-      <p>Date: {currentAppointment.appointment_date}</p>
-      <p>Type: {currentAppointment.appointment_type}</p>
-      <p>Reason For Visit: {currentAppointment.reason_for_visit}</p>
-      <button onClick={() => navigate("/doctor-dashboard")}>Back</button>
+    <div className="patient-appointment-page">
+      <section className="patient-appointment-card">
+        <div className="patient-appointment-header">
+          <div>
+            <h1>Appointment Details</h1>
+            <p>Review the booking information and return to the dashboard when finished.</p>
+          </div>
+        </div>
+
+        <div className="patient-appointment-details">
+          <div className="patient-appointment-detail">
+            <span className="label">Patient Name</span>
+            <span className="value">{currentAppointment.full_name}</span>
+          </div>
+          <div className="patient-appointment-detail">
+            <span className="label">Appointment Date</span>
+            <span className="value">{currentAppointment.appointment_date}</span>
+          </div>
+          <div className="patient-appointment-detail">
+            <span className="label">Appointment Type</span>
+            <span className="value">{currentAppointment.appointment_type}</span>
+          </div>
+          <div className="patient-appointment-detail">
+            <span className="label">Reason for Visit</span>
+            <span className="value">{currentAppointment.reason_for_visit}</span>
+          </div>
+        </div>
+
+        <div className="patient-appointment-actions">
+          <button
+            className="patient-appointment-button"
+            onClick={() => navigate("/doctor-dashboard")}
+          >
+            Back to Dashboard
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
