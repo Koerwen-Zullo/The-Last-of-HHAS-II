@@ -2,17 +2,17 @@ import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
 import AdminPage from "./AdminPage";
-import LoginPage from "../LoginPage";
+import AdminRegister from "../AdminRegister";
 import ViewDoctors from "../ViewDoctors";
 import ViewAdmins from "../ViewAdmins";
-import RegisterPage from "../RegisterPage";
+import DoctorRegister from "../DoctorRegister";
 
 const pages = {
   home: <AdminPage />,
   doctors: <ViewDoctors />,
   admins: <ViewAdmins />,
-  registeradmins: <LoginPage />,
-  registerdoctors: <RegisterPage />,
+  registeradmins: <AdminRegister />,
+  registerdoctors: <DoctorRegister />,
 };
 
 export default function AdminDashboard() {

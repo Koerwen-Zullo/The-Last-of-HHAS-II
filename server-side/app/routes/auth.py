@@ -15,7 +15,6 @@ def _format_date(date_value):
 @auth.route('/register', methods=['POST'])
 def register_patient():
     data = request.get_json()
-    
     email = data.get('email')
     password = data.get('password')
     
@@ -632,7 +631,45 @@ def load_admins():
         'status': 'success',
         'admins': admin_list
     }), 200
+@auth.route('/admin/delete-doctor/<int:id>', methods=['DELETE'])
+@jwt_required()
+def delete_doctor(id):
+    try:
+        current_user_id = int(get_jwt_identity())
+        admin = Admin.query.filter_by(user_id=current_user_id).first()
 
+        if not admin:
+            return jsonify({
+                'status': 'error',
+                'message': 'Admin not found'
+            }), 404
+        
+        doctor = Doctor.query.filter_by(id=id).first()
+        print("Doctor found:", doctor)
+        if not doctor:
+            return jsonify({
+            'status': 'error', 
+            'message': 'Doctor profile not found'
+            }), 404
+        
+        delete_doctor = User.query.get(doctor.user_id)
+        print("User found:", delete_doctor)
+        if not delete_doctor:
+            return jsonify({
+            'status': 'error',
+            'message': 'Doctor not found'
+              }), 404
+        
+        database.session.delete(delete_doctor)
+        database.session.commit()
+        return jsonify({
+            'status': 'success',
+            'message': 'Doctor deleted successfully'
+            }), 200
+    
+    except Exception as e:
+        database.session.rollback()
+        return jsonify({"error": str(e)}), 500
     
 
     

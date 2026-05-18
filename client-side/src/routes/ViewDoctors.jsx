@@ -14,7 +14,6 @@ const PAGE_SIZE = 8;
 
 export default function ManageDoctors() {
   const navigate = useNavigate();
-
   const [doctors, setDoctors] = useState([]);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -29,14 +28,19 @@ export default function ManageDoctors() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_BASE}/api/get-doctors`);
+      const response = await fetch(`${API_BASE}api/get-doctors`, {
+        method: "GET",
+        headers: {
+          authorization: `Bearer ${localStorage.getItem("token")}`,
+          "content-type": "application/json",
+        },
+      });
       const data = await response.json();
 
       if (!response.ok) {
         throw new Error(data?.message || "Failed to load doctors");
       }
 
-      // ✅ FIX: backend sends `doctors`
       setDoctors(Array.isArray(data?.doctors) ? data.doctors : []);
     } catch (err) {
       console.error(err);
@@ -49,22 +53,25 @@ export default function ManageDoctors() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    return doctors.filter((d) => {
+    return doctors.filter((doctor) => {
       if (!q) return true;
 
-      const fullName = (d.name || "").toLowerCase();
+      const fullName = (doctor.name || "").toLowerCase();
 
       return (
         fullName.includes(q) ||
-        (d.email || "").toLowerCase().includes(q) ||
-        (d.specialization || "").toLowerCase().includes(q)
+        (doctor.email || "").toLowerCase().includes(q) ||
+        (doctor.specialization || "").toLowerCase().includes(q)
       );
     });
   }, [doctors, query]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
 
-  const current = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const currentDoctors = filtered.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   useEffect(() => {
     setPage(1);
@@ -76,8 +83,33 @@ export default function ManageDoctors() {
     setSelected(next);
   }
 
+  async function handleDeleteSelected() {
+    if (selected.size === 0) return;
+    if (!window.confirm(`Delete ${selected.size} admin(s)?`)) return;
+
+    try {
+      const ids = Array.from(selected);
+
+      await Promise.all(
+        ids.map((id) =>
+          fetch(`${API_BASE}api/admin/delete-doctor/${id}`, {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+              "Content-Type": "application/json",
+            },
+          }),
+        ),
+      );
+
+      setSelected(new Set());
+      loadDoctors();
+    } catch (err) {
+      console.error(err);
+    }
+  }
   function toggleSelectAll() {
-    const ids = current.map((d) => d.id);
+    const ids = currentDoctors.map((doctor) => doctor.id);
     const allSelected = ids.every((id) => selected.has(id));
 
     const next = new Set(selected);
@@ -136,13 +168,20 @@ export default function ManageDoctors() {
                   <tr>
                     <td colSpan={4}>Loading doctors...</td>
                   </tr>
-                ) : current.length > 0 ? (
-                  current.map((d) => (
-                    <tr key={d.id}>
-                      <td>{d.name || "—"}</td>
-                      <td>{d.email || "—"}</td>
-                      <td>{d.specialization || "—"}</td>
-                      <td>{d.contact_number || "—"}</td>
+                ) : currentDoctors.length > 0 ? (
+                  currentDoctors.map((doctor) => (
+                    <tr key={doctor.id}>
+                      <td className="col-check">
+                        <input
+                          type="checkbox"
+                          checked={selected.has(doctor.id)}
+                          onChange={() => toggleSelect(doctor.id)}
+                        />
+                      </td>
+                      <td>{doctor.name || "—"}</td>
+                      <td>{doctor.email || "—"}</td>
+                      <td>{doctor.specialization || "—"}</td>
+                      <td>{doctor.contact_number || "—"}</td>
                     </tr>
                   ))
                 ) : (
@@ -160,6 +199,26 @@ export default function ManageDoctors() {
             </table>
           </div>
 
+          <div className="aa-footer">
+            <div className="aa-footer-left">
+              <input
+                type="checkbox"
+                checked={
+                  selected.size > 0 && selected.size === currentDoctors.length
+                }
+                onChange={toggleSelectAll}
+              />
+              <span>{selected.size} selected</span>
+
+              <button
+                className="aa-delete"
+                onClick={handleDeleteSelected}
+                disabled={selected.size === 0}
+              >
+                Delete Selected
+              </button>
+            </div>
+          </div>
           <div className="aa-pagination">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}

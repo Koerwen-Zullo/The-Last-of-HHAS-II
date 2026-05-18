@@ -8,14 +8,14 @@ class User(database.Model):
     role = database.Column(database.String(20), nullable=False)
     is_profile_complete = database.Column(database.Boolean, default=False)
 
-    patient = database.relationship('Patient', backref='user', uselist=False)
-    doctor = database.relationship('Doctor', backref='user', uselist=False)
-    admin = database.relationship('Admin', backref='user', uselist=False)
-
+    patient = database.relationship('Patient', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
+    doctor = database.relationship('Doctor', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
+    admin = database.relationship('Admin', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
+    appointments = database.relationship('PatientAppointment', backref='user', cascade="all, delete-orphan", passive_deletes=True)
 
 class Patient(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
 
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
@@ -45,7 +45,7 @@ class Patient(database.Model):
 
 class Doctor(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
 
     id_number = database.Column(database.String(255), nullable=False)
     first_name = database.Column(database.String(255), nullable=False)
@@ -64,6 +64,9 @@ class Doctor(database.Model):
         if self.middle_name and self.middle_name != 'N/A':
             return f"{self.first_name} {self.middle_name} {self.last_name}"
         return f"{self.first_name} {self.last_name}"
+    
+    records = database.relationship('PatientRecord', backref='doctor_ref', cascade="all, delete-orphan", passive_deletes=True)
+    ehrs = database.relationship('EHR', back_populates='doctor', cascade="all, delete-orphan", passive_deletes=True)
 
 
 class Admin(database.Model):
@@ -86,11 +89,26 @@ class PatientAppointment(database.Model):
     appointment_type = database.Column(database.String(255), nullable=False)
     reason_for_visit = database.Column(database.String(255), nullable=False)
 
+    records = database.relationship(
+        'PatientRecord',
+        cascade="all, delete-orphan",
+        backref="appointment_ref"
+    )
+
+    ehrs = database.relationship(
+        'EHR',
+        cascade="all, delete-orphan",
+        back_populates="appointment"
+    )
+
 class PatientRecord(database.Model):
+    __table_args__ = {'extend_existing': True}
+    __mapper_args__ = {"confirm_deleted_rows": False}
+
     id = database.Column(database.Integer, primary_key=True)
-    patient_id = database.Column(database.Integer, database.ForeignKey('patient.id'), nullable=False)
-    doctor_id = database.Column(database.Integer, database.ForeignKey('doctor.id'), nullable=False)
-    appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id'), nullable=False)
+    patient_id = database.Column(database.Integer, database.ForeignKey('patient.id', ondelete='CASCADE'), nullable=False)
+    doctor_id = database.Column(database.Integer, database.ForeignKey('doctor.id', ondelete='CASCADE'), nullable=False)
+    appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id', ondelete='CASCADE'), nullable=False)
 
     date_of_visit = database.Column(database.Date, nullable=False)
     appointment_status = database.Column(database.String(255), nullable=False)
@@ -105,11 +123,15 @@ class PatientRecord(database.Model):
     created_at = database.Column(database.DateTime, default=datetime.utcnow)    
 
 class EHR(database.Model):
+
+    __table_args__ = {'extend_existing': True}
+    __mapper_args__ = {"confirm_deleted_rows": False}
+    
     id = database.Column(database.Integer, primary_key=True)
 
-    patient_id = database.Column(database.Integer, database.ForeignKey('patient.id'), nullable=False)
-    doctor_id = database.Column(database.Integer, database.ForeignKey('doctor.id'), nullable=False)
-    appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id'), nullable=False)
+    patient_id = database.Column(database.Integer, database.ForeignKey('patient.id', ondelete='CASCADE'), nullable=False)
+    doctor_id = database.Column(database.Integer, database.ForeignKey('doctor.id', ondelete='CASCADE'), nullable=False)
+    appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id', ondelete='CASCADE'), nullable=False)
 
     date_of_visit = database.Column(database.Date, nullable=False)
     diagnosis = database.Column(database.Text, nullable=True)
@@ -118,7 +140,18 @@ class EHR(database.Model):
     follow_up_date = database.Column(database.Date, nullable=True)
     created_at = database.Column(database.DateTime, default=datetime.utcnow)
 
-    patient = database.relationship('Patient', backref='ehrs')
-    doctor = database.relationship('Doctor', backref='ehrs')
-    appointment = database.relationship('PatientAppointment', backref='ehrs')
+    patient = database.relationship(
+        'Patient',
+        backref='patient_ehrs'
+    )
+
+    doctor = database.relationship(
+    'Doctor',
+    back_populates='ehrs'
+    )
+
+    appointment = database.relationship(
+        'PatientAppointment',
+        back_populates='ehrs'
+    )
 
