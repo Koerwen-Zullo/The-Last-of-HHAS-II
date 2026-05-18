@@ -8,7 +8,7 @@ import {
   Plus,
   UserRound,
 } from "lucide-react";
-import { API_BASE } from "../api";
+import { API_BASE } from "../../api";
 
 const PAGE_SIZE = 8;
 
