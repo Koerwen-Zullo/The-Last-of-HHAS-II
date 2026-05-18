@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import "../static/CSS/PatientAppointment.css";
+import "../../static/CSS/PatientAppointment.css";
 
 export default function PatientAppointment() {
   const [currentAppointment, setCurrentAppointment] = useState(null);
@@ -26,7 +26,10 @@ export default function PatientAppointment() {
         <div className="patient-appointment-header">
           <div>
             <h1>Appointment Details</h1>
-            <p>Review the booking information and return to the dashboard when finished.</p>
+            <p>
+              Review the booking information and return to the dashboard when
+              finished.
+            </p>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../static/CSS/ViewAdmins.css";
+import "../../static/CSS/ViewDoctors.css";
 import {
   Search,
   ChevronLeft,
@@ -50,25 +50,19 @@ export default function ManageDoctors() {
     }
   }
 
-  const filtered = useMemo(() => {
+  const filteredDoctors = useMemo(() => {
     const q = query.trim().toLowerCase();
 
     return doctors.filter((doctor) => {
       if (!q) return true;
 
-      const fullName = (doctor.name || "").toLowerCase();
-
-      return (
-        fullName.includes(q) ||
-        (doctor.email || "").toLowerCase().includes(q) ||
-        (doctor.specialization || "").toLowerCase().includes(q)
-      );
+      return doctor.name.toLowerCase().includes(q);
     });
   }, [doctors, query]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredDoctors.length / PAGE_SIZE));
 
-  const currentDoctors = filtered.slice(
+  const currentDoctors = filteredDoctors.slice(
     (page - 1) * PAGE_SIZE,
     page * PAGE_SIZE,
   );
@@ -156,6 +150,7 @@ export default function ManageDoctors() {
             <table className="aa-table">
               <thead>
                 <tr>
+                  <th></th>
                   <th>Doctor</th>
                   <th>Email</th>
                   <th>Specialization</th>
@@ -208,6 +203,7 @@ export default function ManageDoctors() {
                 }
                 onChange={toggleSelectAll}
               />
+
               <span>{selected.size} selected</span>
 
               <button
@@ -218,23 +214,33 @@ export default function ManageDoctors() {
                 Delete Selected
               </button>
             </div>
-          </div>
-          <div className="aa-pagination">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
-            >
-              <ChevronLeft size={16} />
-            </button>
 
-            <div>{page}</div>
+            <div className="aa-footer-center">
+              <span>
+                Showing{" "}
+                {filteredDoctors.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}-
+                {Math.min(page * PAGE_SIZE, filteredDoctors.length)} of{" "}
+                {filteredDoctors.length}
+              </span>
+            </div>
 
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-            >
-              <ChevronRight size={16} />
-            </button>
+            <div className="aa-pagination">
+              <button
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={page === 1}
+              >
+                <ChevronLeft size={16} />
+              </button>
+
+              <div className="aa-page-pill">{page}</div>
+
+              <button
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={page === totalPages}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
         </section>
       </main>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../static/CSS/ViewAdmins.css";
+import "../../static/CSS/ViewAdmins.css";
 import {
   Search,
   ChevronLeft,

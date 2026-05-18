@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "../static/CSS/RegisterPage.css";
-import logo from "../static/images/green_logo.png";
-import whiteLogo from "../static/images/whitelogo.png";
+import "../../static/CSS/RegisterPage.css";
+import logo from "../../static/images/green_logo.png";
+import whiteLogo from "../../static/images/whitelogo.png";
 import { Loader } from "lucide-react";
 
 export default function DoctorRegister() {

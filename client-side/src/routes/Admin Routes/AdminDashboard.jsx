@@ -2,10 +2,10 @@ import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
 import AdminPage from "./AdminPage";
-import AdminRegister from "../AdminRegister";
-import ViewDoctors from "../ViewDoctors";
-import ViewAdmins from "../ViewAdmins";
-import DoctorRegister from "../DoctorRegister";
+import AdminRegister from "./AdminRegister";
+import ViewDoctors from "./ViewDoctors";
+import ViewAdmins from "./ViewAdmins";
+import DoctorRegister from "./DoctorRegister";
 
 const pages = {
   home: <AdminPage />,
@@ -36,7 +36,6 @@ export default function AdminDashboard() {
         style={{
           flex: 1,
           overflow: "auto",
-          paddingLeft: "80px",
         }}
       >
         {pages[currentPage]}

@@ -15,7 +15,7 @@ import PatientBookingStep4 from "./routes/Patient Booking/PatientBookingPageStep
 import PatientDashboard from "./routes/Patient Booking/PatientDashboard";
 import AdminDashboard from "./routes/Admin Routes/AdminDashboard";
 import DoctorDashboard from "./routes/Doctor Routes/DoctorDashboard";
-import PatientAppointment from "./routes/PatientAppointment";
+import PatientAppointment from "./routes/Doctor Routes/PatientAppointment";
 import CreatePatientRecord from "./routes/Doctor Routes/CreatePatientRecord";
 function App() {
   return (

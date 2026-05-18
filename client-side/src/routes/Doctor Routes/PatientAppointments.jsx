@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../static/CSS/PatientAppointments.css";
+import "../../static/CSS/PatientAppointments.css";
 
 export default function PatientAppointments() {
   const [tableData, setTableData] = useState(null);
