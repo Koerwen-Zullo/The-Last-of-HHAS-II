@@ -48,14 +48,13 @@ export default function PatientBooking() {
     useContext(BookingContext);
 
   const handleReset = () => {
-    setBooking(booking); // or your initial booking shape if you have one
+    setBooking(booking);
     goToStep(1);
   };
 
   return (
     <div className="pb-layout">
       <main className="pb-main">
-        {/* HEADER (unchanged) */}
         <div className="pb-page-header">
           <div>
             <h1>{step_headers[step - 1].title}</h1>
@@ -65,7 +64,6 @@ export default function PatientBooking() {
           {step < 4 && <PatientBookingStepper step={step} />}
         </div>
 
-        {/* STEP ROUTES (replacing step === logic) */}
         {step === 1 && <PatientBookingStep1 onNext={() => goToStep(2)} />}
 
         {step === 2 && (

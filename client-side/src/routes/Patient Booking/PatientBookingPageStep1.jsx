@@ -3,6 +3,7 @@ import { BookingContext } from "../../context/PatientBookingContext.js";
 import { ChevronLeft, ChevronRight, Calendar, Info } from "lucide-react";
 import PbAppointmentSummary from "./PatientBookingSummary.jsx";
 import "../../static/CSS/PatientBooking.css";
+
 export default function PatientBookingStep1({ onNext }) {
   const today = new Date();
   const [calYear, setCalYear] = useState(today.getFullYear());
@@ -17,7 +18,6 @@ export default function PatientBookingStep1({ onNext }) {
   } = useContext(BookingContext);
 
   const days = buildCalendarDays(calYear, calMonth);
-
   const handlePrevMonth = () => {
     if (calMonth === 0) {
       setCalMonth(11);

@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useEffect, useContext, useState } from "react";
 import {
   User,
   Calendar,
@@ -14,7 +14,7 @@ import PbAppointmentSummary from "./PatientBookingSummary";
 import { BookingContext } from "../../context/PatientBookingContext";
 
 export default function PatientBookingStep2({ onNext, onBack, data }) {
-  const { appointment_types, booking, setBooking, doctors } =
+  const { appointment_types, booking, setBooking, doctors, fetchDoctors } =
     useContext(BookingContext);
 
   const [notes, setNotes] = useState(booking.notes || "");
@@ -27,10 +27,9 @@ export default function PatientBookingStep2({ onNext, onBack, data }) {
     appointmentType: "",
   });
 
-  // =========================
-  // VALIDATORS
-  // =========================
-
+  useEffect(() => {
+    fetchDoctors();
+  }, []);
   const validateFullName = (fullName) => {
     if (!fullName) return "Full Name is required";
 

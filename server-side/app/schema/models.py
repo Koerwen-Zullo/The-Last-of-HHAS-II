@@ -8,10 +8,10 @@ class User(database.Model):
     role = database.Column(database.String(20), nullable=False)
     is_profile_complete = database.Column(database.Boolean, default=False)
 
-    patient = database.relationship('Patient', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
-    doctor = database.relationship('Doctor', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
-    admin = database.relationship('Admin', backref='user', uselist=False, cascade="all, delete-orphan", passive_deletes=True)
-    appointments = database.relationship('PatientAppointment', backref='user', cascade="all, delete-orphan", passive_deletes=True)
+    patient = database.relationship('Patient', backref='user', uselist=False, cascade="all, delete-orphan")
+    doctor = database.relationship('Doctor', backref='user', uselist=False, cascade="all, delete-orphan")
+    admin = database.relationship('Admin', backref='user', uselist=False, cascade="all, delete-orphan")
+    appointments = database.relationship('PatientAppointment', backref='user', cascade="all, delete-orphan")
 
 class Patient(database.Model):
     id = database.Column(database.Integer, primary_key=True)
@@ -71,7 +71,7 @@ class Doctor(database.Model):
 
 class Admin(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
 
     first_name = database.Column(database.String(255), nullable=False)
     last_name = database.Column(database.String(255), nullable=True, default='')
@@ -81,7 +81,7 @@ class Admin(database.Model):
 
 class PatientAppointment(database.Model):
     id = database.Column(database.Integer, primary_key=True)
-    user_id = database.Column(database.Integer, database.ForeignKey('user.id'), nullable=False)
+    user_id = database.Column(database.Integer, database.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
     full_name = database.Column(database.String(255), nullable=False)
     appointment_date = database.Column(database.Date, nullable=False)
     date_of_birth = database.Column(database.Date, nullable=False)

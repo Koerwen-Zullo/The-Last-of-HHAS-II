@@ -100,21 +100,73 @@ export default function ManageAdmins() {
     if (selected.size === 0) return;
     if (!window.confirm(`Delete ${selected.size} admin(s)?`)) return;
 
-    try {
-      const ids = Array.from(selected);
+    const ids = Array.from(selected);
 
-      await Promise.all(
-        ids.map((id) =>
-          fetch(`${API_BASE}/api/admin/admins/${id}`, {
+    const results = await Promise.allSettled(
+      ids.map(async (id) => {
+        const response = await fetch(
+          `${API_BASE}api/admin/delete-admin/${id}`,
+          {
             method: "DELETE",
-          }),
-        ),
-      );
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+              "Content-Type": "application/json",
+            },
+          },
+        );
 
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("UNAUTHORIZED");
+        }
+
+        if (response.status === 400) {
+          throw new Error("BAD_REQUEST");
+        }
+
+        if (!response.ok) {
+          throw new Error(`Failed to delete admin ${id}`);
+        }
+
+        return response.json();
+      }),
+    );
+
+    const hasAuthError = results.some(
+      (result) =>
+        result.status === "rejected" &&
+        result.reason?.message === "UNAUTHORIZED",
+    );
+
+    if (hasAuthError) {
+      window.alert("Expired token, please log in again");
+      localStorage.removeItem("token");
+      navigate("/login");
+      return;
+    }
+
+    const failed = results.filter((r) => r.status === "rejected");
+    const selfDeleted = failed.filter(
+      (r) => r.reason?.message === "BAD_REQUEST",
+    );
+
+    if (failed.length > 0) {
+      window.alert(
+        `${failed.length} admin account deletion(s) failed. Please try again.`,
+      );
+    }
+
+    if (selfDeleted.length > 0) {
+      window.alert(
+        `${selfDeleted.length} admin account deletion(s) failed. You cannot delete yourself.`,
+      );
+    }
+
+    const succeeded = results.filter((r) => r.status === "fulfilled");
+
+    if (succeeded.length > 0) {
       setSelected(new Set());
+      window.alert(`${succeeded.length} admin accounts deletion(s) succeeded.`);
       loadAdmins();
-    } catch (err) {
-      console.error(err);
     }
   }
 

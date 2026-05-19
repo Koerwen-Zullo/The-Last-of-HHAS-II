@@ -145,33 +145,29 @@ export const BookingProvider = ({ children }) => {
     return true;
   };
 
-  useEffect(() => {
-    // Async function to fetch doctors
-    const fetchDoctors = async () => {
-      try {
-        const res = await fetch("http://127.0.0.1:5000/api/get-doctors");
-        const data = await res.json();
+  const fetchDoctors = async () => {
+    try {
+      const res = await fetch("http://127.0.0.1:5000/api/get-doctors");
+      const data = await res.json();
 
-        if (!res.ok) {
-          setDoctors([]);
-          return;
-        }
-
-        setDoctors(data.doctors);
-      } catch (err) {
-        console.error("Error fetching doctors:", err);
+      if (!res.ok) {
         setDoctors([]);
+        return;
       }
-    };
 
-    fetchDoctors();
-  }, []);
+      setDoctors(data.doctors);
+    } catch (err) {
+      console.error("Error fetching doctors:", err);
+      setDoctors([]);
+    }
+  };
 
   return (
     <BookingContext.Provider
       value={{
         booking,
         setBooking,
+        fetchDoctors,
         doctors,
         months,
         weekdays,

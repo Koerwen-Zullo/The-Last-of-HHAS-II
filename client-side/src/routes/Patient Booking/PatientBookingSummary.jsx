@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import "../../static/CSS/PatientBooking.css";
+import { noSelectedDate } from "./PatientBookingPageStep1";
 export default function PbAppointmentSummary({
   onContinue,
   showButton = true,
@@ -17,6 +18,16 @@ export default function PbAppointmentSummary({
   const { booking, doctors } = useContext(BookingContext);
   const doctor =
     booking.doctors?.find((d) => d.id === Number(booking.doctorId)) || null;
+
+  const noSelectedDate = () => {
+    if (
+      booking.selectedDay === null ||
+      booking.selectedMonth === null ||
+      booking.selectedYear === null
+    )
+      return false;
+    return true;
+  };
 
   return (
     <aside className="pb-summary">
@@ -85,7 +96,16 @@ export default function PbAppointmentSummary({
       </div>
 
       {showButton && (
-        <button className="pb-btn-continue" onClick={onContinue}>
+        <button
+          className="pb-btn-continue"
+          onClick={() => {
+            if (noSelectedDate() === false) {
+              window.alert("Please select a date and time.");
+              return;
+            }
+            onContinue();
+          }}
+        >
           Continue <ArrowRight size={18} />
         </button>
       )}

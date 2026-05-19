@@ -1,19 +1,7 @@
-import time
-import webbrowser
-
-open_these = [
-    "https://www.youtube.com/c/JohnCena",
-    "https://www.instagram.com/JohnCena/",
-    "https://twitter.com/JohnCena",
-    "https://www.facebook.com/JohnCena",
-    "https://www.linkedin.com/in/JohnCena"
-]
-
-for open in open_these:
-    webbrowser.open(open)
-    time.sleep(5)
-
-
-for open_this in open_these:
-    webbrowser.close(open_this)
-    time.sleep(3)
+from sqlalchemy import inspect
+from .app.schema import database
+inspector = inspect(database.engine)
+for table in inspector.get_table_names():
+    for fk in inspector.get_foreign_keys(table):
+        if fk['referred_table'] == 'user':
+            print(f"{table}.{fk['constrained_columns']} → user.{fk['referred_columns']}")

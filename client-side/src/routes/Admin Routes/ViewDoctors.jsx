@@ -79,27 +79,60 @@ export default function ManageDoctors() {
 
   async function handleDeleteSelected() {
     if (selected.size === 0) return;
-    if (!window.confirm(`Delete ${selected.size} admin(s)?`)) return;
+    if (!window.confirm(`Delete ${selected.size} doctor(s)?`)) return;
 
-    try {
-      const ids = Array.from(selected);
+    const ids = Array.from(selected);
 
-      await Promise.all(
-        ids.map((id) =>
-          fetch(`${API_BASE}api/admin/delete-doctor/${id}`, {
+    const results = await Promise.allSettled(
+      ids.map(async (id) => {
+        const response = await fetch(
+          `${API_BASE}api/admin/delete-doctor/${id}`,
+          {
             method: "DELETE",
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
               "Content-Type": "application/json",
             },
-          }),
-        ),
-      );
+          },
+        );
 
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("UNAUTHORIZED");
+        }
+
+        if (!response.ok) {
+          throw new Error(`Failed to delete doctor ${id}`);
+        }
+
+        return response.json();
+      }),
+    );
+
+    const hasAuthError = results.some(
+      (result) =>
+        result.status === "rejected" &&
+        result.reason?.message === "UNAUTHORIZED",
+    );
+
+    if (hasAuthError) {
+      window.alert("Expired token, please log in again");
+      localStorage.removeItem("token");
+      navigate("/login");
+      return;
+    }
+
+    const failed = results.filter((r) => r.status === "rejected");
+    if (failed.length > 0) {
+      window.alert(
+        `${failed.length} doctor account deletion(s) failed. Please try again.`,
+      );
+    }
+
+    const succeeded = results.filter((r) => r.status === "fulfilled");
+    if (succeeded.length > 0) {
       setSelected(new Set());
+      window.alert(`${succeeded.length} doctor account deletion(s) succeeded.`);
       loadDoctors();
-    } catch (err) {
-      console.error(err);
     }
   }
   function toggleSelectAll() {

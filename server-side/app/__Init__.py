@@ -25,12 +25,13 @@ def create_app():
     from sqlalchemy import event
     from sqlalchemy.engine import Engine
     import sqlite3
-
+    
     @event.listens_for(Engine, "connect")
     def set_sqlite_pragma(dbapi_connection, connection_record):
         if isinstance(dbapi_connection, sqlite3.Connection):
             cursor = dbapi_connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON")
+        
             cursor.close()
 
     from app.routes import auth
@@ -44,9 +45,23 @@ def create_app():
         allow_headers=["Content-Type", "Authorization"],
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"]
     )
-    from .databasesamples import samples
     with app.app_context():
+        from .databasesamples import samples
+        from .schema import User, Patient, Doctor, Admin, PatientAppointment, PatientRecord
+
         database.create_all()
-        samples.populate_database(database, bcrypt)
-    
+
+        from sqlalchemy.sql import text
+        result = database.session.execute(text("PRAGMA foreign_key_check"))
+        rows = result.fetchall()
+        for row in rows:
+            print(row)
+
+        if User.query.first() is None:
+            samples.populate_database(database, bcrypt)
+
+
+        
+
+
     return app

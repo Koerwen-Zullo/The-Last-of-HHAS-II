@@ -641,11 +641,10 @@ def delete_doctor(id):
         if not admin:
             return jsonify({
                 'status': 'error',
-                'message': 'Admin not found'
-            }), 404
+                'message': 'Unuthorized access'
+            }), 401
         
         doctor = Doctor.query.filter_by(id=id).first()
-        print("Doctor found:", doctor)
         if not doctor:
             return jsonify({
             'status': 'error', 
@@ -653,7 +652,6 @@ def delete_doctor(id):
             }), 404
         
         delete_doctor = User.query.get(doctor.user_id)
-        print("User found:", delete_doctor)
         if not delete_doctor:
             return jsonify({
             'status': 'error',
@@ -670,7 +668,51 @@ def delete_doctor(id):
     except Exception as e:
         database.session.rollback()
         return jsonify({"error": str(e)}), 500
+
+@auth.route('/admin/delete-admin/<int:id>', methods=['DELETE'])
+@jwt_required()
+def delete_admin(id):
+    try:
+        current_user_id = int(get_jwt_identity())
+        authenticate_admin = Admin.query.filter_by(user_id=current_user_id).first()
+
+        if not authenticate_admin:
+            return jsonify({
+                'status': 'error',
+                'message': 'Unuthorized access'
+            }), 401
+        
+        admin = Admin.query.filter_by(id=id).first()
+        if not admin:
+            return jsonify({
+            'status': 'error', 
+            'message': 'Admin profile not found'
+            }), 404
+        
+        delete_admin = User.query.get(admin.user_id)
+        if not delete_admin:
+            return jsonify({
+            'status': 'error',
+            'message': 'Admin not found'
+              }), 404
+
+        if admin == authenticate_admin:
+            return jsonify({
+                'status': 'error',
+                'message': 'Cannot delete yourself'
+            }), 400
+        
+        database.session.delete(delete_admin)
+        database.session.commit()
+        return jsonify({
+            'status': 'success',
+            'message': 'Admin deleted successfully'
+            }), 200
     
+    except Exception as e:
+        database.session.rollback()
+        return jsonify({"error": str(e)}), 500
+
 
     
     
