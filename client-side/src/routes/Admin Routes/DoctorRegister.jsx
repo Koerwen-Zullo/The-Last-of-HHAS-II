@@ -43,7 +43,7 @@ export default function DoctorRegister() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/admin/register-doctors",
+        "http://127.0.0.1:5000/api/admin/register-doctor",
         {
           method: "POST",
           headers: {
@@ -61,12 +61,13 @@ export default function DoctorRegister() {
         setEmailErrorMessage("");
         setPasswordErrorMessage("");
         setMessageConfirmation(data.message);
+        navigate("/doctor-information");
       } else {
         setMessageConfirmation(data.message);
       }
     } catch (error) {
       console.error(error);
-      setMessageConfirmation("Something went wrong. Please try again.");
+      setMessageConfirmation(error.message);
     } finally {
       setIsLoading(false);
     }

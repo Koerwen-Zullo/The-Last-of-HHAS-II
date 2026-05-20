@@ -268,9 +268,7 @@ def register_doctor():
 def doctor_information():
     data = request.get_json()
 
-    user_id = data.get('user_id')
-
-    id_number = data.get('id_number')
+    user_id = User.query.order_by(User.id.desc()).first().id
     first_name = data.get('first_name')
     middle_name = data.get('middle_name', 'N/A')
     last_name = data.get('last_name')
@@ -293,7 +291,6 @@ def doctor_information():
 
     doctor_information = Doctor(
         user_id = user_id,
-        id_number = id_number,
         first_name = first_name,
         middle_name = middle_name,
         last_name = last_name,
@@ -309,7 +306,6 @@ def doctor_information():
     database.session.add(doctor_information)
 
     user = User.query.get(user_id)
-     
     user.is_profile_complete = True
 
     database.session.commit()
@@ -713,6 +709,26 @@ def delete_admin(id):
         database.session.rollback()
         return jsonify({"error": str(e)}), 500
 
+@auth.route('/get-otp', methods=['POST'])
+def get_otp():
+    data = request.get_json()
+    email = data.get('email')
+
+    if not email:
+        return jsonify({
+            'status': 'error',
+            'message': 'Email is required'
+        }), 400
+
+    import random
+
+    otp = random.randint(100000, 999999)
+
+    print(f"Generated OTP: {otp}")
+    return jsonify({
+        'status': 'success',
+        'message': 'OTP sent successfully'
+    }), 200
 
     
     

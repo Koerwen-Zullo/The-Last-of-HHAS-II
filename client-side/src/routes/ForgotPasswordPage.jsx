@@ -15,6 +15,7 @@ function ForgotPasswordPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const otpRefs = useRef([]);
 
   useEffect(() => {
@@ -76,6 +77,7 @@ function ForgotPasswordPage() {
 
   const handleStepTwoSubmit = (event) => {
     event.preventDefault();
+
     setStep(3);
   };
 
@@ -87,7 +89,11 @@ function ForgotPasswordPage() {
   return (
     <main className="forgot-password-page">
       <section className="forgot-card">
-        <button type="button" className="back-link" onClick={() => navigate("/login")}>
+        <button
+          type="button"
+          className="back-link"
+          onClick={() => navigate("/login")}
+        >
           <ChevronLeft className="back-link-icon" aria-hidden="true" />
           <span>Back</span>
         </button>
@@ -102,8 +108,8 @@ function ForgotPasswordPage() {
               <div className="copy-block">
                 <h1>{title}</h1>
                 <p>
-                  Enter the email associated with your account and we will email you a
-                  verification code to reset your password.
+                  Enter the email associated with your account and we will email
+                  you a verification code to reset your password.
                 </p>
               </div>
 
@@ -120,7 +126,9 @@ function ForgotPasswordPage() {
                 />
               </div>
 
-              <button type="submit" className="primary-btn">Reset Password</button>
+              <button type="submit" className="primary-btn">
+                Reset Password
+              </button>
             </form>
           )}
 
@@ -128,7 +136,9 @@ function ForgotPasswordPage() {
             <form className="flow-form" onSubmit={handleStepTwoSubmit}>
               <div className="copy-block">
                 <h1>{title}</h1>
-                <p>The verification code has been sent to email jane@example.com</p>
+                <p>
+                  The verification code has been sent to email jane@example.com
+                </p>
               </div>
 
               <div className="otp-wrap" aria-label="Verification code input">
@@ -143,13 +153,17 @@ function ForgotPasswordPage() {
                       inputMode="numeric"
                       maxLength="1"
                       value={value}
-                      onChange={(event) => handleOtpChange(index, event.target.value)}
+                      onChange={(event) =>
+                        handleOtpChange(index, event.target.value)
+                      }
                       onKeyDown={(event) => handleOtpKeyDown(index, event)}
                       aria-label={`Digit ${index + 1}`}
                     />
                   ))}
                 </div>
-                <span className="dash" aria-hidden="true">—</span>
+                <span className="dash" aria-hidden="true">
+                  —
+                </span>
                 <div className="otp-group">
                   {otp.slice(3, 6).map((value, index) => (
                     <input
@@ -161,7 +175,9 @@ function ForgotPasswordPage() {
                       inputMode="numeric"
                       maxLength="1"
                       value={value}
-                      onChange={(event) => handleOtpChange(index + 3, event.target.value)}
+                      onChange={(event) =>
+                        handleOtpChange(index + 3, event.target.value)
+                      }
                       onKeyDown={(event) => handleOtpKeyDown(index + 3, event)}
                       aria-label={`Digit ${index + 4}`}
                     />
@@ -175,10 +191,14 @@ function ForgotPasswordPage() {
                 disabled={countdown > 0}
                 onClick={() => setCountdown(RESEND_SECONDS)}
               >
-                {countdown > 0 ? `Resend after ${countdown} seconds` : "Resend code"}
+                {countdown > 0
+                  ? `Resend after ${countdown} seconds`
+                  : "Resend code"}
               </button>
 
-              <button type="submit" className="primary-btn">Submit</button>
+              <button type="submit" className="primary-btn">
+                Submit
+              </button>
             </form>
           )}
 
@@ -187,8 +207,8 @@ function ForgotPasswordPage() {
               <div className="copy-block">
                 <h1>{title}</h1>
                 <p>
-                  Password requires a minimum of 8 characters and contains a capital
-                  letter, numbers and symbols.
+                  Password requires a minimum of 8 characters and contains a
+                  capital letter, numbers and symbols.
                 </p>
               </div>
 
@@ -208,10 +228,15 @@ function ForgotPasswordPage() {
                     type="button"
                     className="toggle-btn"
                     onClick={() => setShowPassword((current) => !current)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? (
-                      <EyeClosed className="eye-toggle-icon" aria-hidden="true" />
+                      <EyeClosed
+                        className="eye-toggle-icon"
+                        aria-hidden="true"
+                      />
                     ) : (
                       <Eye className="eye-toggle-icon" aria-hidden="true" />
                     )}
@@ -219,14 +244,21 @@ function ForgotPasswordPage() {
                 </div>
               </div>
 
-              <button type="submit" className="primary-btn">Continue</button>
+              <button type="submit" className="primary-btn">
+                Continue
+              </button>
             </form>
           )}
         </div>
 
         {successOpen && (
           <div className="success-modal-backdrop" role="presentation">
-            <div className="success-modal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+            <div
+              className="success-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="successTitle"
+            >
               <div className="success-modal-header">
                 <div className="success-badge" aria-hidden="true">
                   <span>✓</span>

@@ -25,6 +25,7 @@ pip-delete-this-directory.txt
 instance/
 .pytest_cache/
 .flaskenv
+.vscode
 
 # --- Databases ---
 *.sqlite3

@@ -47,7 +47,6 @@ class Doctor(database.Model):
     id = database.Column(database.Integer, primary_key=True)
     user_id = database.Column(database.Integer, database.ForeignKey('user.id', ondelete='CASCADE'), nullable=False)
 
-    id_number = database.Column(database.String(255), nullable=False)
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
     last_name = database.Column(database.String(255), nullable=False)

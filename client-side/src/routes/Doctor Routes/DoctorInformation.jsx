@@ -1,9 +1,10 @@
 import { useState } from "react";
-import "../static/CSS/DoctorInformation.css";
+import "../../static/CSS/DoctorInformation.css";
+import { data, useNavigate } from "react-router-dom";
 
 const DoctorInformation = () => {
   const [formData, setFormData] = useState({
-    user_id: localStorage.getItem("current_user_id") || "",
+    user_id: "",
     first_name: "",
     middle_name: "",
     last_name: "",
@@ -17,7 +18,7 @@ const DoctorInformation = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [messageConfirmation, setMessageConfirmation] = useState("");
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -43,12 +44,45 @@ const DoctorInformation = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setMessageConfirmation(data.message || "Doctor information submitted successfully.");
+        setMessageConfirmation(
+          data.message || "Doctor information submitted successfully.",
+        );
+        setFormData({
+          user_id: "",
+          first_name: "",
+          middle_name: "",
+          last_name: "",
+          gender: "",
+          date_of_birth: "",
+          contact_number: "",
+          license_number: "",
+          specialization: "",
+          department: "",
+          years_of_experience: "",
+        });
+        navigate("/admin-dashboard");
       } else {
-        setMessageConfirmation(data.message || "Unable to save doctor information.");
+        setMessageConfirmation(
+          data.message || "Unable to save doctor information.",
+        );
+        setFormData({
+          user_id: "",
+          first_name: "",
+          middle_name: "",
+          last_name: "",
+          gender: "",
+          date_of_birth: "",
+          contact_number: "",
+          license_number: "",
+          specialization: "",
+          department: "",
+          years_of_experience: "",
+        });
       }
     } catch (error) {
-      setMessageConfirmation("Unable to connect to the backend. Please try again.");
+      setMessageConfirmation(
+        data.message || "Unable to save doctor information.",
+      );
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -56,7 +90,11 @@ const DoctorInformation = () => {
   };
 
   return (
-    <form className="doctor-information-container" onSubmit={handleSubmit} noValidate>
+    <form
+      className="doctor-information-container"
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <div className="header">
         <h1>Doctor Information</h1>
         <p>Use the fields below to register a doctor profile.</p>
@@ -65,19 +103,6 @@ const DoctorInformation = () => {
       <div className="section-block">
         <h2>Personal Details</h2>
         <div className="content-grid">
-          <div>
-            <label htmlFor="user_id">User ID</label>
-            <input
-              type="text"
-              id="user_id"
-              name="user_id"
-              value={formData.user_id}
-              onChange={handleChange}
-              placeholder="Enter the User ID"
-              required
-            />
-          </div>
-
           <div>
             <label htmlFor="first_name">First Name</label>
             <input
@@ -219,11 +244,15 @@ const DoctorInformation = () => {
 
       <div className="submit-button">
         <button type="submit" disabled={isLoading}>
-          {isLoading ? "Saving doctor information..." : "Save Doctor Information"}
+          {isLoading
+            ? "Saving doctor information..."
+            : "Save Doctor Information"}
         </button>
       </div>
 
-      {messageConfirmation && <p className="form-message">{messageConfirmation}</p>}
+      {messageConfirmation && (
+        <p className="form-message">{messageConfirmation}</p>
+      )}
     </form>
   );
 };
