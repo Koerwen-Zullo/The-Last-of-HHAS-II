@@ -27,7 +27,7 @@ function ForgotPasswordPage() {
 
   useEffect(() => {
     if (step !== 2) {
-      return undefined;
+      return;
     }
 
     setCountdown(RESEND_SECONDS);
@@ -70,38 +70,69 @@ function ForgotPasswordPage() {
     }
   };
 
-  const handleStepOneSubmit = (event) => {
+  const handleStepOneSubmit = async (event) => {
     event.preventDefault();
-    const response = async () => {
-      try {
-        const response = await fetch("http://127.0.0.1:5000/api/get-otp", {
+    setIsLoading(true);
+    try {
+      const response = await fetch("http://127.0.0.1:5000/api/get-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setStep(2);
+      } else {
+        alert(data.message);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      alert("Failed to connect to backend. Check venv/network!");
+    }
+  };
+
+  const handleStepTwoSubmit = async (event) => {
+    event.preventDefault();
+    const otpString = otp.join("");
+    try {
+      const response = await fetch("http://127.0.0.1:5000/api/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, otp: otpString }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setStep(3);
+      } else {
+        alert(data.message);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      alert("Failed to connect to backend. Check venv/network!");
+    }
+  };
+
+  const handleStepThreeSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:5000/api/change-password",
+        {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
-        });
-        const data = await response.json();
-        if (response.ok) {
-          setStep(2);
-        } else {
-          alert(data.message);
-        }
-      } catch (error) {
-        console.error("Fetch error:", error);
-        alert("Failed to connect to backend. Check venv/network!");
+          body: JSON.stringify({ email, password }),
+        },
+      );
+      const data = await response.json();
+      if (response.ok) {
+        setSuccessOpen(true);
+      } else {
+        alert(data.message);
       }
-    };
-    setStep(2);
-  };
-
-  const handleStepTwoSubmit = (event) => {
-    event.preventDefault();
-
-    setStep(3);
-  };
-
-  const handleStepThreeSubmit = (event) => {
-    event.preventDefault();
-    setSuccessOpen(true);
+    } catch (error) {
+      console.error("Fetch error:", error);
+      alert("Failed to connect to backend. Check venv/network!");
+    }
   };
 
   return (

@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, get_jwt_identity, jwt_required
-from app import database, bcrypt
+from app import database, bcrypt, mail
 from ..schema import User, Patient, Doctor, Admin, PatientAppointment, PatientRecord
 from email_validator import validate_email, EmailNotValidError
 
@@ -722,6 +722,13 @@ def get_otp():
             'message': 'Email is required'
         }), 400
 
+    verify_email_existence = User.query.filter_by(email=email).first()
+    if not verify_email_existence:
+        return jsonify({
+            'status': 'error',
+            'message': 'Email does not exist'
+        }), 404
+    
     import pyotp
     import random
     from datetime import datetime, timedelta
@@ -730,12 +737,92 @@ def get_otp():
     expiry = datetime.utcnow() + timedelta(minutes=10)
 
     temp_otp_store[email] = {'otp': otp, 'expiry': expiry}
-    print(temp_otp_store)
-    #send_otp_email(email, otp)
+    
+    send_otp(email, otp)
+    
     return jsonify({
         'status': 'success',
         'message': 'OTP sent successfully'
     }), 200
+
+from flask_mail import Message
+def send_otp(email, otp):
+    msg = Message(subject='Request for OTP Forgot Password', sender='kenkenzullo801@gmail.com', recipients=[email])
+
+    msg.body = f"""
+    Your verification code is:
+
+    {otp}
+
+    This code expires in 5 minutes.
+    """
+    mail.send(msg)
+
+@auth.route('/verify-otp', methods=['POST'])
+def verify_otp():
+    data = request.get_json()
+    email = data.get('email')
+    otp = data.get('otp')
+
+    if not email or not otp:
+        return jsonify({
+            'status': 'error',
+            'message': 'Email and OTP are required'
+        }), 400
+
+    if email not in temp_otp_store or temp_otp_store[email]['otp'] != otp:
+        return jsonify({
+            'status': 'error',
+            'message': 'Invalid OTP'
+        }), 400
+
+    from datetime import datetime
+    if datetime.utcnow() > temp_otp_store[email]['expiry']:
+        return jsonify({
+            'status': 'error',
+            'message': 'OTP has expired'
+        })
+    
+    if not User.query.filter_by(email=email).first():
+        return jsonify({
+            'status': 'error',
+            'message': 'Email does not exist'
+        })
+    
+    del temp_otp_store[email]
+
+    return jsonify({
+        'status': 'success',
+        'message': 'OTP verified successfully'
+    }), 200
+
+@auth.route('/change-password', methods=['POST'])
+def change_password():
+    data = request.get_json()
+    email = data.get('email')
+    new_password = data.get('password')
+
+    if not email or not new_password:
+        return jsonify({
+            'status': 'error',
+            'message': 'Email and new password are required'
+        }), 400
+
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return jsonify({
+            'status': 'error',
+            'message': 'Email does not exist'
+        }), 404
+
+    user.password = bcrypt.generate_password_hash(new_password).decode('utf-8')
+    database.session.commit()
+
+    return jsonify({
+        'status': 'success',
+        'message': 'Password changed successfully'
+    }), 200
+
 
     
     
