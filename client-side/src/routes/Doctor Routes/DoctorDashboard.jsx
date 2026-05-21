@@ -1,8 +1,9 @@
 import DoctorSideBar from "./DoctorSideBar";
 import { useState, useEffect } from "react";
 import PatientAppointments from "./PatientAppointments";
+import CreatePatientRecord from "./CreatePatientRecord";
 const pages = {
-  create: <h1>create</h1>,
+  create: <CreatePatientRecord />,
   appointments: <PatientAppointments />,
   queue: <h1>queue</h1>,
   records: <h1>record</h1>,

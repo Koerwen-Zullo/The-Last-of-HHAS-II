@@ -1,0 +1,149 @@
+.create-record-page {
+  min-height: 100vh;
+  padding: 42px 24px;
+  background: #eef7f3;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #163835;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.create-record-card {
+  width: 100%;
+  max-width: 780px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #d9e2df;
+  box-shadow: 0 18px 36px rgba(16, 56, 54, 0.08);
+  padding: 36px;
+}
+
+.create-record-card h1 {
+  margin: 0 0 18px;
+  color: #103836;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.create-record-card p {
+  margin: 0;
+  color: #506266;
+  max-width: 560px;
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.create-record-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3f5d57;
+}
+
+.create-record-card input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #dce6e3;
+  background-color: #f7faf8;
+  color: #153c36;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-record-card input:focus {
+  outline: none;
+  border-color: #1b9a75;
+  box-shadow: 0 0 0 4px rgba(27, 154, 117, 0.12);
+}
+
+.create-record-form {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.record-field {
+  display: grid;
+  gap: 8px;
+}
+
+.create-record-card textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #dce6e3;
+  background-color: #f7faf8;
+  color: #153c36;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-record-card textarea:focus {
+  outline: none;
+  border-color: #1b9a75;
+  box-shadow: 0 0 0 4px rgba(27, 154, 117, 0.12);
+}
+
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.record-actions button {
+  background: #1f7a73;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.record-actions button.secondary-button {
+  background: #eef7f4;
+  color: #1f7a73;
+}
+
+.record-actions button.secondary-button:hover {
+  background: #d1ece4;
+}
+
+.record-actions button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.record-actions button:hover {
+  background: #185f5a;
+  transform: translateY(-1px);
+}
+
+.form-message {
+  margin-top: 12px;
+  color: #1f7a73;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .create-record-card {
+    padding: 26px;
+  }
+
+  .record-actions {
+    justify-content: center;
+  }
+}
