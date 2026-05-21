@@ -268,7 +268,7 @@ def register_doctor():
 def doctor_information():
     data = request.get_json()
 
-    user_id = User.query.order_by(User.id.desc()).first().id
+    user_id = User.query.filter_by(role="doctor").order_by(User.id.desc()).first().id
     first_name = data.get('first_name')
     middle_name = data.get('middle_name', 'N/A')
     last_name = data.get('last_name')
@@ -709,6 +709,8 @@ def delete_admin(id):
         database.session.rollback()
         return jsonify({"error": str(e)}), 500
 
+temp_otp_store = {}
+
 @auth.route('/get-otp', methods=['POST'])
 def get_otp():
     data = request.get_json()
@@ -720,11 +722,16 @@ def get_otp():
             'message': 'Email is required'
         }), 400
 
+    import pyotp
     import random
+    from datetime import datetime, timedelta
 
-    otp = random.randint(100000, 999999)
+    otp = str(random.randint(100000, 999999))
+    expiry = datetime.utcnow() + timedelta(minutes=10)
 
-    print(f"Generated OTP: {otp}")
+    temp_otp_store[email] = {'otp': otp, 'expiry': expiry}
+    print(temp_otp_store)
+    #send_otp_email(email, otp)
     return jsonify({
         'status': 'success',
         'message': 'OTP sent successfully'

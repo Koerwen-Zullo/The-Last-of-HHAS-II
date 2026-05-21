@@ -72,6 +72,24 @@ function ForgotPasswordPage() {
 
   const handleStepOneSubmit = (event) => {
     event.preventDefault();
+    const response = async () => {
+      try {
+        const response = await fetch("http://127.0.0.1:5000/api/get-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setStep(2);
+        } else {
+          alert(data.message);
+        }
+      } catch (error) {
+        console.error("Fetch error:", error);
+        alert("Failed to connect to backend. Check venv/network!");
+      }
+    };
     setStep(2);
   };
 
