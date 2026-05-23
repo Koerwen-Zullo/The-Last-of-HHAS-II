@@ -1,14 +1,15 @@
 import DoctorSideBar from "./DoctorSideBar";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PatientAppointments from "./PatientAppointments";
 import CreatePatientRecord from "./CreatePatientRecord";
 import ViewQueuePage from "./ViewQueuePage";
+import ViewPatientRecord from "./ViewPatientRecord";
 
 const pages = {
   create: <CreatePatientRecord />,
   appointments: <PatientAppointments />,
   queue: <ViewQueuePage />,
-  records: <h1>record</h1>,
+  records: <ViewPatientRecord />,
 };
 
 export default function PatientDashboard() {
@@ -20,10 +21,8 @@ export default function PatientDashboard() {
       <main
         style={{
           flex: 1,
-          marginLeft: "80px",
-          width: "calc(100% - 80px)",
-          overflowX: "hidden",
-          overflowY: "auto",
+          overflow: "auto",
+          paddingLeft: "80px", // Matches your --fc-width
         }}
       >
         {pages[currentPage]}

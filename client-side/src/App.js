@@ -19,6 +19,8 @@ import DoctorInformation from "./routes/Doctor Routes/DoctorInformation";
 import PatientAppointment from "./routes/Doctor Routes/PatientAppointment";
 import CreatePatientRecord from "./routes/Doctor Routes/CreatePatientRecord";
 import QrCodePage from "./routes/QrCodePage";
+import ViewPatientRecord from "./routes/Doctor Routes/ViewPatientRecord";
+
 function App() {
   return (
     <BookingProvider>

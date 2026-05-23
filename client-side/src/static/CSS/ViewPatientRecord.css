@@ -1,0 +1,365 @@
+.view-patient-record {
+  min-height: 100vh;
+  background: #f7fcfb;
+  padding: 32px 40px;
+}
+
+.view-patient-record__content {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.view-patient-record__card,
+.view-patient-record__overview-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #d8e8e4;
+  padding: 28px 30px;
+  box-shadow: 0 14px 40px rgba(14, 56, 47, 0.08);
+}
+
+.view-patient-record__overview-intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.view-patient-record__intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.view-patient-record__eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1f7a73;
+}
+
+.view-patient-record__title {
+  margin: 8px 0 6px;
+  font-size: 1.9rem;
+  color: #12312d;
+}
+
+.view-patient-record__subtitle {
+  margin: 0;
+  color: #506266;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.view-patient-record__patient-card {
+  min-width: 240px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f0f9f7;
+  border: 1px solid #d8e8e4;
+}
+
+.view-patient-record__patient-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #1f7a73;
+  font-weight: 700;
+}
+
+.view-patient-record__patient-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #12312d;
+}
+
+.view-patient-record__patient-count {
+  font-size: 0.9rem;
+  color: #506266;
+  margin-top: 4px;
+}
+
+.view-patient-record__summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.view-patient-record__summary-card {
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  background: #fbfdfc;
+  border: 1px solid #d8e8e4;
+}
+
+.view-patient-record__summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #e1f4f1;
+  margin-bottom: 12px;
+}
+
+.view-patient-record__summary-label {
+  margin: 0 0 4px;
+  color: #506266;
+  font-size: 0.88rem;
+}
+
+.view-patient-record__summary-value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #12312d;
+}
+
+.view-patient-record__summary-note {
+  margin: 8px 0 0;
+  color: #506266;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.view-patient-record__overview-lists {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+}
+
+.view-patient-record__list-card {
+  background: #fbfdfc;
+  border-radius: 16px;
+  border: 1px solid #d8e8e4;
+  padding: 18px 20px;
+}
+
+.view-patient-record__list-card--focus {
+  display: grid;
+  gap: 14px;
+}
+
+.view-patient-record__list-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.view-patient-record__list-header h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #12312d;
+}
+
+.view-patient-record__record-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid #d8e8e4;
+}
+
+.view-patient-record__record-item:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.view-patient-record__record-name {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #12312d;
+}
+
+.view-patient-record__record-meta {
+  margin: 0;
+  color: #506266;
+  font-size: 0.92rem;
+}
+
+.view-patient-record__record-meta-column {
+  text-align: right;
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.view-patient-record__record-date {
+  margin: 0;
+  color: #12312d;
+  font-weight: 700;
+}
+
+.view-patient-record__record-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e1f4f1;
+  color: #1f7a73;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.view-patient-record__focus-panel {
+  border-radius: 14px;
+  background: #f0f9f7;
+  padding: 14px 16px;
+}
+
+.view-patient-record__focus-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #12312d;
+}
+
+.view-patient-record__focus-text {
+  margin: 0;
+  color: #506266;
+  line-height: 1.6;
+}
+
+.view-patient-record__profile-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.view-patient-record__profile-section {
+  display: grid;
+  gap: 20px;
+}
+
+.view-patient-record__section-title {
+  margin: 6px 0 4px;
+  font-size: 1.18rem;
+  color: #12312d;
+}
+
+.view-patient-record__section-subtitle {
+  margin: 0;
+  color: #506266;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.view-patient-record__details-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin-top: 20px;
+}
+
+.view-patient-record__item-card {
+  background: #fbfdfc;
+  border-radius: 16px;
+  border: 1px solid #d8e8e4;
+  padding: 18px 20px;
+}
+
+.view-patient-record__detail-label {
+  margin: 0 0 4px;
+  color: #506266;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.view-patient-record__detail-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #12312d;
+  font-weight: 700;
+}
+
+.view-patient-record__detail-value--reason {
+  align-items: flex-start;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.view-patient-record__reason {
+  margin-top: 16px;
+}
+
+.view-patient-record__notes-card {
+  margin-top: 20px;
+  background: #fbfdfc;
+  border-radius: 16px;
+  border: 1px solid #d8e8e4;
+  padding: 18px 20px;
+}
+
+.view-patient-record__notes-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.view-patient-record__notes-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #12312d;
+}
+
+.view-patient-record__notes-body {
+  display: grid;
+  gap: 6px;
+}
+
+.view-patient-record__reason-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #12312d;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .view-patient-record__overview-lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-patient-record {
+    padding: 24px 16px;
+  }
+
+  .view-patient-record__card,
+  .view-patient-record__overview-card {
+    padding: 22px 18px;
+  }
+
+  .view-patient-record__details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .view-patient-record__record-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .view-patient-record__record-meta-column {
+    text-align: left;
+    justify-items: start;
+  }
+}
