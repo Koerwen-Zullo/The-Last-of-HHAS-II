@@ -61,12 +61,15 @@ function Login() {
         setMessageConfirmation(data.message);
         if (data.role === "patient") {
           localStorage.setItem("token", data.token);
+          localStorage.setItem("user_id", data.user_id);
           navigate("/patient-dashboard");
         } else if (data.role === "admin") {
           localStorage.setItem("token", data.token);
+          localStorage.setItem("user_id", data.user_id);
           navigate("/admin-dashboard");
         } else if (data.role === "doctor") {
           localStorage.setItem("token", data.token);
+          localStorage.setItem("user_id", data.user_id);
           navigate("/doctor-dashboard");
         }
       } else {

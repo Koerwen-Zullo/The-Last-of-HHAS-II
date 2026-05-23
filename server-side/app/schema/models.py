@@ -20,7 +20,6 @@ class Patient(database.Model):
     first_name = database.Column(database.String(255), nullable=False)
     middle_name = database.Column(database.String(255), nullable=True, default='N/A')
     last_name = database.Column(database.String(255), nullable=False)
-    full_name = database.Column(database.String(255), nullable=False)
     suffix = database.Column(database.String(255), nullable=True, default='N/A') 
     date_of_birth = database.Column(database.Date, nullable=False)
     age = database.Column(database.String(5), nullable=False)
@@ -42,6 +41,12 @@ class Patient(database.Model):
     emergency_contact_relationship = database.Column(database.String(50), nullable=True, default='None')
     emergency_contact_landline_number = database.Column(database.String(10), nullable=True, default='None')
 
+    @property
+    def full_name(self):
+        if self.middle_name and self.middle_name != 'N/A':
+            return f"{self.first_name} {self.middle_name} {self.last_name}"
+
+        return f"{self.first_name} {self.last_name}"
 
 class Doctor(database.Model):
     id = database.Column(database.Integer, primary_key=True)

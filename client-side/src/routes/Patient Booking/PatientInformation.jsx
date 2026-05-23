@@ -32,6 +32,7 @@ export default function PatientInformation() {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [messageConfirmation, setMessageConfirmation] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -129,7 +130,7 @@ export default function PatientInformation() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/register/patient-information",
+        "http://127.0.0.1:5000/api/patient-information",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -179,6 +180,7 @@ export default function PatientInformation() {
               value={formData.first_name}
               onChange={handleChange}
               placeholder="First Name"
+              disabled={!isEditing}
               required
             />
 
@@ -189,6 +191,7 @@ export default function PatientInformation() {
               name="middle_name"
               value={formData.middle_name}
               onChange={handleChange}
+              disabled={!isEditing}
               placeholder="Middle Name"
             />
 
@@ -199,6 +202,7 @@ export default function PatientInformation() {
               name="date_of_birth"
               value={formData.date_of_birth}
               onChange={handleChange}
+              disabled={!isEditing}
               required
             />
 
@@ -208,6 +212,7 @@ export default function PatientInformation() {
               name="sex"
               value={formData.sex}
               onChange={handleChange}
+              disabled={!isEditing}
               required
             >
               <option value="">Select Sex</option>
@@ -224,6 +229,7 @@ export default function PatientInformation() {
               value={formData.nationality}
               onChange={handleChange}
               placeholder="Nationality"
+              disabled={!isEditing}
               required
             />
           </div>
@@ -237,6 +243,7 @@ export default function PatientInformation() {
               value={formData.last_name}
               onChange={handleChange}
               placeholder="Last Name"
+              disabled={!isEditing}
               required
             />
 
@@ -248,6 +255,7 @@ export default function PatientInformation() {
               value={formData.suffix}
               onChange={handleChange}
               placeholder="e.g. Jr., III"
+              disabled={!isEditing}
             />
 
             <label htmlFor="age">Age</label>
@@ -258,6 +266,7 @@ export default function PatientInformation() {
               value={formData.age}
               onChange={handleChange}
               placeholder="Age"
+              disabled={!isEditing}
               required
             />
 
@@ -267,6 +276,7 @@ export default function PatientInformation() {
               name="civil_status"
               value={formData.civil_status}
               onChange={handleChange}
+              disabled={!isEditing}
               required
             >
               <option value="">Select Civil Status</option>
@@ -283,6 +293,7 @@ export default function PatientInformation() {
               name="religion"
               value={formData.religion}
               onChange={handleChange}
+              disabled={!isEditing}
               placeholder="Religion"
             />
           </div>
@@ -300,6 +311,7 @@ export default function PatientInformation() {
               value={formData.mobile_number}
               onChange={handleChange}
               placeholder="09XX-XXX-XXXX"
+              disabled={!isEditing}
               required
             />
 
@@ -311,6 +323,7 @@ export default function PatientInformation() {
               value={formData.email_address}
               onChange={handleChange}
               placeholder="Email Address"
+              disabled={!isEditing}
               required
             />
 
@@ -322,6 +335,7 @@ export default function PatientInformation() {
               value={formData.address}
               onChange={handleChange}
               placeholder="Full Address"
+              disabled={!isEditing}
               required
             />
           </div>
@@ -336,6 +350,7 @@ export default function PatientInformation() {
               id="blood_type"
               name="blood_type"
               value={formData.blood_type}
+              disabled={!isEditing}
               onChange={handleChange}
             >
               <option value="">Select Blood Type</option>
@@ -356,6 +371,7 @@ export default function PatientInformation() {
               name="height"
               value={formData.height}
               onChange={handleChange}
+              disabled={!isEditing}
               placeholder="e.g. 165"
             />
 
@@ -366,6 +382,7 @@ export default function PatientInformation() {
               name="weight"
               value={formData.weight}
               onChange={handleChange}
+              disabled={!isEditing}
               placeholder="e.g. 60"
             />
 
@@ -376,6 +393,7 @@ export default function PatientInformation() {
               id="pwd_or_senior_citizen"
               name="pwd_or_senior_citizen"
               value={formData.pwd_or_senior_citizen}
+              disabled={!isEditing}
               onChange={handleChange}
             >
               <option value={"N/A"}>None</option>
@@ -391,6 +409,7 @@ export default function PatientInformation() {
               value={formData.known_allergies}
               onChange={handleChange}
               placeholder="Leave blank if none"
+              disabled={!isEditing}
             />
 
             <label htmlFor="medical_conditions">Medical Conditions</label>
@@ -401,6 +420,7 @@ export default function PatientInformation() {
               value={formData.medical_conditions}
               onChange={handleChange}
               placeholder="e.g. Diabetes"
+              disabled={!isEditing}
             />
           </div>
 
@@ -415,6 +435,7 @@ export default function PatientInformation() {
               value={formData.emergency_contact_name}
               onChange={handleChange}
               placeholder="Full Name"
+              disabled={!isEditing}
             />
 
             <label htmlFor="emergency_contact_relationship">Relationship</label>
@@ -425,6 +446,7 @@ export default function PatientInformation() {
               value={formData.emergency_contact_relationship}
               onChange={handleChange}
               placeholder="e.g. Parent"
+              disabled={!isEditing}
             />
 
             <label htmlFor="emergency_contact_number">Contact Number</label>
@@ -435,6 +457,7 @@ export default function PatientInformation() {
               value={formData.emergency_contact_number}
               onChange={handleChange}
               placeholder="09XX-XXX-XXXX"
+              disabled={!isEditing}
             />
 
             <label htmlFor="emergency_contact_landline_number">
@@ -447,6 +470,7 @@ export default function PatientInformation() {
               value={formData.emergency_contact_landline_number}
               onChange={handleChange}
               placeholder="Optional"
+              disabled={!isEditing}
             />
           </div>
 
@@ -461,13 +485,15 @@ export default function PatientInformation() {
             <button
               type="button"
               className="secondary-button edit-button"
-              onClick={() => console.log("Edit clicked")}
+              onClick={() => setIsEditing((prev) => !prev)}
             >
-              Edit
+              {isEditing ? "Cancel Edit" : "Edit"}
             </button>
-            <button type="submit" disabled={isLoading}>
-              {isLoading ? "Saving..." : "Save Changes"}
-            </button>
+            {isEditing ? (
+              <button type="submit" disabled={isLoading}>
+                {isLoading ? "Saving..." : "Save Changes"}
+              </button>
+            ) : null}
           </div>
         </div>
       </form>

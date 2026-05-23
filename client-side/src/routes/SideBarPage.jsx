@@ -20,7 +20,6 @@ export default function SideBarPage({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
-  const { id } = useParams();
 
   useEffect(() => {
     function handleOutside(e) {
