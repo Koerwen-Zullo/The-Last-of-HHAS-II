@@ -163,9 +163,13 @@ export default function ViewQueuePage() {
             <div className="note-card">
               <h3>Quick reminders</h3>
               <ul>
-                <li>Confirm room availability before calling the next patient.</li>
+                <li>
+                  Confirm room availability before calling the next patient.
+                </li>
                 <li>Use the queue board to keep patient flow predictable.</li>
-                <li>Update patient status when consultation starts and ends.</li>
+                <li>
+                  Update patient status when consultation starts and ends.
+                </li>
               </ul>
             </div>
           </aside>

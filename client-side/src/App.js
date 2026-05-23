@@ -18,6 +18,7 @@ import DoctorDashboard from "./routes/Doctor Routes/DoctorDashboard";
 import DoctorInformation from "./routes/Doctor Routes/DoctorInformation";
 import PatientAppointment from "./routes/Doctor Routes/PatientAppointment";
 import CreatePatientRecord from "./routes/Doctor Routes/CreatePatientRecord";
+import QrCodePage from "./routes/QrCodePage";
 function App() {
   return (
     <BookingProvider>
@@ -31,7 +32,15 @@ function App() {
             </>
           }
         />
-        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/login"
+          element={
+            <>
+              <NavBarPage />
+              <LoginPage />
+            </>
+          }
+        />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route
@@ -89,10 +98,7 @@ function App() {
         />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-        <Route
-          path="/register/patient-information"
-          element={<PatientInformation />}
-        />
+        <Route path="/profile/:id" element={<PatientInformation />} />
         <Route
           path="/load-patient-appointment/:id"
           element={<PatientAppointment />}

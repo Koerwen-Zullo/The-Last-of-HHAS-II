@@ -4,39 +4,22 @@ import "../../static/CSS/CreatePatientRecord.css";
 
 export default function CreatePatientRecord() {
   const [formData, setFormData] = useState({
-    appointment_date: "",
-    full_name: "",
-    status: "",
+    date_of_visit: "",
+    appointment_status: "",
+    blood_pressure: "",
+    heart_rate: "",
+    temperature: "",
+    weight: "",
+    height: "",
     diagnosis: "",
     prescription: "",
-    notes: "",
-    created_at: "",
+    follow_up_date: "",
   });
+
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const { id } = useParams();
   const navigate = useNavigate();
-  useEffect(() => {
-    fetch(`http://127.0.0.1:5000/api/approve-appointment/${id}`, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        setFormData({
-          appointment_date: data.appointment_date,
-          full_name: data.full_name,
-          status: data.status,
-          diagnosis: data.diagnosis || "",
-          prescription: data.prescription || "",
-          notes: data.notes || "",
-          created_at: data.created_at || data.createdAt || "",
-        });
-      })
-      .catch((err) => console.error(err));
-  }, [id]);
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -55,12 +38,15 @@ export default function CreatePatientRecord() {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({
-            appointment_date: formData.appointment_date,
+            date_of_visit: formData.date_of_visit,
+            blood_pressure: formData.blood_pressure,
+            heart_rate: formData.heart_rate,
+            temperature: formData.temperature,
+            weight: formData.weight,
+            height: formData.height,
             diagnosis: formData.diagnosis,
             prescription: formData.prescription,
-            notes: formData.notes,
-            created_at: formData.created_at,
-            status: formData.status || "Completed",
+            follow_up_date: formData.follow_up_date,
           }),
         },
       );
@@ -83,53 +69,111 @@ export default function CreatePatientRecord() {
   return (
     <div className="create-record-page">
       <section className="create-record-card">
-        <h1>Appointment Record for Patient</h1>
+        <h1>Create Patient Record</h1>
+
         <div className="create-record-form">
           <div className="record-field">
-            <label htmlFor="appointment_date">Date of Visit</label>
+            <label htmlFor="date_of_visit">Date of Visit</label>
             <input
               type="date"
-              id="appointment_date"
-              name="appointment_date"
-              value={formData.appointment_date}
+              id="date_of_visit"
+              name="date_of_visit"
+              value={formData.date_of_visit}
               onChange={handleChange}
               required
+            />
+          </div>
+
+          <div className="record-field">
+            <label htmlFor="blood_pressure">Blood Pressure</label>
+            <input
+              type="text"
+              id="blood_pressure"
+              name="blood_pressure"
+              value={formData.blood_pressure}
+              onChange={handleChange}
+              placeholder="120/80"
+            />
+          </div>
+
+          <div className="record-field">
+            <label htmlFor="heart_rate">Heart Rate</label>
+            <input
+              type="text"
+              id="heart_rate"
+              name="heart_rate"
+              value={formData.heart_rate}
+              onChange={handleChange}
+              placeholder="72 bpm"
+            />
+          </div>
+
+          <div className="record-field">
+            <label htmlFor="temperature">Temperature</label>
+            <input
+              type="text"
+              id="temperature"
+              name="temperature"
+              value={formData.temperature}
+              onChange={handleChange}
+              placeholder="36.5°C"
+            />
+          </div>
+
+          <div className="record-field">
+            <label htmlFor="weight">Weight</label>
+            <input
+              type="text"
+              id="weight"
+              name="weight"
+              value={formData.weight}
+              onChange={handleChange}
+              placeholder="70 kg"
+            />
+          </div>
+
+          <div className="record-field">
+            <label htmlFor="height">Height</label>
+            <input
+              type="text"
+              id="height"
+              name="height"
+              value={formData.height}
+              onChange={handleChange}
+              placeholder="170 cm"
             />
           </div>
 
           <div className="record-field">
             <label htmlFor="diagnosis">Diagnosis</label>
-            <input
-              type="text"
+            <textarea
               id="diagnosis"
               name="diagnosis"
               value={formData.diagnosis}
               onChange={handleChange}
-              required
+              rows={4}
             />
           </div>
 
           <div className="record-field">
             <label htmlFor="prescription">Prescription</label>
-            <input
-              type="text"
+            <textarea
               id="prescription"
               name="prescription"
               value={formData.prescription}
               onChange={handleChange}
-              required
+              rows={4}
             />
           </div>
 
           <div className="record-field">
-            <label htmlFor="notes">Notes</label>
-            <textarea
-              id="notes"
-              name="notes"
-              value={formData.notes}
+            <label htmlFor="follow_up_date">Follow Up Date</label>
+            <input
+              type="date"
+              id="follow_up_date"
+              name="follow_up_date"
+              value={formData.follow_up_date}
               onChange={handleChange}
-              rows={5}
-              required
             />
           </div>
 
@@ -137,23 +181,17 @@ export default function CreatePatientRecord() {
             <button
               type="button"
               className="secondary-button"
-              onClick={() => {
-                navigate("/doctor-dashboard");
-              }}
+              onClick={() => navigate("/doctor-dashboard")}
             >
               Back
             </button>
-            <button
-              type="button"
-              disabled={isSaving}
-              onClick={handleSave}
-            >
-              {isSaving ? "Saving..." : "Save Changes"}
+
+            <button type="button" disabled={isSaving} onClick={handleSave}>
+              {isSaving ? "Saving..." : "Save Record"}
             </button>
           </div>
-          {saveMessage && (
-            <p className="form-message">{saveMessage}</p>
-          )}
+
+          {saveMessage && <p className="form-message">{saveMessage}</p>}
         </div>
       </section>
     </div>

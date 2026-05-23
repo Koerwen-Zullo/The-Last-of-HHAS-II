@@ -41,13 +41,54 @@ def register_patient():
     )
     
     database.session.add(new_user)
+    database.session.flush()
+
+    from datetime import datetime
+    default_patient = Patient(
+        user_id=new_user.id,
+
+        first_name='',
+        middle_name='N/A',
+        last_name='',
+        full_name='',
+
+        suffix='N/A',
+
+        date_of_birth=datetime.utcnow().date(),
+
+        age='0',
+        sex='',
+        civil_status='',
+        nationality='',
+        religion='',
+
+        mobile_number='',
+        email_address=email,
+        address='',
+
+        blood_type='',
+        height=None,
+        weight=None,
+
+        pwd_or_senior_citizen='N/A',
+
+        known_allergies='None',
+        medical_conditions='None',
+
+        emergency_contact_name='None',
+        emergency_contact_number='None',
+        emergency_contact_relationship='None',
+        emergency_contact_landline_number='None'
+    )
+
+    database.session.add(default_patient)
+
     database.session.commit()
     
     return jsonify({
         'status' :"success",
         'message': 'Registered user successfully!',
         'user_id' : new_user.id,
-        'role' : new_user.role,
         'is_profile_complete': new_user.is_profile_complete
         }), 201
 
@@ -70,8 +111,8 @@ def login():
     return jsonify({
         'status' : 'success',
         'message' : 'Login successful!',
-        'role' : user.role,
         'token' : token,
+        'role' : user.role,
         'user_id' : user.id
     }), 200
 
@@ -87,7 +128,7 @@ def me():
         "email": user.email,
         "role": user.role
     })
-@auth.route('/register/patient-information', methods=['POST'])
+@auth.route('/patient-information', methods=['POST'])
 def patient_information():
     data = request.get_json()
 
@@ -151,7 +192,6 @@ def patient_information():
             emergency_contact_relationship=data.get('emergency_contact_relationship', 'None'),
             emergency_contact_landline_number=data.get('emergency_contact_landline_number', 'None')
         )
-    print(patient_information)
     
     database.session.add(patient_information)
     
@@ -549,60 +589,78 @@ def patient_appointments():
         'appointments': appointments
     }), 200
 
-@auth.route('/load-patient-appointment/<id>', methods=['GET'])
-@jwt_required()
-def patient_appointment(id):
-    current_user_id = int(get_jwt_identity())
-    doctor = Doctor.query.filter_by(user_id=current_user_id).first()
-
-    
-    if not doctor:
-        return 404
-
-    patient_appointment = PatientAppointment.query.filter_by(doctor_id=doctor.id, id=id).first()
-
-    if not patient_appointment:
-        return jsonify({
-            "status": "error",
-            "message": "Patient appointment not found"
-        }), 404  
-    return jsonify({
-        'status': 'success',
-        'appointment': {
-            "id": patient_appointment.id,
-            "user_id": patient_appointment.user_id,
-            "full_name": patient_appointment.full_name,
-            "appointment_date": patient_appointment.appointment_date.isoformat(),
-            "date_of_birth": patient_appointment.date_of_birth.isoformat(),
-            "doctor_id": patient_appointment.doctor_id,
-            "appointment_type": patient_appointment.appointment_type,
-            "reason_for_visit": patient_appointment.reason_for_visit
-        }
-    }), 200
-
-@auth.route('/approve-appointment/<id>', methods=['GET'])
+@auth.route('/approve-appointment/<int:id>', methods=['POST'])
 @jwt_required()
 def create_appointment_record(id):
 
     try:
         current_user_id = int(get_jwt_identity())
-        doctor = Doctor.query.filter_by(user_id=current_user_id).first()
+
+        doctor = Doctor.query.filter_by(
+            user_id=current_user_id
+        ).first()
 
         if not doctor:
-            return jsonify({'status': 'error', 'message': 'Doctor not found'}), 404
-        
-        patient_appointment = PatientAppointment.query.filter_by(doctor_id=doctor.id, id=id).first()
+            return jsonify({
+                'status': 'error',
+                'message': 'Doctor not found'
+            }), 404
+
+        patient_appointment = PatientAppointment.query.filter_by(
+            doctor_id=doctor.id,
+            id=id
+        ).first()
 
         if not patient_appointment:
-            return jsonify({'status': 'error', 'message': 'Appointment not found'}), 404
-        
+            return jsonify({
+                'status': 'error',
+                'message': 'Appointment not found'
+            }), 404
+
+        patient = Patient.query.filter_by(
+            user_id=patient_appointment.user_id
+        ).first()
+
+        if not patient:
+            return jsonify({
+                'status': 'error',
+                'message': 'Patient not found'
+            }), 404
+
+        data = request.get_json()
+
+        new_patient_record = PatientRecord(
+            patient_id=patient.id,
+            doctor_id=doctor.id,
+            appointment_id=patient_appointment.id,
+
+            date_of_visit=data.get('date_of_visit'),
+            appointment_status=data.get('appointment_status'),
+
+            blood_pressure=data.get('blood_pressure'),
+            heart_rate=data.get('heart_rate'),
+            temperature=data.get('temperature'),
+            weight=data.get('weight'),
+            height=data.get('height'),
+
+            diagnosis=data.get('diagnosis'),
+            prescription=data.get('prescription'),
+
+            follow_up_date=data.get('follow_up_date')
+        )
+
+        database.session.add(new_patient_record)
+
+        database.session.commit()
+
         return jsonify({
-            'full_name': patient_appointment.full_name,
-            'appointment_date': patient_appointment.appointment_date.isoformat(),
-            'status': 'success'
-        }), 200
+            'status': 'success',
+            'message': 'Patient record created successfully'
+        }), 201
 
     except Exception as e:
+        database.session.rollback()
+
         return jsonify({
             'status': 'error',
             'message': str(e)
@@ -709,6 +767,7 @@ def delete_admin(id):
         database.session.rollback()
         return jsonify({"error": str(e)}), 500
 
+
 temp_otp_store = {}
 
 @auth.route('/get-otp', methods=['POST'])
@@ -747,7 +806,10 @@ def get_otp():
 
 from flask_mail import Message
 def send_otp(email, otp):
-    msg = Message(subject='Request for OTP Forgot Password', sender='kenkenzullo801@gmail.com', recipients=[email])
+    import os
+    msg = Message(subject='Request for OTP Forgot Password', 
+                  sender=os.getenv('MAIL_USERNAME'), 
+                  recipients=[email])
 
     msg.body = f"""
     Your verification code is:
@@ -823,7 +885,75 @@ def change_password():
         'message': 'Password changed successfully'
     }), 200
 
+@auth.route('/profile/<int:id>', methods=['GET'])
+@jwt_required()
+def get_profile(id):
 
+    try:
+        user = User.query.get(id)
+
+        if not user:
+            return jsonify({
+                'status': 'error',
+                'message': 'User not found'
+            }), 404
+
+        patient = Patient.query.filter_by(user_id=id).first()
+
+        if not patient:
+            return jsonify({
+                'status': 'error',
+                'message': 'Patient profile not found'
+            }), 404
+
+        return jsonify({
+            'status': 'success',
+
+            'profile': {
+                'user_id': user.id,
+                'email': user.email,
+                'role': user.role,
+                'is_profile_complete': user.is_profile_complete,
+
+                'first_name': patient.first_name,
+                'middle_name': patient.middle_name,
+                'last_name': patient.last_name,
+                'full_name': patient.full_name,
+                'suffix': patient.suffix,
+
+                'date_of_birth': patient.date_of_birth.isoformat(),
+                'age': patient.age,
+                'sex': patient.sex,
+                'civil_status': patient.civil_status,
+                'nationality': patient.nationality,
+                'religion': patient.religion,
+
+                'mobile_number': patient.mobile_number,
+                'email_address': patient.email_address,
+                'address': patient.address,
+
+                'blood_type': patient.blood_type,
+
+                'height': str(patient.height) if patient.height else None,
+                'weight': str(patient.weight) if patient.weight else None,
+
+                'pwd_or_senior_citizen': patient.pwd_or_senior_citizen,
+
+                'known_allergies': patient.known_allergies,
+                'medical_conditions': patient.medical_conditions,
+
+                'emergency_contact_name': patient.emergency_contact_name,
+                'emergency_contact_number': patient.emergency_contact_number,
+                'emergency_contact_relationship': patient.emergency_contact_relationship,
+                'emergency_contact_landline_number': patient.emergency_contact_landline_number
+            }
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
     
     
 

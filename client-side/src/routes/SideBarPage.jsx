@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { navigate, useNavigate } from "react-router-dom";
+import { navigate, useNavigate, useParams } from "react-router-dom";
 import "../static/CSS/SideBarPage.css";
 import {
   Home,
@@ -20,6 +20,7 @@ export default function SideBarPage({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
+  const { id } = useParams();
 
   useEffect(() => {
     function handleOutside(e) {
@@ -114,7 +115,14 @@ export default function SideBarPage({
               </div>
               <div className="fc-menu-label">ACCOUNT SETTINGS</div>
               <div className="fc-menu-section">
-                <button className="fc-menu-item">
+                <button
+                  className="fc-menu-item"
+                  onClick={() => {
+                    const userId = localStorage.getItem("user_id");
+                    console.log(userId);
+                    navigate(`/profile/${userId}`);
+                  }}
+                >
                   <UserRound size={16} /> <span>Profile</span>
                 </button>
                 <button className="fc-menu-item">
