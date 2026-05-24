@@ -50,12 +50,6 @@ def create_app():
 
         database.create_all()
 
-        from sqlalchemy.sql import text
-        result = database.session.execute(text("PRAGMA foreign_key_check"))
-        rows = result.fetchall()
-        for row in rows:
-            print(row)
-
         if User.query.first() is None:
             samples.populate_database(database, bcrypt)
 
