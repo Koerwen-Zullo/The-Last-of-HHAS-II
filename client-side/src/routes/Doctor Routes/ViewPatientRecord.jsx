@@ -33,7 +33,7 @@ export default function ViewPatientRecord() {
         if (!user) return;
 
         const res = await fetch(
-          "http://127.0.0.1:5000/api/load-patient-appointments-approved",
+          `${process.env.REACT_APP_API_URL}/api/load-patient-appointments-approved`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

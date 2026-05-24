@@ -43,7 +43,7 @@ export default function Register() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/admin/register-admin",
+        `${process.env.REACT_APP_API_URL}/api/admin/register-admin`,
         {
           method: "POST",
           headers: {

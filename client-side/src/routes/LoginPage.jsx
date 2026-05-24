@@ -44,14 +44,17 @@ function Login() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/login", {
-        // fetch data from the backend
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/login`,
+        {
+          // fetch data from the backend
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, password }),
         },
-        body: JSON.stringify({ email, password }),
-      });
+      );
 
       const data = await response.json();
 

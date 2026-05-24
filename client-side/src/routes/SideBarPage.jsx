@@ -26,7 +26,7 @@ export default function SideBarPage({
       try {
         const id = localStorage.getItem("user_id");
         const response = await fetch(
-          `http://127.0.0.1:5000/api/profile/patient/${id}`,
+          `${process.env.REACT_APP_API_URL}/api/profile/patient/${id}`,
           {
             method: "GET",
             headers: {

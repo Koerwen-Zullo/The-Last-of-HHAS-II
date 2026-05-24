@@ -26,7 +26,7 @@ export default function PatientAppointments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://127.0.0.1:5000/api/load-patient-appointments",
+        `${process.env.REACT_APP_API_URL}/api/load-patient-appointments`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

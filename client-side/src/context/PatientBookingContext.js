@@ -129,7 +129,7 @@ export const BookingProvider = ({ children }) => {
     };
 
     const res = await fetch(
-      "http://127.0.0.1:5000/api/patient/patient-booking",
+      `${process.env.REACT_APP_API_URL}/api/patient/patient-booking`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -147,7 +147,9 @@ export const BookingProvider = ({ children }) => {
 
   const fetchDoctors = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/get-doctors");
+      const res = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/get-doctors`,
+      );
       const data = await res.json();
 
       if (!res.ok) {

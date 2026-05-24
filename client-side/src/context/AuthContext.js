@@ -6,7 +6,7 @@ export const checkAuth = async (navigate) => {
     return null;
   }
 
-  const response = await fetch("http://127.0.0.1:5000/api/me", {
+  const response = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

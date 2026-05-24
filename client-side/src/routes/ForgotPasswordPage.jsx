@@ -74,11 +74,14 @@ function ForgotPasswordPage() {
     event.preventDefault();
     setIsLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/get-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/get-otp`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        },
+      );
       const data = await response.json();
       if (response.ok) {
         setStep(2);
@@ -95,11 +98,14 @@ function ForgotPasswordPage() {
     event.preventDefault();
     const otpString = otp.join("");
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp: otpString }),
-      });
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/verify-otp`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, otp: otpString }),
+        },
+      );
       const data = await response.json();
       if (response.ok) {
         setStep(3);
@@ -116,7 +122,7 @@ function ForgotPasswordPage() {
     event.preventDefault();
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/change-password",
+        `${process.env.REACT_APP_API_URL}/api/change-password`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

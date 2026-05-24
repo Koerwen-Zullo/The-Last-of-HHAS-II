@@ -32,7 +32,7 @@ export default function CreatePatientRecord() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/approve-appointment/${id}`,
+        `${process.env.REACT_APP_API_URL}/api/approve-appointment/${id}`,
         {
           method: "POST",
           headers: {

@@ -34,7 +34,7 @@ const DoctorInformation = () => {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/admin/doctor-information",
+        `${process.env.REACT_APP_API_URL}/api/admin/doctor-information`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
