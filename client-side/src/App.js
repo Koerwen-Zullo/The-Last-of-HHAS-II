@@ -42,7 +42,15 @@ function App() {
             </>
           }
         />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/register"
+          element={
+            <>
+              <NavBarPage />
+              <RegisterPage />
+            </>
+          }
+        />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route
           path="/patient-dashboard"
