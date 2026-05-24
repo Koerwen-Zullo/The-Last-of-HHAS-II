@@ -12,7 +12,8 @@ import {
 
 import PbAppointmentSummary from "./PatientBookingSummary";
 import { BookingContext } from "../../context/PatientBookingContext";
-
+import { useNavigate } from "react-router-dom";
+import { checkAuth } from "../../context/AuthContext";
 export default function PatientBookingStep2({ onNext, onBack, data }) {
   const { appointment_types, booking, setBooking, doctors, fetchDoctors } =
     useContext(BookingContext);
@@ -27,7 +28,17 @@ export default function PatientBookingStep2({ onNext, onBack, data }) {
     appointmentType: "",
   });
 
+  const navigate = useNavigate();
   useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
     fetchDoctors();
   }, []);
   const validateFullName = (fullName) => {

@@ -1,6 +1,8 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { BookingContext } from "../../context/PatientBookingContext.js";
+import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Calendar, Info } from "lucide-react";
+import { checkAuth } from "../../context/AuthContext";
 import PbAppointmentSummary from "./PatientBookingSummary.jsx";
 import "../../static/CSS/PatientBooking.css";
 
@@ -71,6 +73,18 @@ export default function PatientBookingStep1({ onNext }) {
     calMonth === today.getMonth() &&
     calYear === today.getFullYear();
 
+  const navigate = useNavigate();
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  });
   return (
     <div className="pb-body pb-body--has-sidebar">
       <div className="pb-card">

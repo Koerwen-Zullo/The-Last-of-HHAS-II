@@ -152,6 +152,7 @@ export default function PatientInformation() {
       alert("Failed to connect to backend. Check venv/network!");
     } finally {
       setIsLoading(false);
+      setIsEditing(false);
     }
   };
   return (

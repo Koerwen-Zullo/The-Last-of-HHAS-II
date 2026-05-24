@@ -1,9 +1,23 @@
 import { Check } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { BookingContext } from "../../context/PatientBookingContext";
+import { checkAuth } from "../../context/AuthContext";
 export default function PatientBookingStep4({ onReset }) {
   const { doctors, booking } = useContext(BookingContext);
   const doctor = doctors.find((d) => d.id === Number(booking.doctorId));
+  const navigate = useNavigate();
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  }, []);
   return (
     <div className="pb-success">
       <div className="pb-card pb-success__card">

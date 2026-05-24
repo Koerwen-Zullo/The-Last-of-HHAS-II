@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../static/CSS/ViewDoctors.css";
+import { checkAuth } from "../../context/AuthContext";
 import {
   Search,
   ChevronLeft,
@@ -21,6 +22,15 @@ export default function ManageDoctors() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
     loadDoctors();
   }, []);
 

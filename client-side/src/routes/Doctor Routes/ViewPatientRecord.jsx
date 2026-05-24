@@ -9,8 +9,10 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../static/CSS/ViewPatientRecord.css";
-
+import { checkAuth } from "../../context/AuthContext";
 const patientRecords = [
   {
     id: 1,
@@ -31,7 +33,8 @@ const patientRecords = [
     contact_number: "+63 908 765 4321",
     doctor_of_choice: "Dr. Maria Santos",
     appointment_type: "Follow-up",
-    reason_for_visit: "Medication review and symptom follow-up after recent lab changes.",
+    reason_for_visit:
+      "Medication review and symptom follow-up after recent lab changes.",
     status: "Scheduled",
   },
   {
@@ -42,7 +45,8 @@ const patientRecords = [
     contact_number: "+63 917 890 1234",
     doctor_of_choice: "Dr. Carlo Flores",
     appointment_type: "Check-up",
-    reason_for_visit: "Preventive care and vaccine screening for the upcoming season.",
+    reason_for_visit:
+      "Preventive care and vaccine screening for the upcoming season.",
     status: "In review",
   },
   {
@@ -53,7 +57,8 @@ const patientRecords = [
     contact_number: "+63 999 112 3344",
     doctor_of_choice: "Dr. Maria Santos",
     appointment_type: "Consultation",
-    reason_for_visit: "Respiratory concern and review of prior laboratory results.",
+    reason_for_visit:
+      "Respiratory concern and review of prior laboratory results.",
     status: "Pending",
   },
 ];
@@ -76,13 +81,16 @@ const overviewStats = [
   },
   {
     label: "Consultation visits",
-    value: patientRecords.filter((record) => record.appointment_type === "Consultation").length,
+    value: patientRecords.filter(
+      (record) => record.appointment_type === "Consultation",
+    ).length,
     note: "Medical consultations scheduled this week",
     Icon: Stethoscope,
   },
   {
     label: "Pending follow-ups",
-    value: patientRecords.filter((record) => record.status === "Pending").length,
+    value: patientRecords.filter((record) => record.status === "Pending")
+      .length,
     note: "Records that need action before the next clinic day",
     Icon: Activity,
   },
@@ -95,13 +103,27 @@ const overviewStats = [
 ];
 
 export default function ViewPatientRecord() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  });
   return (
     <div className="view-patient-record">
       <div className="view-patient-record__content">
         <section className="view-patient-record__overview-card">
           <div className="view-patient-record__overview-intro">
             <div>
-              <p className="view-patient-record__eyebrow">Patient record overview</p>
+              <p className="view-patient-record__eyebrow">
+                Patient record overview
+              </p>
               <h1 className="view-patient-record__title">
                 Everything you need to review patient records at a glance
               </h1>
@@ -128,7 +150,10 @@ export default function ViewPatientRecord() {
 
           <div className="view-patient-record__summary-grid">
             {overviewStats.map(({ label, value, note, Icon }) => (
-              <article key={label} className="view-patient-record__summary-card">
+              <article
+                key={label}
+                className="view-patient-record__summary-card"
+              >
                 <div className="view-patient-record__summary-icon">
                   <Icon size={18} color="#1f7a73" />
                 </div>
@@ -147,7 +172,10 @@ export default function ViewPatientRecord() {
               </div>
 
               {patientRecords.map((record) => (
-                <article key={record.id} className="view-patient-record__record-item">
+                <article
+                  key={record.id}
+                  className="view-patient-record__record-item"
+                >
                   <div>
                     <p className="view-patient-record__record-name">
                       {record.full_name}
@@ -176,14 +204,21 @@ export default function ViewPatientRecord() {
               </div>
 
               <div className="view-patient-record__focus-panel">
-                <p className="view-patient-record__focus-title">Most recent review</p>
+                <p className="view-patient-record__focus-title">
+                  Most recent review
+                </p>
                 <p className="view-patient-record__focus-text">
-                  {patientRecord.full_name} has a {patientRecord.appointment_type.toLowerCase()} on {formatDate(patientRecord.appointment_date)} at {patientRecord.appointment_time}.
+                  {patientRecord.full_name} has a{" "}
+                  {patientRecord.appointment_type.toLowerCase()} on{" "}
+                  {formatDate(patientRecord.appointment_date)} at{" "}
+                  {patientRecord.appointment_time}.
                 </p>
               </div>
 
               <div className="view-patient-record__focus-panel">
-                <p className="view-patient-record__focus-title">Important note</p>
+                <p className="view-patient-record__focus-title">
+                  Important note
+                </p>
                 <p className="view-patient-record__focus-text">
                   {patientRecord.reason_for_visit}
                 </p>
@@ -244,7 +279,9 @@ export default function ViewPatientRecord() {
             </article>
 
             <article className="view-patient-record__item-card">
-              <p className="view-patient-record__detail-label">Appointment date</p>
+              <p className="view-patient-record__detail-label">
+                Appointment date
+              </p>
               <div className="view-patient-record__detail-value">
                 <CalendarDays size={16} color="#1f7a73" />
                 <span>{formatDate(patientRecord.appointment_date)}</span>
@@ -252,7 +289,9 @@ export default function ViewPatientRecord() {
             </article>
 
             <article className="view-patient-record__item-card">
-              <p className="view-patient-record__detail-label">Appointment time</p>
+              <p className="view-patient-record__detail-label">
+                Appointment time
+              </p>
               <div className="view-patient-record__detail-value">
                 <Clock3 size={16} color="#1f7a73" />
                 <span>{patientRecord.appointment_time}</span>
@@ -260,7 +299,9 @@ export default function ViewPatientRecord() {
             </article>
 
             <article className="view-patient-record__item-card">
-              <p className="view-patient-record__detail-label">Contact number</p>
+              <p className="view-patient-record__detail-label">
+                Contact number
+              </p>
               <div className="view-patient-record__detail-value">
                 <Phone size={16} color="#1f7a73" />
                 <span>{patientRecord.contact_number}</span>
@@ -268,7 +309,9 @@ export default function ViewPatientRecord() {
             </article>
 
             <article className="view-patient-record__item-card">
-              <p className="view-patient-record__detail-label">Doctor of choice</p>
+              <p className="view-patient-record__detail-label">
+                Doctor of choice
+              </p>
               <div className="view-patient-record__detail-value">
                 <Stethoscope size={16} color="#1f7a73" />
                 <span>{patientRecord.doctor_of_choice}</span>
@@ -276,7 +319,9 @@ export default function ViewPatientRecord() {
             </article>
 
             <article className="view-patient-record__item-card">
-              <p className="view-patient-record__detail-label">Appointment type</p>
+              <p className="view-patient-record__detail-label">
+                Appointment type
+              </p>
               <div className="view-patient-record__detail-value">
                 <span>{patientRecord.appointment_type}</span>
               </div>
@@ -290,7 +335,9 @@ export default function ViewPatientRecord() {
             </div>
 
             <div className="view-patient-record__notes-body">
-              <p className="view-patient-record__detail-label">Reason for visit</p>
+              <p className="view-patient-record__detail-label">
+                Reason for visit
+              </p>
               <div className="view-patient-record__reason">
                 <div className="view-patient-record__detail-value view-patient-record__detail-value--reason">
                   <ClipboardList size={16} color="#1f7a73" />

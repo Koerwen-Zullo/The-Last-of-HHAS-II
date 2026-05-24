@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "../../static/CSS/PatientAppointment.css";
+import { checkAuth } from "../../context/AuthContext";
 
 export default function PatientAppointment() {
   const [currentAppointment, setCurrentAppointment] = useState(null);
@@ -8,6 +9,16 @@ export default function PatientAppointment() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+
     fetch(`http://127.0.0.1:5000/api/load-patient-appointment/${id}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,

@@ -11,8 +11,10 @@ import {
   Check,
   Lock,
 } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { BookingContext } from "../../context/PatientBookingContext";
+import { checkAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 export default function PatientBookingStep3({
   onConfirm,
   onBack,
@@ -29,7 +31,18 @@ export default function PatientBookingStep3({
         year: "numeric",
       })
     : "—";
+  const navigate = useNavigate();
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
 
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  });
   return (
     <div className="pb-body pb-body--confirm">
       <div className="pb-card">

@@ -7,7 +7,9 @@ import {
   Users,
 } from "lucide-react";
 import "../../static/CSS/ViewQueuePage.css";
-
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { checkAuth } from "../../context/AuthContext";
 const metrics = [
   {
     label: "Patients waiting",
@@ -71,6 +73,18 @@ const queueEntries = [
 ];
 
 export default function ViewQueuePage() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  });
   return (
     <div className="doctor-queue-page">
       <section className="doctor-queue-card">

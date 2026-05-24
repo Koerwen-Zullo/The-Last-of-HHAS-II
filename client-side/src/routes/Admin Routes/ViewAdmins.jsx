@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { checkAuth } from "../../context/AuthContext";
 import "../../static/CSS/ViewAdmins.css";
 import {
   Search,
@@ -21,6 +22,16 @@ export default function ManageAdmins() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
+
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+
     loadAdmins();
   }, []);
 
