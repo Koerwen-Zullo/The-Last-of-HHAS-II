@@ -107,7 +107,7 @@ export const BookingProvider = ({ children }) => {
   }
   const submitAppointment = async (booking) => {
     const payload = {
-      user_id: 1,
+      user_id: localStorage.getItem("user_id"),
 
       full_name: booking.fullName,
 

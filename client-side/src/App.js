@@ -18,7 +18,6 @@ import DoctorDashboard from "./routes/Doctor Routes/DoctorDashboard";
 import DoctorInformation from "./routes/Doctor Routes/DoctorInformation";
 import PatientAppointment from "./routes/Doctor Routes/PatientAppointment";
 import CreatePatientRecord from "./routes/Doctor Routes/CreatePatientRecord";
-import QrCodePage from "./routes/QrCodePage";
 import ViewPatientRecord from "./routes/Doctor Routes/ViewPatientRecord";
 
 function App() {
@@ -102,7 +101,7 @@ function App() {
         <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
         <Route path="/profile/:id" element={<PatientInformation />} />
         <Route
-          path="/load-patient-appointment/:id"
+          path="/doctor-dashboard/patient-appointment/:id"
           element={<PatientAppointment />}
         />
 

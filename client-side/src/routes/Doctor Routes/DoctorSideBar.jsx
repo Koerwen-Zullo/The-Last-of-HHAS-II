@@ -50,12 +50,6 @@ export default function DoctorSideBar({
 
   const navItems = [
     {
-      key: "create",
-      label: "Create Patient Records",
-      hint: "Create Patient Records",
-      Icon: FilePlus,
-    },
-    {
       key: "appointments",
       label: "View Appt.",
       hint: "View Appointments",

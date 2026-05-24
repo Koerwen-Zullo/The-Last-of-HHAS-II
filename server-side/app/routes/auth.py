@@ -539,6 +539,7 @@ def admin_dashboard_summary():
 @jwt_required()
 def patient_appointments():
     current_user_id = int(get_jwt_identity())
+
     doctor = Doctor.query.filter_by(user_id=current_user_id).first()
 
     if not doctor:
@@ -547,8 +548,24 @@ def patient_appointments():
             "message": "Doctor not found"
         }), 404
 
-    patient_appointments = PatientAppointment.query.filter_by(doctor_id=doctor.id).all()
+    # all appointments for this doctor
+    patient_appointments = PatientAppointment.query.filter_by(
+        doctor_id=doctor.id
+    ).all()
 
+    # all records for this doctor
+    patient_records = PatientRecord.query.filter_by(
+        doctor_id=doctor.id
+    ).all()
+
+    # collect appointment IDs that are already approved
+    approved_appointment_ids = {
+        record.appointment_id
+        for record in patient_records
+        if record.appointment_status == "Approved"
+    }
+
+    # filter out approved appointments
     appointments = [
         {
             "id": appointment.id,
@@ -561,17 +578,81 @@ def patient_appointments():
             "reason_for_visit": appointment.reason_for_visit
         }
         for appointment in patient_appointments
+        if appointment.id not in approved_appointment_ids
     ]
 
     return jsonify({
-        'status': 'success',
-        'appointments': appointments
+        "status": "success",
+        "appointments": appointments
+    }), 200
+
+@auth.route('/load-patient-appointments-approved', methods=['GET'])
+@jwt_required()
+def patient_appointments_approved():
+    current_user_id = int(get_jwt_identity())
+
+    doctor = Doctor.query.filter_by(user_id=current_user_id).first()
+
+    if not doctor:
+        return jsonify({
+            "status": "error",
+            "message": "Doctor not found"
+        }), 404
+
+    # ONLY approved records
+    patient_records = PatientRecord.query.filter_by(
+        doctor_id=doctor.id,
+        appointment_status="Approved"
+        ).all()
+    connected_patient_appointments = PatientAppointment.query.filter_by(
+    doctor_id=doctor.id
+        ).all()
+
+    appointment_map = {
+        appt.id: appt
+        for appt in connected_patient_appointments
+    }
+    appointments = [
+    {
+        "full_name": appointment_map[record.appointment_id].full_name if record.appointment_id in appointment_map else None,
+        "appointment_type": appointment_map[record.appointment_id].appointment_type if record.appointment_id in appointment_map else None,
+        "appointment_status": record.appointment_status,
+        "date_of_visit": record.date_of_visit.isoformat() if record.date_of_visit else None,
+    }
+    for record in patient_records
+    ]
+
+    return jsonify({
+        "status": "success",
+        "appointments": appointments
+    }), 200
+
+@auth.route('/patient-appointment/<int:id>', methods=['GET'])
+@jwt_required()
+def get_patient_appointment(id):
+    patient_appointment = PatientAppointment.query.filter_by(id=id).first()
+
+    if not patient_appointment:
+        return jsonify({
+            "status": "error",
+            "message": "Patient appointment not found"
+        }), 404
+
+    return jsonify({
+        "id": patient_appointment.id,
+        "user_id": patient_appointment.user_id,
+        "full_name": patient_appointment.full_name,
+        "appointment_date": patient_appointment.appointment_date.isoformat(),
+        "date_of_birth": patient_appointment.date_of_birth.isoformat(),
+        "doctor_id": patient_appointment.doctor_id,
+        "appointment_type": patient_appointment.appointment_type,
+        "reason_for_visit": patient_appointment.reason_for_visit
     }), 200
 
 @auth.route('/approve-appointment/<int:id>', methods=['POST'])
 @jwt_required()
 def create_appointment_record(id):
-
+    from datetime import datetime
     try:
         current_user_id = int(get_jwt_identity())
 
@@ -599,7 +680,6 @@ def create_appointment_record(id):
         patient = Patient.query.filter_by(
             user_id=patient_appointment.user_id
         ).first()
-
         if not patient:
             return jsonify({
                 'status': 'error',
@@ -613,9 +693,8 @@ def create_appointment_record(id):
             doctor_id=doctor.id,
             appointment_id=patient_appointment.id,
 
-            date_of_visit=data.get('date_of_visit'),
-            appointment_status=data.get('appointment_status'),
-
+            date_of_visit = datetime.strptime(data.get('date_of_visit'),"%Y-%m-%d").date(),
+            appointment_status= "Approved",
             blood_pressure=data.get('blood_pressure'),
             heart_rate=data.get('heart_rate'),
             temperature=data.get('temperature'),
@@ -625,7 +704,7 @@ def create_appointment_record(id):
             diagnosis=data.get('diagnosis'),
             prescription=data.get('prescription'),
 
-            follow_up_date=data.get('follow_up_date')
+            follow_up_date=datetime.strptime(data.get('follow_up_date'),"%Y-%m-%d").date() if data.get('follow_up_date') else None,
         )
 
         database.session.add(new_patient_record)

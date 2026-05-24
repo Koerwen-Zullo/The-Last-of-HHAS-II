@@ -19,17 +19,17 @@ export default function PatientAppointment() {
 
     verify();
 
-    fetch(`http://127.0.0.1:5000/api/load-patient-appointment/${id}`, {
+    fetch(`http://127.0.0.1:5000/api/patient-appointment/${id}`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
     })
       .then((res) => res.json())
-      .then((data) => setCurrentAppointment(data.appointment))
+      .then((data) => setCurrentAppointment(data))
       .catch((err) => console.error(err));
   }, [id]);
 
-  if (!currentAppointment) return <p>Loading...</p>;
+  if (!currentAppointment) return null;
 
   return (
     <div className="patient-appointment-page">

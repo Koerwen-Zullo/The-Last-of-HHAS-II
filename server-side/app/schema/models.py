@@ -138,7 +138,6 @@ class PatientRecord(database.Model):
     appointment_id = database.Column(database.Integer, database.ForeignKey('patient_appointment.id', ondelete='CASCADE'), nullable=False)
 
     date_of_visit = database.Column(database.Date, nullable=False)
-    appointment_status = database.Column(database.String(255), nullable=False)
     blood_pressure = database.Column(database.String(255), nullable=True)
     heart_rate = database.Column(database.String(255), nullable=True)
     temperature = database.Column(database.String(255), nullable=True)
@@ -147,6 +146,7 @@ class PatientRecord(database.Model):
     diagnosis = database.Column(database.Text, nullable=True)
     prescription = database.Column(database.Text, nullable=True)
     follow_up_date = database.Column(database.Date, nullable=True)
+    appointment_status = database.Column(database.String(255), nullable=True)
     created_at = database.Column(database.DateTime, default=datetime.utcnow)    
 
     patient = database.relationship(

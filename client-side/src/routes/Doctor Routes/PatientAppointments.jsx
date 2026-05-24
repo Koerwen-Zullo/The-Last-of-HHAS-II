@@ -98,7 +98,7 @@ export default function PatientAppointments() {
                           className="view-button"
                           onClick={() =>
                             navigate(
-                              `/load-patient-appointment/${appointment.id}`,
+                              `/doctor-dashboard/patient-appointment/${appointment.id}`,
                             )
                           }
                         >

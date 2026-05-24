@@ -23,7 +23,8 @@ export default function PbAppointmentSummary({
     if (
       booking.selectedDay === null ||
       booking.selectedMonth === null ||
-      booking.selectedYear === null
+      booking.selectedYear === null ||
+      booking.time === ""
     )
       return false;
     return true;

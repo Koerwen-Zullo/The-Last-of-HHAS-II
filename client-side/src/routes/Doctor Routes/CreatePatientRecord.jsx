@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { checkAuth } from "../../context/AuthContext";
 import "../../static/CSS/CreatePatientRecord.css";
 
 export default function CreatePatientRecord() {
@@ -19,6 +20,7 @@ export default function CreatePatientRecord() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const { id } = useParams();
+
   const navigate = useNavigate();
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -55,6 +57,7 @@ export default function CreatePatientRecord() {
 
       if (response.ok) {
         setSaveMessage(data.message || "Record saved successfully.");
+        navigate("/doctor-dashboard");
       } else {
         setSaveMessage(data.message || "Unable to save record.");
       }
@@ -65,7 +68,17 @@ export default function CreatePatientRecord() {
       setIsSaving(false);
     }
   };
+  useEffect(() => {
+    const verify = async () => {
+      const user = await checkAuth(navigate);
 
+      if (user) {
+        console.log("Authenticated:", user);
+      }
+    };
+
+    verify();
+  }, []);
   return (
     <div className="create-record-page">
       <section className="create-record-card">

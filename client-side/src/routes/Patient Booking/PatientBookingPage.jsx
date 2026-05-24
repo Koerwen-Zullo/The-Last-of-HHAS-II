@@ -51,7 +51,6 @@ export default function PatientBooking() {
     setBooking(booking);
     goToStep(1);
   };
-
   return (
     <div className="pb-layout">
       <main className="pb-main">
