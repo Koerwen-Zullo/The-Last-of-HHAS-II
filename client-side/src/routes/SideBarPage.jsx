@@ -13,14 +13,40 @@ import {
 import whiteLogoImg from "../static/images/whitelogo.png";
 
 export default function SideBarPage({
-  username = "JUAN DELA CRUZ",
   active = "book",
   onNavigate = () => {},
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const avatarRef = useRef(null);
+  const { id } = useParams();
+  const [username, setUsername] = useState("");
+  useEffect(() => {
+    async function getFullName() {
+      try {
+        const id = localStorage.getItem("user_id");
+        const response = await fetch(
+          `http://127.0.0.1:5000/api/profile/patient/${id}`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          },
+        );
 
+        const data = await response.json();
+
+        if (data.status === "success") {
+          setUsername(`${data.profile.first_name} ${data.profile.last_name}`);
+        }
+      } catch (err) {
+        console.error("Failed to fetch user:", err);
+      }
+    }
+
+    getFullName();
+  }, [id]);
   useEffect(() => {
     function handleOutside(e) {
       if (
@@ -33,9 +59,11 @@ export default function SideBarPage({
         setMenuOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [menuOpen]);
+
   const initials = username
     .split(" ")
     .map((s) => s[0])
@@ -49,9 +77,7 @@ export default function SideBarPage({
     navigate("/");
   }
   const navItems = [
-    { key: "home", label: "Home", hint: "Home", Icon: Home },
     { key: "book", label: "Book", hint: "Book Appointment", Icon: Calendar },
-    { key: "queue", label: "Queue", hint: "Queue Status", Icon: List },
     {
       key: "history",
       label: "History",
@@ -119,7 +145,7 @@ export default function SideBarPage({
                   onClick={() => {
                     const userId = localStorage.getItem("user_id");
                     console.log(userId);
-                    navigate(`/profile/${userId}`);
+                    navigate(`/profile/patient/${userId}`);
                   }}
                 >
                   <UserRound size={16} /> <span>Profile</span>

@@ -333,9 +333,10 @@ def doctor_information():
         'status' : 'successful',
         'message' : 'filled out information successfully!'
     }), 202
-
+    
 @auth.route('/get-doctors', methods=['GET'])
 def get_doctors():
+    
     doctors = Doctor.query.all()
 
     output = []
@@ -943,7 +944,7 @@ def change_password():
         'message': 'Password changed successfully'
     }), 200
 
-@auth.route('/profile/<int:id>', methods=['GET'])
+@auth.route('/profile/patient/<int:id>', methods=['GET'])
 @jwt_required()
 def get_profile(id):
 
@@ -1012,6 +1013,58 @@ def get_profile(id):
             'status': 'error',
             'message': str(e)
         }), 500
-    
+
+@auth.route('/profile/doctor/<int:id>', methods=['GET'])
+@jwt_required()
+def get_doctor_profile(id):
+
+    try:
+        user = User.query.get(id)
+
+        if not user:
+            return jsonify({
+                'status': 'error',
+                'message': 'User not found'
+            }), 404
+
+        doctor = Doctor.query.filter_by(user_id=id).first()
+
+        if not doctor:
+            return jsonify({
+                'status': 'error',
+                'message': 'Doctor profile not found'
+            }), 404
+
+        return jsonify({
+            'status': 'success',
+
+            'profile': {
+                'user_id': user.id,
+                'email': user.email,
+                'role': user.role,
+                'is_profile_complete': user.is_profile_complete,
+
+                'first_name': doctor.first_name,
+                'middle_name': doctor.middle_name,
+                'last_name': doctor.last_name,
+                'full_name': doctor.full_name,
+
+                'gender': doctor.gender,
+                'date_of_birth': doctor.date_of_birth.isoformat(),
+                'contact_number': doctor.contact_number,
+
+                'license_number': doctor.license_number,
+
+                'specialization': doctor.specialization,
+                'department': doctor.department,
+                'years_of_experience': doctor.years_of_experience
+            }
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
     
 

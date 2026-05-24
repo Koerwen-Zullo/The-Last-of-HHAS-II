@@ -99,7 +99,7 @@ function App() {
         />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-        <Route path="/profile/:id" element={<PatientInformation />} />
+        <Route path="/profile/patient/:id" element={<PatientInformation />} />
         <Route
           path="/doctor-dashboard/patient-appointment/:id"
           element={<PatientAppointment />}

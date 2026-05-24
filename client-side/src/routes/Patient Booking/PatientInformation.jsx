@@ -45,7 +45,7 @@ export default function PatientInformation() {
         if (!userId) return;
 
         const response = await fetch(
-          `http://127.0.0.1:5000/api/profile/${userId}`,
+          `http://127.0.0.1:5000/api/profile/patient/${userId}`,
           {
             method: "GET",
             headers: {
