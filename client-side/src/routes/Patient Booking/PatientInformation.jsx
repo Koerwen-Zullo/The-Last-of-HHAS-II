@@ -39,72 +39,67 @@ export default function PatientInformation() {
     document.body.style.backgroundColor = "#27645f";
 
     const fetchPatientInfo = async () => {
-      try {
-        const userId = localStorage.getItem("user_id");
+      const userId = localStorage.getItem("user_id");
 
-        if (!userId) return;
+      if (!userId) return;
 
-        const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/api/profile/patient/${userId}`,
-          {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/profile/patient/${userId}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
-        );
+        },
+      );
 
-        const data = await response.json();
+      const data = await response.json();
 
-        if (response.ok) {
-          setFormData((prev) => ({
-            ...prev,
+      if (response.ok) {
+        setFormData((prev) => ({
+          ...prev,
 
-            user_id: data.profile.user_id || "",
+          user_id: data.profile.user_id || "",
 
-            first_name: data.profile.first_name || "",
-            middle_name: data.profile.middle_name || "N/A",
-            last_name: data.profile.last_name || "",
-            suffix: data.profile.suffix || "N/A",
+          first_name: data.profile.first_name || "",
+          middle_name: data.profile.middle_name || "N/A",
+          last_name: data.profile.last_name || "",
+          suffix: data.profile.suffix || "N/A",
 
-            date_of_birth: data.profile.date_of_birth || "",
-            age: data.profile.age || "",
+          date_of_birth: data.profile.date_of_birth || "",
+          age: data.profile.age || "",
 
-            sex: data.profile.sex || "",
-            civil_status: data.profile.civil_status || "",
-            nationality: data.profile.nationality || "",
-            religion: data.profile.religion || "",
+          sex: data.profile.sex || "",
+          civil_status: data.profile.civil_status || "",
+          nationality: data.profile.nationality || "",
+          religion: data.profile.religion || "",
 
-            mobile_number: data.profile.mobile_number || "",
-            email_address: data.profile.email_address || "",
-            address: data.profile.address || "",
+          mobile_number: data.profile.mobile_number || "",
+          email_address: data.profile.email_address || "",
+          address: data.profile.address || "",
 
-            blood_type: data.profile.blood_type || "",
+          blood_type: data.profile.blood_type || "",
 
-            height: data.profile.height || "",
-            weight: data.profile.weight || "",
+          height: data.profile.height || "",
+          weight: data.profile.weight || "",
 
-            pwd_or_senior_citizen: data.profile.pwd_or_senior_citizen || "N/A",
+          pwd_or_senior_citizen: data.profile.pwd_or_senior_citizen || "N/A",
 
-            known_allergies: data.profile.known_allergies || "None",
+          known_allergies: data.profile.known_allergies || "None",
 
-            medical_conditions: data.profile.medical_conditions || "None",
+          medical_conditions: data.profile.medical_conditions || "None",
 
-            emergency_contact_name:
-              data.profile.emergency_contact_name || "None",
+          emergency_contact_name: data.profile.emergency_contact_name || "None",
 
-            emergency_contact_relationship:
-              data.profile.emergency_contact_relationship || "None",
+          emergency_contact_relationship:
+            data.profile.emergency_contact_relationship || "None",
 
-            emergency_contact_number:
-              data.profile.emergency_contact_number || "None",
+          emergency_contact_number:
+            data.profile.emergency_contact_number || "None",
 
-            emergency_contact_landline_number:
-              data.profile.emergency_contact_landline_number || "None",
-          }));
-        }
-      } catch (error) {
-        console.error("Failed to fetch profile:", error);
+          emergency_contact_landline_number:
+            data.profile.emergency_contact_landline_number || "None",
+        }));
       }
     };
 
@@ -125,9 +120,6 @@ export default function PatientInformation() {
   const handleSubmit = async (e) => {
     e.preventDefault(); // Stop page refresh
     setIsLoading(true);
-
-    console.log(formData.user_id);
-
     try {
       const response = await fetch(
         `${process.env.REACT_APP_API_URL}/api/patient-information`,

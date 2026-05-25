@@ -553,7 +553,6 @@ def patient_appointments():
     patient_appointments = PatientAppointment.query.filter_by(
         doctor_id=doctor.id
     ).all()
-
     # all records for this doctor
     patient_records = PatientRecord.query.filter_by(
         doctor_id=doctor.id

@@ -10,10 +10,6 @@ export default function PatientAppointments() {
   useEffect(() => {
     const verify = async () => {
       const user = await checkAuth(navigate);
-
-      if (user) {
-        console.log("Authenticated:", user);
-      }
     };
 
     verify();
@@ -38,14 +34,12 @@ export default function PatientAppointments() {
       const data = await response.json();
 
       if (!response.ok) {
-        console.log("Error:", data.message || data.msg);
         setTableData([]);
         return;
       }
 
       setTableData(data.appointments || []);
     } catch (error) {
-      console.error("Error fetching data:", error);
       setTableData([]);
     }
   };

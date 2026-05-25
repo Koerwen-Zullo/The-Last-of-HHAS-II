@@ -47,7 +47,6 @@ export default function ViewPatientRecord() {
           setAppointments(data.appointments || []);
         }
       } catch (err) {
-        console.error(err);
       } finally {
         setLoading(false);
       }

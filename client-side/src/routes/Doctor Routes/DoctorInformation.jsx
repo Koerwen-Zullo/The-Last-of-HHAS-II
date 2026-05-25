@@ -83,7 +83,6 @@ const DoctorInformation = () => {
       setMessageConfirmation(
         data.message || "Unable to save doctor information.",
       );
-      console.error(error);
     } finally {
       setIsLoading(false);
     }

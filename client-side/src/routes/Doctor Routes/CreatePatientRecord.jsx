@@ -62,7 +62,6 @@ export default function CreatePatientRecord() {
         setSaveMessage(data.message || "Unable to save record.");
       }
     } catch (error) {
-      console.error(error);
       setSaveMessage("Unable to save record.");
     } finally {
       setIsSaving(false);
@@ -71,10 +70,6 @@ export default function CreatePatientRecord() {
   useEffect(() => {
     const verify = async () => {
       const user = await checkAuth(navigate);
-
-      if (user) {
-        console.log("Authenticated:", user);
-      }
     };
 
     verify();

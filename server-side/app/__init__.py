@@ -42,7 +42,9 @@ def create_app():
         supports_credentials=True,
         resources={r"/api/*": {"origins": ["https://the-last-of-hhas-ii-yz69.vercel.app"]}},
         allow_headers=["Content-Type", "Authorization"],
-        methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+        "supports_credentials": True
+        methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        
     )
     with app.app_context():
         from .databasesamples import samples

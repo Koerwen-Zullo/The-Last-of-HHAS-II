@@ -38,13 +38,16 @@ export default function ManageDoctors() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_BASE}api/get-doctors`, {
-        method: "GET",
-        headers: {
-          authorization: `Bearer ${localStorage.getItem("token")}`,
-          "content-type": "application/json",
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/get-doctors`,
+        {
+          method: "GET",
+          headers: {
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+            "content-type": "application/json",
+          },
         },
-      });
+      );
       const data = await response.json();
 
       if (!response.ok) {

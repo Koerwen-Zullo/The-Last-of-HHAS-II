@@ -11,10 +11,6 @@ export default function PatientAppointment() {
   useEffect(() => {
     const verify = async () => {
       const user = await checkAuth(navigate);
-
-      if (user) {
-        console.log("Authenticated:", user);
-      }
     };
 
     verify();
