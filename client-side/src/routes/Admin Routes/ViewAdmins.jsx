@@ -40,7 +40,7 @@ export default function ManageAdmins() {
       setLoading(true);
 
       const response = await fetch(
-        `${Process.env.REACT_APP_API_URL}/api/load-admins`,
+        `${process.env.REACT_APP_API_URL}/api/load-admins`,
       );
 
       const contentType = response.headers.get("content-type") || "";
@@ -118,7 +118,7 @@ export default function ManageAdmins() {
     const results = await Promise.allSettled(
       ids.map(async (id) => {
         const response = await fetch(
-          `${Process.env.REACT_APP_API_URL}api/admin/delete-admin/${id}`,
+          `${process.env.REACT_APP_API_URL}api/admin/delete-admin/${id}`,
           {
             method: "DELETE",
             headers: {
