@@ -99,7 +99,7 @@ export default function ManageDoctors() {
     const results = await Promise.allSettled(
       ids.map(async (id) => {
         const response = await fetch(
-          `${API_BASE}api/admin/delete-doctor/${id}`,
+          `${Process.env.REACT_APP_API_URL}api/admin/delete-doctor/${id}`,
           {
             method: "DELETE",
             headers: {
