@@ -61,6 +61,7 @@ export default function DoctorRegister() {
         setEmailErrorMessage("");
         setPasswordErrorMessage("");
         setMessageConfirmation(data.message);
+        localStorage.setItem("user_id", data.user_id);
         navigate("/doctor-information");
       } else {
         setMessageConfirmation(data.message);

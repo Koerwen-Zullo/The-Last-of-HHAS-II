@@ -4,7 +4,7 @@ import { data, useNavigate } from "react-router-dom";
 
 const DoctorInformation = () => {
   const [formData, setFormData] = useState({
-    user_id: "",
+    user_id: localStorage.getItem("user_id"),
     first_name: "",
     middle_name: "",
     last_name: "",
