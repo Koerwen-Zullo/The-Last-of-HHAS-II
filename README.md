@@ -2,12 +2,12 @@
 
 A web-based scheduling platform designed to eliminate physical walk-ins and reduce heavy phone call volumes during busy clinic hours. Patients can register remotely, view available doctors, and book appointments instantly. Doctors or clinic staff can then access a digital dashboard to review requests and call patients to verify bookings.
 
-## Group Course Project
+## 👥 Group Course Project
 This repository hosts a collaborative project developed for our university course evaluation.
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 - **Frontend:** [React](https://react.dev) (JavaScript, Component-driven UI)
 - **Backend:** [Flask](https://palletsprojects.com) (Python micro-framework)
@@ -15,7 +15,7 @@ This repository hosts a collaborative project developed for our university cours
 
 ---
 
-## Key Features
+## 🚀 Key Features
 
 - **Patient Registration:** Secure account creation to track user bookings and contact details.
 - **Doctor Directory:** Browse and select doctors based on specialization and availability.
@@ -24,7 +24,7 @@ This repository hosts a collaborative project developed for our university cours
 
 ---
 
-## Local Setup Instructions
+## 💻 Local Setup Instructions
 
 Follow these steps to set up and run the project locally on your machine.
 
@@ -82,7 +82,32 @@ npm start
 
 ---
 
-## Team Contributors
-- Shenna Mae Bellen
-- Miracle Esther Leynes
-- Koerwen Zullo
+## 🌐 Deployment Configuration
+
+This project is fully deployed in production with split hosting architectures for optimal performance.
+
+### 1. Frontend Deployment (Vercel)
+The React user interface is securely hosted on [Vercel](https://vercel.com). 
+
+- **Framework Preset:** `Create React App` (or Vite)
+- **Root Directory:** `frontend`
+- **Build Command:** `npm run build`
+- **Output Directory:** `build` (or `dist`)
+- **Environment Variables:** `REACT_APP_API_URL` links directly to the production Render endpoint.
+
+### 2. Backend Deployment (Render)
+The Flask core logic and data processing are hosted on [Render](https://render.com).
+
+- **Service Type:** Web Service
+- **Language:** `Python`
+- **Root Directory:** `backend`
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app`
+- **Environment Variables:** Configured within the Render dashboard for secrets and environment status.
+
+---
+
+## 👥 Team Contributors
+- Leynes, Miracle Esther
+- Bellen, Shenna Mae
+- Zullo, Koerwen
