@@ -38,14 +38,16 @@ def create_app():
     app.register_blueprint(auth, url_prefix= "/api")
 
     CORS(
-        app,
-        supports_credentials=True,
-        resources={r"/api/*": {"origins": [os.getenv('FRONTEND_URL')]}},
-        "allow_headers=["Content-Type", "Authorization"]",
-        "supports_credentials": True,
-        methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        
-    )
+    app,
+    supports_credentials=True,
+    resources={
+        r"/api/*": {
+            "origins": [os.getenv("FRONTEND_URL")]
+        }
+    },
+    allow_headers=["Content-Type", "Authorization"],
+    methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    )   
     with app.app_context():
         from .databasesamples import samples
         from .schema import User, Patient, Doctor, Admin, PatientAppointment, PatientRecord
