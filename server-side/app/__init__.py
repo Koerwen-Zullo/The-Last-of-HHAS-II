@@ -40,7 +40,7 @@ def create_app():
     CORS(
         app,
         supports_credentials=True,
-        resources={r"/api/*": {"origins": ["https://the-last-of-hhas-ii-yz69.vercel.app"]}},
+        resources={r"/api/*": {"origins": ["https://flexicare-bsulc.vercel.app"]}},
         allow_headers=["Content-Type", "Authorization"],
         "supports_credentials": True
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
