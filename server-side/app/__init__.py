@@ -41,8 +41,8 @@ def create_app():
         app,
         supports_credentials=True,
         resources={r"/api/*": {"origins": [os.getenv('FRONTEND_URL')]}},
-        allow_headers=["Content-Type", "Authorization"],
-        "supports_credentials": True
+        "allow_headers=["Content-Type", "Authorization"]",
+        "supports_credentials": True,
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         
     )
